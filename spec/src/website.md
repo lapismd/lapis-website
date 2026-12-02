@@ -30,7 +30,9 @@ after a successful copy and announces the result to screen readers.
 The homepage MUST present Notes, Graph, Tasks, Notebook and Beancount in a single keyboard-operable
 workspace preview. Each view uses a reviewed, theme-matched capture at the
 same 3:2 aspect ratio and a compact caption that keeps the preview steady
-when switching tabs. Notes is the initial view. Illustrated feature cards MUST
+when switching tabs. The preview MUST use tabs when space permits and a labeled
+dropdown on narrower screens, preserving the selected view when resized.
+Notes is the initial view. Illustrated feature cards MUST
 explain Links, Graph, Tasks, Notebook, Bases and Beancount, link to their guides
 or registry listings, and use equally sized frames with reviewed captures in both themes. The section MUST link to
 the public Lapis plugin registry. The homepage MUST link to the

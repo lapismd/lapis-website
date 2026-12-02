@@ -43,6 +43,9 @@ const views = [
       >
       <span class="workspace-name">Lapis workspace</span>
     </div>
+    <select class="workspace-chooser" aria-label="Workspace view" hidden>
+      {views.map(({ name }) => <option value={name}>{name}</option>)}
+    </select>
     <div role="tablist" aria-label="Workspace views" hidden>
       {
         views.map(({ name, icon }, i) => (
@@ -64,6 +67,7 @@ const views = [
     views.map(({ name, scene, caption }, i) => (
       <div
         id={"panel-" + name}
+        class="workspace-panel"
         role="tabpanel"
         aria-label={name}
         tabindex="0"
@@ -84,18 +88,29 @@ const views = [
   const tabs = Array.from(
     tablist.querySelectorAll<HTMLButtonElement>('[role="tab"]'),
   );
+  const chooser =
+    preview.querySelector<HTMLSelectElement>(".workspace-chooser")!;
+  const panels = Array.from(
+    preview.querySelectorAll<HTMLElement>(".workspace-panel"),
+  );
+  const narrow = window.matchMedia("(max-width: 680px)");
+  let selectedIndex = 0;
+
   function select(index: number) {
+    selectedIndex = index;
+    chooser.selectedIndex = index;
     tabs.forEach((tab, i) => {
       const selected = i === index;
       tab.setAttribute("aria-selected", String(selected));
       tab.tabIndex = selected ? 0 : -1;
-      document.getElementById(tab.getAttribute("aria-controls")!)!.hidden =
-        !selected;
+      panels[i].hidden = !selected;
     });
-    tabs[index].focus();
   }
   for (const [index, tab] of tabs.entries()) {
-    tab.addEventListener("click", () => select(index));
+    tab.addEventListener("click", () => {
+      select(index);
+      tab.focus();
+    });
     tab.addEventListener("keydown", (event) => {
       let next;
       switch (event.key) {
@@ -116,10 +131,24 @@ const views = [
       }
       event.preventDefault();
       select(next);
+      tabs[next].focus();
     });
-    document
-      .getElementById(tab.getAttribute("aria-controls")!)!
-      .setAttribute("aria-labelledby", tab.id);
   }
-  tablist.hidden = false;
+  chooser.addEventListener("change", () => select(chooser.selectedIndex));
+
+  function updateToolbar() {
+    const active = document.activeElement;
+    const moveFocus = active === chooser || tablist.contains(active);
+    chooser.hidden = !narrow.matches;
+    tablist.hidden = narrow.matches;
+    panels.forEach((panel, index) => {
+      panel.setAttribute("role", narrow.matches ? "region" : "tabpanel");
+      if (narrow.matches) panel.removeAttribute("aria-labelledby");
+      else panel.setAttribute("aria-labelledby", tabs[index].id);
+    });
+    if (moveFocus) (narrow.matches ? chooser : tabs[selectedIndex]).focus();
+  }
+
+  narrow.addEventListener("change", updateToolbar);
+  updateToolbar();
 </script>

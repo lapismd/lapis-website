@@ -44,31 +44,43 @@ for (const width of [320, 375, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
     const tabs = page.getByRole("tablist", { name: "Workspace views" });
+    const chooser = page.getByRole("combobox", { name: "Workspace view" });
+    const views = ["Notes", "Graph", "Tasks", "Notebook", "Beancount"];
+    const narrow = width < 680;
     for (const theme of ["light", "dark"]) {
       await setTheme(page, theme);
-      await tabs.getByRole("tab", { name: "Notes" }).click();
-      await expect(tabs.getByRole("tab")).toHaveCount(5);
-      await expect(tabs.locator('button svg[aria-hidden="true"]')).toHaveCount(
-        5,
-      );
-      expect(
-        (await page.locator(".workspace-toolbar").boundingBox())!.height,
-      ).toBeLessThanOrEqual(39);
+      if (narrow) {
+        await expect(tabs).toBeHidden();
+        await expect(chooser.locator("option")).toHaveText(views);
+      } else {
+        await expect(chooser).toBeHidden();
+        await tabs.getByRole("tab", { name: "Notes" }).click();
+        await expect(tabs.getByRole("tab")).toHaveCount(5);
+        await expect(
+          tabs.locator('button svg[aria-hidden="true"]'),
+        ).toHaveCount(5);
+      }
+      const toolbar = (await page.locator(".workspace-toolbar").boundingBox())!;
+      expect(toolbar.height).toBeLessThanOrEqual(39);
       let firstHeight;
-      for (const name of ["Notes", "Graph", "Tasks", "Notebook", "Beancount"]) {
-        const tab = tabs.getByRole("tab", { name });
-        if (name !== "Notes") await page.keyboard.press("ArrowRight");
-        await expect(tab).toBeFocused();
-        const tabBox = (await tab.boundingBox())!;
-        const toolbar = (await page
-          .locator(".workspace-toolbar")
-          .boundingBox())!;
-        expect(tabBox.x).toBeGreaterThanOrEqual(toolbar.x);
-        expect(tabBox.x + tabBox.width).toBeLessThanOrEqual(
+      for (const name of views) {
+        const control = narrow ? chooser : tabs.getByRole("tab", { name });
+        if (narrow) {
+          await chooser.selectOption(name);
+        } else {
+          if (name !== "Notes") await page.keyboard.press("ArrowRight");
+          await expect(control).toBeFocused();
+          await expect(control).toHaveAttribute("aria-selected", "true");
+        }
+        const bounds = (await control.boundingBox())!;
+        expect(bounds.x).toBeGreaterThanOrEqual(toolbar.x);
+        expect(bounds.x + bounds.width).toBeLessThanOrEqual(
           toolbar.x + toolbar.width,
         );
-        await expect(tab).toHaveAttribute("aria-selected", "true");
-        const panel = page.getByRole("tabpanel", { name, exact: true });
+        const panel = page.getByRole(narrow ? "region" : "tabpanel", {
+          name,
+          exact: true,
+        });
         const image = panel.locator('img[data-product-theme="' + theme + '"]');
         await expect(image).toBeVisible();
         if (name === "Beancount")
@@ -96,10 +108,14 @@ for (const width of [320, 375, 768, 1440]) {
           width < 400 ? 53 : 32,
         );
       }
-      await page.keyboard.press("Home");
-      await expect(tabs.getByRole("tab", { name: "Notes" })).toBeFocused();
-      await page.keyboard.press("End");
-      await expect(tabs.getByRole("tab", { name: "Beancount" })).toBeFocused();
+      if (!narrow) {
+        await page.keyboard.press("Home");
+        await expect(tabs.getByRole("tab", { name: "Notes" })).toBeFocused();
+        await page.keyboard.press("End");
+        await expect(
+          tabs.getByRole("tab", { name: "Beancount" }),
+        ).toBeFocused();
+      }
     }
     expect(
       await page.evaluate(
@@ -108,6 +124,31 @@ for (const width of [320, 375, 768, 1440]) {
     ).toBe(true);
   });
 }
+
+test("mobile workspace chooser keeps the selection on resize", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 900 });
+  await page.goto("/");
+  const chooser = page.getByRole("combobox", { name: "Workspace view" });
+  const tabs = page.getByRole("tablist", { name: "Workspace views" });
+  await expect(tabs).toBeHidden();
+  await expect(chooser).toHaveValue("Notes");
+  await chooser.selectOption("Beancount");
+  await expect(
+    page.getByRole("region", { name: "Beancount", exact: true }),
+  ).toBeVisible();
+  await page.setViewportSize({ width: 1006, height: 900 });
+  await expect(chooser).toBeHidden();
+  await expect(tabs.getByRole("tab", { name: "Beancount" })).toHaveAttribute(
+    "aria-selected",
+    "true",
+  );
+  await tabs.getByRole("tab", { name: "Graph" }).click();
+  await page.setViewportSize({ width: 375, height: 900 });
+  await expect(chooser).toHaveValue("Graph");
+  await expect(chooser).toBeFocused();
+});
 
 const downloads = [
   { platform: "macOS", arch: "arm", bits: "64", target: "macos-arm64.zip" },
@@ -202,6 +243,7 @@ test("homepage fallback without JavaScript", async ({ browser, baseURL }) => {
     await expect(preview.getByRole("img")).toBeVisible();
     await expect(main.locator("#features").getByRole("img")).toHaveCount(6);
     await expect(main.getByRole("tablist")).toHaveCount(0);
+    await expect(main.getByRole("combobox")).toHaveCount(0);
     await main.getByRole("link", { name: "View desktop downloads" }).click();
     await expect(
       main.getByRole("link", { name: "Choose a download" }),
