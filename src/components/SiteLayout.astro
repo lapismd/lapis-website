@@ -2,7 +2,7 @@
 import "../styles/lapis-starlight.css";
 import logo from "../assets/logo.svg";
 import LapisThemeBootstrap from "./LapisThemeBootstrap.astro";
-import LapisThemeSelect from "./LapisThemeSelect.astro";
+import LapisThemeSwitch from "./LapisThemeSwitch.astro";
 import SiteFooter from "./SiteFooter.astro";
 import { isSiteNavActive } from "../lib/site-nav";
 
@@ -11,20 +11,18 @@ interface Props {
 }
 
 const { title = "Lapis Notes" } = Astro.props;
-const appUrl = "/help/getting-started/download-and-install/";
 const pathname = Astro.url.pathname;
 
 const primaryNav = [
+  { href: "/download/", label: "Download" },
   { href: "/help/", label: "Help" },
   { href: "/developers/", label: "Developers" },
-  { href: "/license/", label: "License" },
-  { href: "/terms/", label: "Terms" },
-  { href: "/privacy/", label: "Privacy" },
+  { href: "/#community", label: "Community" },
 ];
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <LapisThemeBootstrap />
     <meta charset="UTF-8" />
@@ -57,10 +55,7 @@ const primaryNav = [
               </a>
             ))
           }
-          <LapisThemeSelect />
-          <a href={appUrl} class="site-button site-button--primary"
-            >Desktop preview</a
-          >
+          <LapisThemeSwitch />
         </nav>
       </header>
       <div class="site-main">
@@ -70,3 +65,41 @@ const primaryNav = [
     </div>
   </body>
 </html>
+
+<style>
+  body {
+    margin: 0;
+  }
+  .site-header {
+    width: min(66rem, calc(100% - clamp(2rem, 9vw, 8rem)));
+    margin-inline: auto;
+    padding: 1.05rem 0;
+    border: 0;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .site-header__brand {
+    font-size: 1.13rem;
+    letter-spacing: -0.035em;
+  }
+  .site-header__brand img {
+    width: 1.85rem;
+    height: 1.85rem;
+  }
+  .site-header__nav {
+    gap: 0.1rem 0.35rem;
+  }
+  @media (max-width: 540px) {
+    .site-header {
+      gap: 0.45rem;
+      padding-block: 0.85rem;
+    }
+    .site-header__nav {
+      gap: 0.15rem;
+    }
+    .site-nav-link {
+      padding-inline: 0.4rem;
+    }
+  }
+</style>

@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { setTheme } from "./theme";
 
 test("API source links use the reviewed public commit", async ({ page }) => {
   await page.goto("/developers/api-reference/class-docs/notificationmanager/");
@@ -21,8 +22,7 @@ test("selected sidebar text remains readable in both themes", async ({
   await page.setViewportSize({ width: 805, height: 988 });
   await page.goto("/help/");
   for (const theme of ["light", "dark"]) {
-    const themeSelect = page.getByLabel("Select theme").first();
-    await themeSelect.selectOption(theme);
+    await setTheme(page, theme);
     const selected = page
       .locator('.sidebar-content a[aria-current="page"]')
       .first();
@@ -40,14 +40,18 @@ for (const width of [375, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
     await expect(
-      page.getByRole("heading", { name: "Sharpen your notes." }),
+      page.getByRole("heading", {
+        name: "A home for your ideas.",
+      }),
     ).toBeVisible();
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-    await page.getByLabel("Select theme").selectOption("light");
+    await setTheme(page, "light");
     await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
     await page.reload();
     await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-    await page.getByRole("link", { name: "Read help", exact: true }).click();
+    await page
+      .getByRole("link", { name: "Getting started", exact: true })
+      .click();
     await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
     await expect(page.locator("h1")).toHaveText("Create a vault");
     await page.keyboard.press("Tab");
@@ -96,6 +100,7 @@ for (const route of [
   "/",
   "/help/",
   "/help/getting-started/download-and-install/",
+  "/download/",
   "/developers/",
   "/developers/api-reference/class-docs/app/",
   "/help/plugins/core-plugins-overview/",
@@ -130,7 +135,7 @@ for (const route of [
 for (const theme of ["light", "dark"]) {
   test(`reviewed display regressions in ${theme} theme`, async ({ page }) => {
     await page.goto("/developers/getting-started/first-plugin/");
-    await page.getByLabel("Select theme").first().selectOption(theme);
+    await setTheme(page, theme);
     const code = page
       .locator("p > code")
       .filter({ hasText: "Plugin.addCommand()" })
@@ -161,8 +166,9 @@ for (const theme of ["light", "dark"]) {
     }
     await page.screenshot({ path: `.local/review/developers-${theme}.png` });
     await page.goto("/");
+    await setTheme(page, theme);
     const hero = page.locator(
-      `.landing-hero img[data-product-theme="${theme}"]`,
+      `.workspace-preview [role="tabpanel"]:not([hidden]) img[data-product-theme="${theme}"]`,
     );
     await expect(hero).toBeVisible();
     await hero.evaluate((image) => (image as HTMLImageElement).decode());
@@ -229,9 +235,7 @@ for (const width of [375, 1440]) {
     async function selectTheme(theme: string) {
       const menu = page.getByRole("button", { name: "Menu", exact: true });
       if (width < 800) await menu.click();
-      await page
-        .getByRole("combobox", { name: "Select theme" })
-        .selectOption(theme);
+      await setTheme(page, theme);
       if (width < 800) await menu.click();
     }
     const content = page.locator(".sl-markdown-content");

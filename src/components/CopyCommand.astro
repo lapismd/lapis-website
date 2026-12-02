@@ -1,0 +1,139 @@
+---
+interface Props {
+  command: string;
+}
+const { command } = Astro.props;
+---
+
+<div class="copy-command">
+  <div class="command-row">
+    <code>{command}</code>
+    <button
+      type="button"
+      aria-label="Copy Docker pull command"
+      title="Copy Docker pull command"
+      hidden
+    >
+      <svg viewBox="0 0 24 24" class="copy-icon" aria-hidden="true">
+        <rect x="8" y="8" width="12" height="13" rx="2"></rect>
+        <path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"
+        ></path>
+      </svg>
+      <svg viewBox="0 0 24 24" class="tick-icon" aria-hidden="true">
+        <path d="m5 12 4.5 4.5L19 7"></path>
+      </svg>
+    </button>
+  </div>
+  <span role="status"></span>
+</div>
+
+<script>
+  for (const snippet of document.querySelectorAll(".copy-command")) {
+    const code = snippet.querySelector("code")!;
+    const button = snippet.querySelector("button")!;
+    const feedback = snippet.querySelector<HTMLElement>('[role="status"]')!;
+    let reset: number;
+    button.addEventListener("click", async () => {
+      window.clearTimeout(reset);
+      try {
+        await navigator.clipboard.writeText(code.textContent!);
+        feedback.classList.add("sr-only");
+        feedback.textContent = "Copied to clipboard.";
+        button.setAttribute("data-copied", "");
+        reset = window.setTimeout(() => {
+          button.removeAttribute("data-copied");
+          feedback.textContent = "";
+        }, 2400);
+      } catch {
+        button.removeAttribute("data-copied");
+        feedback.classList.remove("sr-only");
+        const range = document.createRange();
+        range.selectNodeContents(code);
+        const selection = window.getSelection();
+        selection?.removeAllRanges();
+        selection?.addRange(range);
+        feedback.textContent =
+          "Use your device’s Copy action to copy the selected command.";
+      }
+    });
+    button.hidden = false;
+  }
+</script>
+
+<style>
+  .copy-command {
+    width: 100%;
+    min-width: 0;
+  }
+  .command-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    padding: 0.35rem 0.4rem 0.35rem 0.85rem;
+    border-radius: 0.4rem;
+    background: var(--lapis-canvas);
+  }
+  code {
+    font: 0.85rem/1.5 var(--sl-font-mono);
+    overflow-wrap: anywhere;
+    user-select: all;
+  }
+  button:not([hidden]) {
+    display: grid;
+    place-items: center;
+  }
+  button {
+    flex: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0.35rem;
+    background: transparent;
+    color: var(--lapis-ink-muted);
+    cursor: pointer;
+  }
+  button:hover,
+  button:focus-visible {
+    background: var(--lapis-surface-2);
+    color: var(--lapis-ink);
+  }
+  button svg {
+    width: 1.15rem;
+    height: 1.15rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  button:not([data-copied]) .tick-icon,
+  button[data-copied] .copy-icon {
+    display: none;
+  }
+  .tick-icon {
+    color: var(--lapis-primary);
+  }
+  button:focus-visible {
+    outline: 2px solid var(--lapis-primary);
+    outline-offset: 2px;
+  }
+  [role="status"] {
+    display: block;
+    color: var(--lapis-ink-muted);
+    font-size: 0.82rem;
+    line-height: 1.4;
+  }
+  .copy-command .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  [role="status"]:not(:empty, .sr-only) {
+    margin-top: 0.4rem;
+  }
+</style>

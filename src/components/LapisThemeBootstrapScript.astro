@@ -1,55 +1,36 @@
 <script is:inline>
   window.StarlightThemeProvider = (() => {
-    function isDocsPath(pathname) {
-      return (
-        pathname.indexOf("/help/") === 0 ||
-        pathname.indexOf("/developers/") === 0
-      );
+    const key = "starlight-theme";
+    const pageDefault = /^\/(help|developers)(\/|$)/.test(location.pathname)
+      ? "light"
+      : "dark";
+
+    function updatePickers(theme = document.documentElement.dataset.theme) {
+      const resolved =
+        theme === "light" || theme === "dark" ? theme : pageDefault;
+      document.documentElement.dataset.theme = resolved;
+      for (const button of document.querySelectorAll("[data-theme-switch]")) {
+        button.setAttribute("aria-checked", String(resolved === "dark"));
+      }
     }
 
-    function getPageDefaultTheme() {
-      return isDocsPath(document.location.pathname) ? "light" : "dark";
+    function restorePreference() {
+      let saved = null;
+      try {
+        saved = localStorage.getItem(key);
+      } catch {
+        /* Storage may be unavailable. */
+      }
+      updatePickers(saved);
     }
 
-    function resolveTheme(preference) {
-      if (preference === "light" || preference === "dark") return preference;
-      return getPageDefaultTheme();
-    }
-
-    const stored =
-      typeof localStorage !== "undefined" &&
-      localStorage.getItem("starlight-theme");
-    const preference =
-      stored === "light" || stored === "dark" ? stored : "auto";
-    document.documentElement.dataset.theme = resolveTheme(preference);
-
-    return {
-      updatePickers(theme) {
-        const stored =
-          typeof localStorage !== "undefined" &&
-          localStorage.getItem("starlight-theme");
-        const pickerValue =
-          theme === "light" || theme === "dark"
-            ? theme
-            : stored === "light" || stored === "dark"
-              ? stored
-              : "auto";
-        document
-          .querySelectorAll("starlight-theme-select")
-          .forEach((picker) => {
-            const select = picker.querySelector("select");
-            if (select) select.value = pickerValue;
-            const tmpl = document.querySelector("#theme-icons");
-            const newIcon =
-              tmpl && tmpl.content.querySelector("." + pickerValue);
-            if (newIcon) {
-              const oldIcon = picker.querySelector("svg.label-icon");
-              if (oldIcon) {
-                oldIcon.replaceChildren(...newIcon.cloneNode(true).childNodes);
-              }
-            }
-          });
-      },
-    };
+    restorePreference();
+    window.addEventListener("storage", (event) => {
+      if (event.key === key || event.key === null) restorePreference();
+    });
+    window.addEventListener("pageshow", (event) => {
+      if (event.persisted) restorePreference();
+    });
+    return { updatePickers };
   })();
 </script>

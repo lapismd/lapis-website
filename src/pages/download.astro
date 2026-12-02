@@ -1,0 +1,295 @@
+---
+import { Icon } from "@astrojs/starlight/components";
+import SiteLayout from "../components/SiteLayout.astro";
+import CopyCommand from "../components/CopyCommand.astro";
+import DesktopDownload from "../components/DesktopDownload.astro";
+import containers from "../../snapshots/container-images.json";
+import logo from "../assets/logo.svg";
+import { checksums, desktopArchives, release } from "../lib/desktop-release";
+
+const server = containers.images.find((image) => image.group === "server")!;
+const mods = containers.images.filter((image) => image.group === "mods");
+const version = release.tagName.replace(/^desktop-v/, "");
+const published = new Intl.DateTimeFormat("en-GB", {
+  dateStyle: "long",
+  timeZone: "UTC",
+}).format(new Date(release.publishedAt));
+---
+
+<SiteLayout title="Download Lapis Notes Desktop">
+  <main class="download-main">
+    <header class="download-hero">
+      <div class="download-icon">
+        <img src={logo.src} width="104" height="104" alt="" />
+      </div>
+      <h1>Lapis Notes Desktop</h1>
+      <p class="edition">Desktop preview <span>·</span> {version}</p>
+      <DesktopDownload onDownloadPage />
+      <p class="release-date">
+        Released <time datetime={release.publishedAt}>{published}</time>
+      </p>
+    </header>
+
+    <section aria-labelledby="web-title" class="download-section" id="browser">
+      <h2 id="web-title">Web app</h2>
+      <div class="builds">
+        <div class="build">
+          <div>
+            <h3><Icon name="window" />Lapis in your browser</h3><p>
+              Open a browser vault and try the workspace.
+            </p>
+          </div>
+          <a href="https://app.lapis.md/"
+            >Open web demo <Icon name="external" /></a
+          >
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="download-section"
+      id="platforms"
+      aria-labelledby="platforms-title"
+    >
+      <h2 id="platforms-title">Available downloads</h2>
+      <div class="builds">
+        <section class="build" id="macos">
+          <div>
+            <h3><Icon name="apple" />macOS</h3><p>
+              Apple Silicon · macOS 15 or later
+            </p>
+          </div>
+          <a href={desktopArchives.mac.url}
+            >Apple Silicon ZIP <Icon name="download" /></a
+          >
+        </section>
+        <section class="build" id="linux">
+          <div>
+            <h3><Icon name="linux" />Linux</h3><p>Ubuntu 24.04 · glibc 2.39</p>
+          </div>
+          <div class="archive-links">
+            <a href={desktopArchives.linuxX64.url}
+              >x64 archive <Icon name="download" /></a
+            >
+            <a href={desktopArchives.linuxArm.url}
+              >ARM64 archive <Icon name="download" /></a
+            >
+          </div>
+        </section>
+      </div>
+      <p class="guidance">
+        Read the <a href="/help/getting-started/download-and-install/"
+          >installation guide</a
+        > for system requirements and preview limitations. Verify your archive with
+        the <a href={checksums.url}>SHA-256 checksums</a>.
+      </p>
+    </section>
+
+    <section
+      class="download-section"
+      id="docker"
+      aria-labelledby="docker-title"
+    >
+      <h2 id="docker-title">Docker images</h2>
+      <div class="builds">
+        <div class="build">
+          <div>
+            <h3><Icon name="server" />Lapis Server</h3><p>
+              Self-host the web workspace on Linux AMD64 or ARM64.
+            </p>
+          </div>
+          <a href={server.packageUrl}
+            >Container registry <Icon name="external" /></a
+          >
+          <CopyCommand command={`docker pull ${server.image}`} />
+        </div>
+        <details class="image-group">
+          <summary>Agent mods and loader</summary>
+          <ul>
+            {
+              mods.map((image) => (
+                <li>
+                  <>
+                    <a href={image.packageUrl}>{image.name}</a>
+                    <code>{image.image}</code>
+                  </>
+                </li>
+              ))
+            }
+          </ul>
+        </details>
+      </div>
+      <p class="guidance">
+        See the <a href={server.source + "#run-a-published-image"}
+          >server setup instructions</a
+        > for configuration and storage. Image tags reviewed <time
+          datetime={containers.reviewedOn}
+          >{
+            new Intl.DateTimeFormat("en-GB", {
+              dateStyle: "long",
+              timeZone: "UTC",
+            }).format(new Date(containers.reviewedOn))
+          }</time
+        >.
+        <a href="https://github.com/orgs/lapismd/packages?ecosystem=container"
+          >Browse all container packages</a
+        >.
+      </p>
+    </section>
+  </main>
+</SiteLayout>
+
+<style>
+  .download-main {
+    width: min(46rem, calc(100% - 2.25rem));
+    margin: 0 auto;
+    padding-bottom: clamp(3rem, 7vw, 6rem);
+  }
+  .download-hero {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    padding: clamp(3rem, 8vw, 7rem) 0 clamp(3rem, 7vw, 5.5rem);
+  }
+  .download-icon {
+    width: clamp(5.6rem, 12vw, 8.75rem);
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    border-radius: 24%;
+    border: 1px solid var(--lapis-hairline-strong);
+    background: linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--lapis-primary) 12%, var(--lapis-surface-1)),
+      var(--lapis-surface-1)
+    );
+  }
+  .download-icon img {
+    width: 78%;
+    height: auto;
+  }
+  .download-hero h1 {
+    margin: 1.5rem 0 0.45rem;
+    font-size: clamp(2.25rem, 6.3vw, 4.1rem);
+    letter-spacing: -0.055em;
+    line-height: 1.04;
+  }
+  .edition,
+  .release-date,
+  .build p,
+  .guidance {
+    color: var(--lapis-ink-muted);
+  }
+  .edition {
+    margin: 0 0 1.65rem;
+    font-size: 1rem;
+  }
+  .edition span {
+    padding: 0 0.2rem;
+  }
+  .release-date {
+    font-size: 0.85rem;
+    margin: 0.9rem 0 0;
+  }
+  h2 {
+    font-size: clamp(1.45rem, 3vw, 2rem);
+    letter-spacing: -0.04em;
+    margin: 0 0 1rem;
+  }
+  .builds {
+    border: 1px solid var(--lapis-hairline-strong);
+    border-radius: 0.85rem;
+    overflow: clip;
+  }
+  .build {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .build {
+    padding: 1.35rem clamp(1rem, 3vw, 2rem);
+    background: var(--lapis-surface-1);
+    scroll-margin-top: 1rem;
+  }
+  .build + .build {
+    border-top: 1px solid var(--lapis-hairline-strong);
+  }
+  .build h3,
+  .build a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .build h3 {
+    margin: 0;
+    font-size: 1.15rem;
+  }
+  .build p {
+    margin: 0.35rem 0 0;
+    font-size: 0.9rem;
+  }
+  .archive-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.2rem;
+  }
+  a {
+    font-weight: 550;
+    text-underline-offset: 0.22em;
+  }
+  .build a {
+    text-decoration: none;
+  }
+  .build a:hover {
+    text-decoration: underline;
+  }
+  .guidance {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin: 0.9rem 0 0;
+  }
+  .download-section + .download-section {
+    margin-top: clamp(2.25rem, 5vw, 3.4rem);
+  }
+  .download-main code {
+    font-family: var(--sl-font-mono);
+    font-size: 0.85rem;
+    overflow-wrap: anywhere;
+  }
+  .image-group {
+    border-top: 1px solid var(--lapis-hairline-strong);
+    padding: 0 clamp(1rem, 3vw, 2rem);
+  }
+  .image-group summary {
+    padding: 1rem 0;
+    cursor: pointer;
+    font-weight: 550;
+  }
+  .image-group ul {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 1rem;
+  }
+  .image-group li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.25rem 1rem;
+    flex-wrap: wrap;
+    padding: 0.4rem 0;
+  }
+  .image-group code {
+    color: var(--lapis-ink-muted);
+  }
+  :target {
+    scroll-margin-top: 1rem;
+  }
+  @media (max-width: 520px) {
+    .build {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
+</style>

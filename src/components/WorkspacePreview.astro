@@ -1,0 +1,154 @@
+---
+import { Icon } from "@astrojs/starlight/components";
+import ProductCapture from "./ProductCapture.astro";
+
+const views = [
+  {
+    name: "Notes",
+    icon: "document",
+    scene: "desktop-workspace",
+    caption: "Write and link Markdown files in your vault.",
+  },
+  {
+    name: "Graph",
+    icon: "code-branch",
+    scene: "graph-overview",
+    caption: "Explore the links between notes in Graph.",
+  },
+  {
+    name: "Tasks",
+    icon: "approve-check",
+    scene: "tasks-planner",
+    caption: "Plan your day with tasks from your vault.",
+  },
+  {
+    name: "Notebook",
+    icon: "open-book",
+    scene: "notebook-workspace",
+    caption: "Run cells and read the results beside your notes.",
+  },
+  {
+    name: "Beancount",
+    icon: "analytics",
+    scene: "beancount-dashboard",
+    caption: "See your balances and cash flow at a glance.",
+  },
+] as const;
+---
+
+<figure class="workspace-preview" aria-label="Lapis workspace preview">
+  <div class="workspace-toolbar">
+    <div class="workspace-title">
+      <span class="window-lights" aria-hidden="true"><i></i><i></i><i></i></span
+      >
+      <span class="workspace-name">Lapis workspace</span>
+    </div>
+    <select class="workspace-chooser" aria-label="Workspace view" hidden>
+      {views.map(({ name }) => <option value={name}>{name}</option>)}
+    </select>
+    <div role="tablist" aria-label="Workspace views" hidden>
+      {
+        views.map(({ name, icon }, i) => (
+          <button
+            type="button"
+            role="tab"
+            id={"tab-" + name}
+            aria-controls={"panel-" + name}
+            aria-selected={i === 0 ? "true" : "false"}
+            tabindex={i === 0 ? 0 : -1}
+          >
+            <Icon name={icon} /> {name}
+          </button>
+        ))
+      }
+    </div>
+  </div>
+  {
+    views.map(({ name, scene, caption }, i) => (
+      <div
+        id={"panel-" + name}
+        class="workspace-panel"
+        role="tabpanel"
+        aria-label={name}
+        tabindex="0"
+        hidden={i !== 0}
+      >
+        <div class="workspace-image">
+          <ProductCapture scene={scene} loading={i === 0 ? "eager" : "lazy"} />
+        </div>
+        <p>{caption}</p>
+      </div>
+    ))
+  }
+</figure>
+
+<script>
+  const preview = document.querySelector(".workspace-preview")!;
+  const tablist = preview.querySelector<HTMLElement>('[role="tablist"]')!;
+  const tabs = Array.from(
+    tablist.querySelectorAll<HTMLButtonElement>('[role="tab"]'),
+  );
+  const chooser =
+    preview.querySelector<HTMLSelectElement>(".workspace-chooser")!;
+  const panels = Array.from(
+    preview.querySelectorAll<HTMLElement>(".workspace-panel"),
+  );
+  const narrow = window.matchMedia("(max-width: 680px)");
+  let selectedIndex = 0;
+
+  function select(index: number) {
+    selectedIndex = index;
+    chooser.selectedIndex = index;
+    tabs.forEach((tab, i) => {
+      const selected = i === index;
+      tab.setAttribute("aria-selected", String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      panels[i].hidden = !selected;
+    });
+  }
+  for (const [index, tab] of tabs.entries()) {
+    tab.addEventListener("click", () => {
+      select(index);
+      tab.focus();
+    });
+    tab.addEventListener("keydown", (event) => {
+      let next;
+      switch (event.key) {
+        case "ArrowRight":
+          next = (index + 1) % tabs.length;
+          break;
+        case "ArrowLeft":
+          next = (index + tabs.length - 1) % tabs.length;
+          break;
+        case "Home":
+          next = 0;
+          break;
+        case "End":
+          next = tabs.length - 1;
+          break;
+        default:
+          return;
+      }
+      event.preventDefault();
+      select(next);
+      tabs[next].focus();
+    });
+  }
+  chooser.addEventListener("change", () => select(chooser.selectedIndex));
+
+  function updateToolbar() {
+    const active = document.activeElement;
+    const moveFocus = active === chooser || tablist.contains(active);
+    chooser.hidden = !narrow.matches;
+    tablist.hidden = narrow.matches;
+    panels.forEach((panel, index) => {
+      panel.setAttribute("role", narrow.matches ? "region" : "tabpanel");
+      if (narrow.matches) panel.removeAttribute("aria-labelledby");
+      else panel.setAttribute("aria-labelledby", tabs[index].id);
+    });
+    if (moveFocus) (narrow.matches ? chooser : tabs[selectedIndex]).focus();
+  }
+
+  narrow.addEventListener("change", updateToolbar);
+  updateToolbar();
+</script>

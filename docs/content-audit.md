@@ -9,6 +9,11 @@ published `desktop-v2026.31.6-rc.1` release. Public archive URLs, sizes, digests
 the release's platform limitations are recorded in `snapshots/desktop-release.json`.
 The original authored-page review date remains November 1.
 
+On December 2, the installation guide was reviewed against the published
+`desktop-v2026.31.6-rc.5` release. The release snapshot records the three
+verified archives, limitations and checksum file. The community guide now
+includes the Lapis Discord channel and forum.
+
 On November 13, a second review added 18 missing plugin guides/status pages and
 updated Bases, Tasks and the overview. All 26 known IDs now map to a dedicated
 page, overview link and sidebar entry. `snapshots/plugins.json` pins the 19-entry

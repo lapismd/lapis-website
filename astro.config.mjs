@@ -261,7 +261,7 @@ export default defineConfig({
         PageSidebar: "./src/components/PageSidebar.astro",
         TwoColumnContent: "./src/components/TwoColumnContent.astro",
         ThemeProvider: "./src/components/LapisThemeProvider.astro",
-        ThemeSelect: "./src/components/LapisStarlightThemeSelect.astro",
+        ThemeSelect: "./src/components/LapisThemeSwitch.astro",
       },
       social: [
         {

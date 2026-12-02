@@ -1,0 +1,351 @@
+/* The hero, workspace and community share one reading edge. */
+.landing-main {
+  display: grid;
+  grid-template-columns: 1fr min(66rem, calc(100% - clamp(2rem, 9vw, 8rem))) 1fr;
+}
+.landing-main > * {
+  grid-column: 2;
+  min-width: 0;
+}
+.landing-hero {
+  padding-block: clamp(3rem, 7vw, 6.5rem) clamp(2.5rem, 5vw, 4.5rem);
+}
+.landing-hero h1 {
+  margin: 0;
+  color: var(--lapis-ink);
+  font-size: clamp(2.65rem, 6.4vw, 5.75rem);
+  font-weight: 620;
+  letter-spacing: -0.058em;
+  line-height: 1.025;
+}
+.landing-hero h1 span {
+  white-space: nowrap;
+  color: var(--lapis-primary);
+}
+.landing-hero > p {
+  margin: 1.25rem 0 1.65rem;
+  max-width: 41rem;
+  color: var(--lapis-ink-muted);
+  font-size: clamp(1.1rem, 2.1vw, 1.55rem);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.workspace-preview {
+  margin: 0;
+  border: 1px solid var(--lapis-hairline-strong);
+  border-radius: 0.85rem;
+  background: var(--lapis-surface-1);
+  overflow: clip;
+  box-shadow: 0 16px 45px -25px rgb(0 0 0 / 0.35);
+}
+.workspace-toolbar {
+  min-height: 2.25rem;
+  padding: 0.14rem clamp(0.5rem, 1.5vw, 0.95rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--lapis-hairline-strong);
+}
+.workspace-title,
+.window-lights {
+  display: inline-flex;
+  align-items: center;
+}
+.workspace-title {
+  gap: 0.7rem;
+}
+.window-lights {
+  gap: 0.27rem;
+}
+.window-lights i {
+  display: block;
+  width: 0.57rem;
+  height: 0.57rem;
+  border-radius: 50%;
+  background: #f36a62;
+}
+.window-lights i:nth-child(2) {
+  background: #e9b84d;
+}
+.window-lights i:nth-child(3) {
+  background: #64bf76;
+}
+.workspace-name {
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--lapis-ink-muted);
+}
+.workspace-toolbar [role="tablist"]:not([hidden]) {
+  display: inline-flex;
+  gap: 0.2rem;
+}
+.workspace-toolbar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.32rem;
+  background: transparent;
+  color: var(--lapis-ink-muted);
+  border: 1px solid transparent;
+  border-radius: 0.4rem;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 550;
+  min-height: 1.65rem;
+  padding: 0.12rem 0.6rem;
+  cursor: pointer;
+}
+.workspace-toolbar button:hover {
+  background: var(--lapis-surface-2);
+}
+.workspace-toolbar [aria-selected="true"] {
+  color: var(--lapis-ink);
+  background: var(--lapis-surface-2);
+  border-color: var(--lapis-hairline-strong);
+}
+.workspace-image {
+  aspect-ratio: 3 / 2;
+  background: var(--lapis-canvas);
+}
+.workspace-image img {
+  vertical-align: top;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.workspace-panel p {
+  margin: 0;
+  padding: 0.3rem 0.65rem;
+  border-top: 1px solid var(--lapis-hairline);
+  color: var(--lapis-ink-muted);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+.landing-plugins {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  margin-top: clamp(3.25rem, 7vw, 6rem);
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+  background: var(--lapis-surface-1);
+}
+.landing-plugins > * {
+  grid-column: 2;
+}
+.landing-plugins h2 {
+  margin: 0;
+  font-size: clamp(2.25rem, 5.3vw, 3.9rem);
+  font-weight: 620;
+  letter-spacing: -0.052em;
+  line-height: 1.06;
+}
+.landing-plugins header p {
+  max-width: 44rem;
+  margin: 1rem 0 0;
+  color: var(--lapis-ink-muted);
+  font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2.4vw, 1.8rem);
+  margin-top: clamp(2rem, 4.5vw, 3.5rem);
+}
+.feature-card {
+  --card-inset: clamp(1.2rem, 2.6vw, 2rem);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: clip;
+  border: 1px solid var(--lapis-hairline-strong);
+  border-radius: 0.85rem;
+  background: var(--lapis-canvas);
+}
+:root[data-theme="dark"] .feature-card {
+  background: var(--lapis-surface-2);
+}
+.feature-card:hover,
+.feature-card:focus-within {
+  border-color: var(--lapis-primary);
+}
+.feature-copy {
+  padding: var(--card-inset);
+}
+.feature-copy h3 {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+.feature-copy a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  color: var(--lapis-ink);
+  text-decoration: none;
+}
+.feature-copy a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.feature-copy svg {
+  color: var(--lapis-ink-muted);
+  font-size: 1rem;
+}
+.feature-copy p {
+  margin: 0.6rem 0 0;
+  color: var(--lapis-ink-muted);
+  font-size: clamp(1rem, 1.7vw, 1.15rem);
+  line-height: 1.5;
+}
+.feature-image {
+  margin-block-start: auto;
+  margin-inline-start: var(--card-inset);
+  aspect-ratio: 3 / 2;
+  overflow: clip;
+  border-start-start-radius: 0.65rem;
+  border-block-start: 1px solid var(--lapis-hairline-strong);
+  border-inline-start: 1px solid var(--lapis-hairline-strong);
+  background: var(--lapis-canvas);
+}
+/* Frame the relevant part of each reviewed capture inside the same window. */
+.feature-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(var(--zoom));
+  transform-origin: var(--origin);
+  vertical-align: top;
+}
+.feature-image[data-scene="markdown-overview"] {
+  --zoom: 2.5;
+  --origin: 55% 51%;
+}
+.feature-image[data-scene="graph-overview"] {
+  --zoom: 1.55;
+  --origin: 55% 52%;
+}
+.feature-image[data-scene="tasks-planner"] {
+  --zoom: 2.1;
+  --origin: 46% 30%;
+}
+.feature-image[data-scene="notebook-inputs"] {
+  --zoom: 2.1;
+  --origin: 54% 36%;
+}
+.feature-image[data-scene="bases-banner"] {
+  --zoom: 1.9;
+  --origin: 10% 22%;
+}
+.feature-image[data-scene="beancount-dashboard"] {
+  --zoom: 1.46;
+  --origin: 97% 71%;
+}
+.feature-registry {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  justify-self: start;
+  margin-top: 1.6rem;
+  font-weight: 550;
+  text-decoration: none;
+}
+.feature-registry:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+@media (max-width: 640px) {
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.landing-community {
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+}
+.landing-community header {
+  text-align: center;
+}
+.landing-community h2 {
+  margin: 0;
+  font-size: clamp(2rem, 4.4vw, 3.6rem);
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+}
+.community-registry {
+  margin-top: 1.45rem;
+  min-height: 2.85rem;
+  gap: 0.55rem;
+  padding-inline: 1.15rem;
+}
+.community-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.75rem, 2vw, 1.4rem);
+  margin-top: clamp(2rem, 4.4vw, 3.5rem);
+}
+.community-card {
+  display: block;
+  color: var(--lapis-ink);
+  background: var(--lapis-surface-1);
+  border: 1px solid var(--lapis-hairline-strong);
+  border-radius: 0.8rem;
+  padding: clamp(1.15rem, 2.4vw, 1.7rem);
+  text-decoration: none;
+}
+.community-card:hover {
+  border-color: var(--lapis-primary);
+}
+.community-card > svg {
+  color: var(--lapis-primary);
+}
+.community-card h3 {
+  margin: 0.8rem 0 0.45rem;
+  font-size: clamp(1.16rem, 2vw, 1.38rem);
+  line-height: 1.23;
+  letter-spacing: -0.025em;
+}
+.community-card p {
+  margin: 0;
+  color: var(--lapis-ink-muted);
+  line-height: 1.5;
+}
+@media (max-width: 680px) {
+  .community-cards {
+    grid-template-columns: 1fr;
+  }
+}
+.landing-main :is(a, button):focus-visible {
+  outline: 2px solid var(--lapis-primary);
+  outline-offset: 2px;
+}
+.workspace-panel:focus-visible {
+  outline: 2px solid var(--lapis-primary);
+  outline-offset: -3px;
+}
+.workspace-chooser {
+  max-inline-size: 100%;
+  min-block-size: 1.75rem;
+  padding-inline: 0.45rem;
+  border: 1px solid var(--lapis-hairline-strong);
+  border-radius: 0.4rem;
+  background: var(--lapis-surface-2);
+  color: var(--lapis-ink);
+  font: inherit;
+  font-size: 0.85rem;
+}
+.workspace-chooser:focus-visible {
+  outline: 2px solid var(--lapis-primary);
+  outline-offset: 2px;
+}
+@media (max-width: 24rem) {
+  .workspace-panel p {
+    /* Reserve two lines where captions wrap so switching tabs stays steady. */
+    min-height: calc(2lh + 0.6rem + 1px);
+  }
+}

@@ -1,0 +1,92 @@
+---
+import { Icon } from "@astrojs/starlight/components";
+---
+
+<button
+  type="button"
+  role="switch"
+  aria-label="Dark mode"
+  aria-checked="false"
+  title="Toggle dark mode"
+  data-theme-switch
+  hidden
+>
+  <span class="track" aria-hidden="true">
+    <Icon name="sun" /><Icon name="moon" />
+  </span>
+</button>
+
+<script>
+  import { initThemeSwitches } from "../lib/lapis-theme";
+  initThemeSwitches();
+</script>
+
+<style>
+  button:not([hidden]) {
+    display: inline-grid;
+    place-items: center;
+  }
+  button {
+    width: 3.3rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    border-radius: 0.55rem;
+  }
+  .track {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    justify-items: center;
+    width: 3.15rem;
+    height: 1.72rem;
+    padding: 2px;
+    border: 1px solid var(--lapis-hairline-strong);
+    border-radius: 2rem;
+    background: var(--lapis-surface-2);
+    color: var(--lapis-ink-muted);
+  }
+  .track::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset-block: 2px;
+    inset-inline-start: 2px;
+    width: calc((100% - 4px) / 2);
+    border-radius: 50%;
+    background: var(--lapis-canvas);
+    box-shadow: 0 0 0 1px var(--lapis-hairline-strong);
+  }
+  button[aria-checked="true"] .track::before {
+    transform: translateX(100%);
+    background: var(--lapis-primary-bold);
+  }
+  button[aria-checked="true"] .track :global(svg:last-child) {
+    color: var(--lapis-on-primary);
+  }
+  button[aria-checked="false"] .track :global(svg:first-child) {
+    color: var(--lapis-primary-bold);
+  }
+  .track :global(svg) {
+    width: 0.92rem;
+    height: 0.92rem;
+  }
+  button:hover .track {
+    border-color: var(--lapis-primary);
+  }
+  button:focus-visible {
+    outline: 2px solid var(--lapis-primary);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .track::before {
+      transition:
+        transform 140ms ease,
+        background-color 140ms ease;
+    }
+  }
+</style>

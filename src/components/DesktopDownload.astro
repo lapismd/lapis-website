@@ -1,0 +1,82 @@
+---
+import { Icon } from "@astrojs/starlight/components";
+import { desktopArchives } from "../lib/desktop-release";
+
+interface Props {
+  onDownloadPage?: boolean;
+}
+const { onDownloadPage = false } = Astro.props;
+const downloads = "/download/";
+---
+
+<div class="site-actions">
+  <a
+    class="site-button site-button--primary"
+    href={onDownloadPage ? "#platforms" : downloads}
+    data-desktop-download
+    data-macos-arm64={desktopArchives.mac.url}
+    data-linux-arm64={desktopArchives.linuxArm.url}
+    data-linux-x64={desktopArchives.linuxX64.url}
+  >
+    <Icon name="download" /><span
+      >{onDownloadPage ? "Choose a download" : "View desktop downloads"}</span
+    >
+  </a>
+  {
+    !onDownloadPage && (
+      <>
+        <a
+          class="site-button site-button--secondary"
+          href="https://app.lapis.md/"
+          data-web-demo
+        >
+          <Icon name="window" /> Open web demo
+        </a>
+        <a class="platforms-link" href={downloads} hidden>
+          All platforms
+        </a>
+      </>
+    )
+  }
+</div>
+
+<script>
+  import { detectDesktop } from "../lib/desktop-platform";
+  async function enhanceDownload() {
+    const download = document.querySelector<HTMLAnchorElement>(
+      "[data-desktop-download]",
+    )!;
+    const demo = document.querySelector<HTMLAnchorElement>("[data-web-demo]");
+    const all = document.querySelector<HTMLAnchorElement>(".platforms-link");
+    const label = download.querySelector("span")!;
+    const device = await detectDesktop(navigator);
+
+    if (device) {
+      const { os, architecture } = device;
+      const platform = os === "macos" ? "macOS" : "Linux";
+      if (architecture) {
+        const asset = download.getAttribute(`data-${os}-${architecture}`);
+        if (!asset) return;
+        download.href = asset;
+        label.textContent =
+          "Download preview for " +
+          (os === "macos" ? "macOS" : "Linux " + architecture);
+        download.title =
+          os === "macos"
+            ? "Desktop preview for Apple Silicon, macOS 15 or later"
+            : "Desktop preview for Ubuntu 24.04";
+      } else {
+        download.setAttribute("href", download.pathname + "#" + os);
+        label.textContent = "Choose " + platform + " preview";
+      }
+      if (all) all.hidden = false;
+    } else if (demo) {
+      download.classList.replace(
+        "site-button--primary",
+        "site-button--secondary",
+      );
+      demo.classList.replace("site-button--secondary", "site-button--primary");
+    }
+  }
+  void enhanceDownload();
+</script>
