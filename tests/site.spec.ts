@@ -40,14 +40,18 @@ for (const width of [375, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
     await expect(
-      page.getByRole("heading", { name: "Sharpen your notes." }),
+      page.getByRole("heading", {
+        name: "A workspace for your Markdown notes.",
+      }),
     ).toBeVisible();
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
     await page.getByLabel("Select theme").selectOption("light");
     await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
     await page.reload();
     await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-    await page.getByRole("link", { name: "Read help", exact: true }).click();
+    await page
+      .getByRole("link", { name: "Getting started", exact: true })
+      .click();
     await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
     await expect(page.locator("h1")).toHaveText("Create a vault");
     await page.keyboard.press("Tab");
@@ -162,7 +166,7 @@ for (const theme of ["light", "dark"]) {
     await page.screenshot({ path: `.local/review/developers-${theme}.png` });
     await page.goto("/");
     const hero = page.locator(
-      `.landing-hero img[data-product-theme="${theme}"]`,
+      `.workspace-preview [role="tabpanel"]:not([hidden]) img[data-product-theme="${theme}"]`,
     );
     await expect(hero).toBeVisible();
     await hero.evaluate((image) => (image as HTMLImageElement).decode());

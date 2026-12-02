@@ -1,0 +1,123 @@
+---
+import media from "../../snapshots/media.json";
+
+const views = [
+  {
+    name: "Notes",
+    scene: "desktop-workspace",
+    caption: "Write and link Markdown files in your vault.",
+  },
+  {
+    name: "Graph",
+    scene: "graph-overview",
+    caption: "Explore the links between notes in Graph.",
+  },
+  {
+    name: "Canvas",
+    scene: "canvas-banner",
+    caption: "Arrange notes on a board with the Canvas plugin.",
+  },
+].map((view) => ({
+  ...view,
+  captures: ["light", "dark"].map((theme) => {
+    const path = "media/" + view.scene + "." + theme + ".webp";
+    const capture = media.files.find((file) => file.path === path);
+    if (!capture)
+      throw new Error("Missing reviewed workspace capture: " + path);
+    return capture;
+  }),
+}));
+---
+
+<figure class="workspace-preview" aria-label="Lapis workspace preview">
+  <div class="workspace-toolbar">
+    <span class="workspace-name">Lapis workspace</span>
+    <div role="tablist" aria-label="Workspace views" hidden>
+      {
+        views.map(({ name }, i) => (
+          <button
+            type="button"
+            role="tab"
+            id={"tab-" + name}
+            aria-controls={"panel-" + name}
+            aria-selected={i === 0 ? "true" : "false"}
+            tabindex={i === 0 ? 0 : -1}
+          >
+            {name}
+          </button>
+        ))
+      }
+    </div>
+  </div>
+  {
+    views.map(({ name, captures, caption }, i) => (
+      <div
+        id={"panel-" + name}
+        role="tabpanel"
+        aria-label={name}
+        tabindex="0"
+        hidden={i !== 0}
+      >
+        <div class="workspace-image">
+          {captures.map((capture) => (
+            <img
+              src={"/" + capture.path}
+              alt={capture.alt}
+              width="2400"
+              height="1600"
+              data-product-theme={capture.theme}
+              loading={i === 0 ? "eager" : "lazy"}
+            />
+          ))}
+        </div>
+        <p>{caption}</p>
+      </div>
+    ))
+  }
+</figure>
+
+<script>
+  const preview = document.querySelector(".workspace-preview")!;
+  const tablist = preview.querySelector<HTMLElement>('[role="tablist"]')!;
+  const tabs = Array.from(
+    tablist.querySelectorAll<HTMLButtonElement>('[role="tab"]'),
+  );
+  function select(index: number) {
+    tabs.forEach((tab, i) => {
+      const selected = i === index;
+      tab.setAttribute("aria-selected", String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      document.getElementById(tab.getAttribute("aria-controls")!)!.hidden =
+        !selected;
+    });
+    tabs[index].focus();
+  }
+  for (const [index, tab] of tabs.entries()) {
+    tab.addEventListener("click", () => select(index));
+    tab.addEventListener("keydown", (event) => {
+      let next;
+      switch (event.key) {
+        case "ArrowRight":
+          next = (index + 1) % tabs.length;
+          break;
+        case "ArrowLeft":
+          next = (index + tabs.length - 1) % tabs.length;
+          break;
+        case "Home":
+          next = 0;
+          break;
+        case "End":
+          next = tabs.length - 1;
+          break;
+        default:
+          return;
+      }
+      event.preventDefault();
+      select(next);
+    });
+    document
+      .getElementById(tab.getAttribute("aria-controls")!)!
+      .setAttribute("aria-labelledby", tab.id);
+  }
+  tablist.hidden = false;
+</script>

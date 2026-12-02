@@ -1,0 +1,151 @@
+/* The hero, workspace and community share one reading edge. */
+.landing-main {
+  width: min(66rem, calc(100% - clamp(2rem, 9vw, 8rem)));
+  margin-inline: auto;
+}
+.landing-hero {
+  padding-block: clamp(3rem, 7vw, 6.5rem) clamp(2.5rem, 5vw, 4.5rem);
+}
+.landing-hero h1 {
+  margin: 0;
+  color: var(--lapis-ink);
+  font-size: clamp(2.65rem, 6.4vw, 5.75rem);
+  font-weight: 620;
+  letter-spacing: -0.058em;
+  line-height: 1.025;
+}
+.landing-hero h1 span {
+  display: block;
+  color: var(--lapis-primary);
+}
+.landing-hero > p {
+  margin: 1.25rem 0 1.65rem;
+  max-width: 41rem;
+  color: var(--lapis-ink-muted);
+  font-size: clamp(1.1rem, 2.1vw, 1.55rem);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.landing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+.landing-actions .site-button {
+  gap: 0.55rem;
+  min-height: 2.85rem;
+  padding: 0.7rem 1.1rem;
+  border-radius: 0.6rem;
+  font-weight: 600;
+  font-size: 0.98rem;
+}
+.platforms-link {
+  padding: 0.65rem 0.55rem;
+  color: var(--lapis-ink-muted);
+  text-underline-offset: 0.25em;
+  font-size: 0.9rem;
+}
+.workspace-preview {
+  margin: 0;
+  border: 1px solid var(--lapis-hairline-strong);
+  border-radius: 0.85rem;
+  background: var(--lapis-surface-1);
+  overflow: clip;
+  box-shadow: 0 16px 45px -25px rgb(0 0 0 / 0.35);
+}
+.workspace-toolbar {
+  min-height: 3.25rem;
+  padding: 0.45rem clamp(0.65rem, 1.8vw, 1.25rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--lapis-hairline-strong);
+}
+.workspace-name {
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--lapis-ink-muted);
+}
+.workspace-toolbar [role="tablist"]:not([hidden]) {
+  display: inline-flex;
+  gap: 0.2rem;
+}
+.workspace-toolbar button {
+  background: transparent;
+  color: var(--lapis-ink-muted);
+  border: 1px solid transparent;
+  border-radius: 0.4rem;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 550;
+  padding: 0.35rem 0.7rem;
+  cursor: pointer;
+}
+.workspace-toolbar button:hover {
+  background: var(--lapis-surface-2);
+}
+.workspace-toolbar [aria-selected="true"] {
+  color: var(--lapis-ink);
+  background: var(--lapis-surface-2);
+  border-color: var(--lapis-hairline-strong);
+}
+.workspace-image {
+  aspect-ratio: 3 / 2;
+  background: var(--lapis-canvas);
+}
+.workspace-image img {
+  vertical-align: top;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.workspace-preview [role="tabpanel"] p {
+  margin: 0;
+  padding: 0.75rem clamp(0.75rem, 2vw, 1.25rem);
+  min-height: 3rem;
+  border-top: 1px solid var(--lapis-hairline);
+  color: var(--lapis-ink-muted);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+.landing-community {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  padding-block: clamp(3.25rem, 7vw, 6rem);
+}
+.landing-community h2 {
+  margin: 0;
+  font-size: clamp(1.85rem, 4vw, 3rem);
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+}
+.landing-community p {
+  margin: 0.6rem 0 0;
+  color: var(--lapis-ink-muted);
+  line-height: 1.5;
+}
+.landing-main :is(a, button):focus-visible {
+  outline: 2px solid var(--lapis-primary);
+  outline-offset: 2px;
+}
+.workspace-preview [role="tabpanel"]:focus-visible {
+  outline: 2px solid var(--lapis-primary);
+  outline-offset: -3px;
+}
+@media (max-width: 480px) {
+  .landing-actions .site-button {
+    font-size: 0.9rem;
+    padding-inline: 0.85rem;
+  }
+  .workspace-toolbar button {
+    padding-inline: 0.46rem;
+  }
+  .workspace-preview [role="tabpanel"] p {
+    min-height: calc(2.9em + 1.5rem + 1px);
+  }
+}

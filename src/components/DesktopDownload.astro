@@ -1,0 +1,73 @@
+---
+import { Icon } from "@astrojs/starlight/components";
+import release from "../../snapshots/desktop-release.json";
+
+const guide = "/help/getting-started/download-and-install/";
+function archive(suffix: string) {
+  const asset = release.assets.find(({ name }) => name.endsWith(suffix));
+  if (!asset) throw new Error("Missing reviewed Desktop archive: " + suffix);
+  return asset.url;
+}
+---
+
+<div class="landing-actions">
+  <a
+    class="site-button site-button--primary"
+    href={guide}
+    data-desktop-download
+    data-macos-arm64={archive("-macos-arm64.zip")}
+    data-linux-arm64={archive("-linux-arm64.tar.gz")}
+    data-linux-x64={archive("-linux-x64.tar.gz")}
+  >
+    <Icon name="download" /><span>View desktop downloads</span>
+  </a>
+  <a
+    class="site-button site-button--secondary"
+    href="https://app.lapis.md/"
+    data-web-demo
+  >
+    <Icon name="window" /> Open web demo
+  </a>
+  <a class="platforms-link" href={guide} hidden>All platforms</a>
+</div>
+
+<script>
+  import { detectDesktop } from "../lib/desktop-platform";
+  async function enhanceDownload() {
+    const download = document.querySelector<HTMLAnchorElement>(
+      "[data-desktop-download]",
+    )!;
+    const demo = document.querySelector<HTMLAnchorElement>("[data-web-demo]")!;
+    const all = document.querySelector<HTMLAnchorElement>(".platforms-link")!;
+    const label = download.querySelector("span")!;
+    const device = await detectDesktop(navigator);
+
+    if (device) {
+      const { os, architecture } = device;
+      const platform = os === "macos" ? "macOS" : "Linux";
+      if (architecture) {
+        const asset = download.getAttribute(`data-${os}-${architecture}`);
+        if (!asset) return;
+        download.href = asset;
+        label.textContent =
+          "Download preview for " +
+          (os === "macos" ? "macOS" : "Linux " + architecture);
+        download.title =
+          os === "macos"
+            ? "Desktop preview for Apple Silicon, macOS 15 or later"
+            : "Desktop preview for Ubuntu 24.04";
+      } else {
+        download.setAttribute("href", all.getAttribute("href") + "#" + os);
+        label.textContent = "Choose " + platform + " preview";
+      }
+      all.hidden = false;
+    } else {
+      download.classList.replace(
+        "site-button--primary",
+        "site-button--secondary",
+      );
+      demo.classList.replace("site-button--secondary", "site-button--primary");
+    }
+  }
+  void enhanceDownload();
+</script>

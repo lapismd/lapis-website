@@ -367,9 +367,9 @@
       "path": "src/content/docs/help/getting-started/download-and-install.md",
       "route": "/help/getting-started/download-and-install/",
       "sources": ["desktop", "notes"],
-      "review": "Reviewed published Desktop 2026.31.6-rc.1 downloads and platform qualification limits; original behavior review retained.",
-      "sha256": "c2fdb24bf7f0b17a0c7751faa0595cb223a0eb96583fe7e158510c35d695d248",
-      "followUpReviewedOn": "2026-11-13"
+      "review": "Reviewed public Desktop 2026.31.6-rc.5 archive hashes, platform selection and release limits.",
+      "sha256": "74c0a45a557054bc1a34fa663cd7a3e69ef6e549f797963e4e2554d938c13e6f",
+      "followUpReviewedOn": "2026-12-02"
     },
     {
       "path": "src/content/docs/help/getting-started/first-note.md",
@@ -396,8 +396,9 @@
       "path": "src/content/docs/help/help-and-support/community-links.md",
       "route": "/help/help-and-support/community-links/",
       "sources": ["notes", "desktop", "plugins"],
-      "review": "Route source/issues to GitHub owners, preserve attribution and qualify compatibility.",
-      "sha256": "7bd10da3e1e31290dcdae0d4280f82f38eae7d99a8fa4116998b9dff2af51ddb"
+      "review": "Reviewed Lapis Discord and forum destinations alongside the owning GitHub repositories.",
+      "sha256": "669f49a1702b165b3fc072ac48f8f0bb1978239e578de74911f6fcebef8d0e3d",
+      "followUpReviewedOn": "2026-12-02"
     },
     {
       "path": "src/content/docs/help/help-and-support/faq.md",

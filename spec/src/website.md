@@ -11,6 +11,17 @@
 | LW-BUILD-001  | Frozen installs, checks and static builds MUST work without sibling checkouts or source services. Reviewed snapshots MUST include hashes and provenance and reject unsafe import paths or mismatched content.                                                |
 | LW-DEPLOY-001 | Deployment MUST preserve the lapis-md Pages project and lapis.md domain. Preview and production publication require authorization. Legacy publisher disablement MUST precede the first new production deployment, with a retained rollback deployment.       |
 
+On the homepage, Desktop downloads MUST use the reviewed release snapshot. A
+direct archive link requires a matching OS and architecture. An OS-only match
+opens the corresponding installation section. Other visitors MUST have a
+general download link and access to the web demo. The demo and installation
+guide MUST also be reachable with JavaScript disabled.
+
+The homepage MUST present Notes, Graph and Canvas in a single keyboard-operable
+workspace preview. Each view uses a reviewed, theme-matched capture at the
+same 3:2 aspect ratio. Notes is the initial view. The homepage MUST link to the
+Lapis Discord channel and forum from a Community section.
+
 The authored plugin inventory MUST cover every plugin in the reviewed public
 catalog and source manifests with a dedicated guide or explanatory status page,
 an overview link and navigation. Catalog versions, source revisions and raw
