@@ -422,6 +422,7 @@ a {
   gap: 1.5rem;
 }
 .site-footer__identity .site-footer__heading {
+  font-weight: 400;
   margin: 0 0 0.4rem;
 }
 .site-footer__brand {
@@ -448,6 +449,11 @@ a {
   display: flex;
   gap: 1.75rem;
   font-size: 0.95rem;
+}
+.site-footer__social a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
 }
 .site-footer__copyright {
   margin: 0;

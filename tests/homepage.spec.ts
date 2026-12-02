@@ -39,7 +39,7 @@ test("homepage actions and community destinations", async ({ page }) => {
   ).toHaveAttribute("href", "https://forum.lapis.md/");
 });
 
-for (const width of [375, 768, 1440]) {
+for (const width of [320, 375, 768, 1440]) {
   test("workspace preview at " + width + "px", async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
@@ -47,22 +47,35 @@ for (const width of [375, 768, 1440]) {
     for (const theme of ["light", "dark"]) {
       await setTheme(page, theme);
       await tabs.getByRole("tab", { name: "Notes" }).click();
-      await expect(tabs.getByRole("tab")).toHaveCount(4);
+      await expect(tabs.getByRole("tab")).toHaveCount(5);
       await expect(tabs.locator('button svg[aria-hidden="true"]')).toHaveCount(
-        4,
+        5,
       );
       expect(
         (await page.locator(".workspace-toolbar").boundingBox())!.height,
       ).toBeLessThanOrEqual(39);
       let firstHeight;
-      for (const name of ["Notes", "Graph", "Tasks", "Notebook"]) {
+      for (const name of ["Notes", "Graph", "Tasks", "Notebook", "Beancount"]) {
         const tab = tabs.getByRole("tab", { name });
         if (name !== "Notes") await page.keyboard.press("ArrowRight");
         await expect(tab).toBeFocused();
+        const tabBox = (await tab.boundingBox())!;
+        const toolbar = (await page
+          .locator(".workspace-toolbar")
+          .boundingBox())!;
+        expect(tabBox.x).toBeGreaterThanOrEqual(toolbar.x);
+        expect(tabBox.x + tabBox.width).toBeLessThanOrEqual(
+          toolbar.x + toolbar.width,
+        );
         await expect(tab).toHaveAttribute("aria-selected", "true");
         const panel = page.getByRole("tabpanel", { name, exact: true });
         const image = panel.locator('img[data-product-theme="' + theme + '"]');
         await expect(image).toBeVisible();
+        if (name === "Beancount")
+          await expect(image).toHaveAttribute(
+            "src",
+            "/media/beancount-dashboard." + theme + ".webp",
+          );
         const box = await image.evaluate(async (node) => {
           const img = node as HTMLImageElement;
           await img.decode();
@@ -77,12 +90,16 @@ for (const width of [375, 768, 1440]) {
         const frame = await page.locator("main figure").boundingBox();
         firstHeight ??= frame!.height;
         expect(frame!.height).toBe(firstHeight);
-        await expect(panel.locator("p")).toHaveText(/\S/);
+        const caption = panel.locator("p");
+        await expect(caption).toHaveText(/\S/);
+        expect((await caption.boundingBox())!.height).toBeLessThanOrEqual(
+          width < 400 ? 53 : 32,
+        );
       }
       await page.keyboard.press("Home");
       await expect(tabs.getByRole("tab", { name: "Notes" })).toBeFocused();
       await page.keyboard.press("End");
-      await expect(tabs.getByRole("tab", { name: "Notebook" })).toBeFocused();
+      await expect(tabs.getByRole("tab", { name: "Beancount" })).toBeFocused();
     }
     expect(
       await page.evaluate(
@@ -183,7 +200,7 @@ test("homepage fallback without JavaScript", async ({ browser, baseURL }) => {
     });
     await expect(preview.getByRole("img")).toHaveCount(1);
     await expect(preview.getByRole("img")).toBeVisible();
-    await expect(main.locator("#features").getByRole("img")).toHaveCount(4);
+    await expect(main.locator("#features").getByRole("img")).toHaveCount(6);
     await expect(main.getByRole("tablist")).toHaveCount(0);
     await main.getByRole("link", { name: "View desktop downloads" }).click();
     await expect(
@@ -209,6 +226,8 @@ test("plugin features link to the guides and registry", async ({ page }) => {
     ["Tasks", "/help/plugins/tasks/"],
     ["Notebook", "/help/plugins/notebook/"],
     ["Graph", "/help/plugins/graph-view/"],
+    ["Bases", "/help/plugins/bases/"],
+    ["Beancount", "https://registry.lapis.md/plugins/beancount/"],
   ]) {
     await expect(
       plugins.getByRole("link", { name, exact: true }),
@@ -320,7 +339,7 @@ test("copy the Docker pull command and recover from denied clipboard access", as
   await expect(tickIcon).toBeHidden();
 });
 
-test("feature cards show four illustrated workflows in both themes", async ({
+test("feature cards show six illustrated workflows in both themes", async ({
   page,
 }) => {
   await page.goto("/#features");
@@ -336,9 +355,11 @@ test("feature cards show four illustrated workflows in both themes", async ({
         "Graph",
         "Tasks",
         "Notebook",
+        "Bases",
+        "Beancount",
       ]);
       const images = features.getByRole("img");
-      await expect(images).toHaveCount(4);
+      await expect(images).toHaveCount(6);
       const boxes = [];
       for (const image of await images.all()) {
         await image.scrollIntoViewIfNeeded();
@@ -365,9 +386,13 @@ test("site footer groups links beside the Lapis brand", async ({ page }) => {
     await page.goto(route);
     const footer = page.getByRole("contentinfo");
     const nav = footer.getByRole("navigation", { name: "Footer" });
-    await expect(
-      footer.getByRole("list", { name: "Follow us" }).getByRole("link"),
-    ).toHaveText(["Discord", "GitHub"]);
+    const social = footer.getByRole("list", { name: "Follow us" });
+    await expect(social.getByRole("link")).toHaveText(["Discord", "GitHub"]);
+    await expect(social.locator('a svg[aria-hidden="true"]')).toHaveCount(2);
+    await expect(footer.getByRole("heading", { name: "Follow us" })).toHaveCSS(
+      "font-weight",
+      "400",
+    );
     await expect(
       footer.getByRole("link", { name: "Lapis Notes" }),
     ).toHaveAttribute("href", "/");

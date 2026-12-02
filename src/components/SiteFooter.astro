@@ -1,4 +1,5 @@
 ---
+import { Icon } from "@astrojs/starlight/components";
 import logo from "../assets/logo.svg";
 import { discordUrl, forumUrl, pluginRegistryUrl } from "../lib/site-nav";
 
@@ -63,8 +64,12 @@ const columns = [
       <div>
         <h2 class="site-footer__heading" id="follow-title">Follow us</h2>
         <ul class="site-footer__social" aria-labelledby="follow-title">
-          <li><a href={discordUrl}>Discord</a></li>
-          <li><a href="https://github.com/lapismd/lapis-desktop">GitHub</a></li>
+          <li><a href={discordUrl}><Icon name="discord" /> Discord</a></li>
+          <li>
+            <a href="https://github.com/lapismd/lapis-desktop"
+              ><Icon name="github" /> GitHub</a
+            >
+          </li>
         </ul>
       </div>
       <p class="site-footer__copyright">

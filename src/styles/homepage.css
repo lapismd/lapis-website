@@ -116,8 +116,7 @@
 }
 .workspace-preview [role="tabpanel"] p {
   margin: 0;
-  padding: 0.75rem clamp(0.75rem, 2vw, 1.25rem);
-  min-height: 3rem;
+  padding: 0.3rem 0.65rem;
   border-top: 1px solid var(--lapis-hairline);
   color: var(--lapis-ink-muted);
   font-size: 0.88rem;
@@ -240,6 +239,14 @@
   --zoom: 2.1;
   --origin: 54% 36%;
 }
+.feature-image[data-scene="bases-banner"] {
+  --zoom: 1.9;
+  --origin: 10% 22%;
+}
+.feature-image[data-scene="beancount-dashboard"] {
+  --zoom: 1.46;
+  --origin: 97% 71%;
+}
 .feature-registry {
   display: inline-flex;
   align-items: center;
@@ -321,18 +328,25 @@
   outline: 2px solid var(--lapis-primary);
   outline-offset: -3px;
 }
-@media (max-width: 480px) {
+@media (max-width: 680px) {
   .workspace-name {
     display: none;
   }
+}
+@media (max-width: 600px) {
   .workspace-toolbar button {
+    flex-direction: column;
+    gap: 0;
     min-height: 1.9rem;
+    padding: 0.1rem 0.45rem;
+    font-size: 0.77rem;
+    line-height: 1.1;
   }
-  .workspace-toolbar button {
-    padding-inline: 0.46rem;
-  }
+}
+@media (max-width: 24rem) {
   .workspace-preview [role="tabpanel"] p {
-    min-height: calc(2.9em + 1.5rem + 1px);
+    /* Reserve two lines where captions wrap so switching tabs stays steady. */
+    min-height: calc(2lh + 0.6rem + 1px);
   }
 }
 
@@ -345,8 +359,23 @@
     gap: 0.05rem;
   }
   .workspace-toolbar button {
+    padding-inline: 0.14rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .workspace-toolbar {
+    padding-inline: 0.2rem;
     gap: 0.2rem;
-    padding-inline: 0.25rem;
-    font-size: 0.77rem;
+  }
+  .window-lights {
+    gap: 0.125rem;
+  }
+  .window-lights i {
+    width: 0.32rem;
+    height: 0.32rem;
+  }
+  .workspace-toolbar button {
+    padding-inline: 0.06rem;
   }
 }

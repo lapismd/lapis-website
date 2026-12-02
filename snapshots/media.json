@@ -138,6 +138,40 @@
       "sha256": "5996ec81ef14d7af61617a1efe70ef5369e7ba986829ed8d33fde63215aa8423"
     },
     {
+      "path": "media/beancount-dashboard.dark.webp",
+      "theme": "dark",
+      "alt": "Beancount ledger dashboard in the full Lapis workspace with account navigation and balance charts.",
+      "storyId": "plugins-beancount-registry-screenshots--ledger-dashboard",
+      "sha256": "270a0b0f5e8e00dd45d4da9955529b8b5385f99b607b2b4ee1d0220f1f5f6c48",
+      "viewport": {
+        "width": 1200,
+        "height": 800
+      },
+      "deviceScaleFactor": 2,
+      "revision": "244a1c6ad45eeef8f8fee69a3fa9918dd1a2b5c1",
+      "repository": "https://github.com/lapismd/lapis-plugin-beancount",
+      "packageName": "@lapis-notes/lapis-plugin-beancount",
+      "version": "0.1.3",
+      "sourcePath": "registry-assets/banner.dark.webp"
+    },
+    {
+      "path": "media/beancount-dashboard.light.webp",
+      "theme": "light",
+      "alt": "Beancount ledger dashboard in the full Lapis workspace with account navigation and balance charts.",
+      "storyId": "plugins-beancount-registry-screenshots--ledger-dashboard",
+      "sha256": "4ec4f523dba471f802485bfcfbff91779fa07548037fae5f06c67392b6a79007",
+      "viewport": {
+        "width": 1200,
+        "height": 800
+      },
+      "deviceScaleFactor": 2,
+      "revision": "244a1c6ad45eeef8f8fee69a3fa9918dd1a2b5c1",
+      "repository": "https://github.com/lapismd/lapis-plugin-beancount",
+      "packageName": "@lapis-notes/lapis-plugin-beancount",
+      "version": "0.1.3",
+      "sourcePath": "registry-assets/banner.light.webp"
+    },
+    {
       "path": "media/canvas-banner.dark.webp",
       "sourcePath": "packages/canvas/registry-assets/banner.dark.webp",
       "storyId": "plugins-canvas-registry-screenshots--overview",
