@@ -34,7 +34,8 @@ guide MUST cover installation and scoped Desktop and Server connections.
 The CLI page MUST show syntax-highlighted, copyable shell examples and name
 the installed executable and command link paths in macOS and Linux tabs.
 Installation steps MUST be presented as an ordered timeline. Documentation terminal frames
-MUST connect the header to the code and wrap long shell commands in the viewport.
+MUST connect the header to the code, place the copy action at the right of
+the header, and wrap long shell commands in the viewport.
 The Create a vault guide MUST frame the launcher controls without its empty
 lower area, using both reviewed theme variants.
 

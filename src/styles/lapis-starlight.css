@@ -680,6 +680,31 @@ a {
   background: color-mix(in srgb, var(--lapis-surface-3) 72%, transparent);
 }
 
+.sl-markdown-content .expressive-code .frame.is-terminal .copy {
+  inset-block-start: 0.25rem;
+  inset-inline-end: 0.45rem;
+}
+
+.sl-markdown-content .expressive-code .frame.is-terminal .copy button {
+  width: 1.55rem;
+  height: 1.55rem;
+  background: transparent;
+  opacity: 1;
+}
+
+.sl-markdown-content .expressive-code .frame.is-terminal .copy button::before {
+  border: 0;
+}
+
+.sl-markdown-content
+  .expressive-code
+  .frame.is-terminal
+  .copy
+  button:focus-visible {
+  outline: 2px solid var(--lapis-primary);
+  outline-offset: -2px;
+}
+
 .docs-media {
   display: grid;
   gap: 0.75rem;
@@ -844,8 +869,16 @@ a {
   text-decoration-line: underline;
 }
 
+.product-media--launcher {
+  overflow: clip;
+  border-radius: 8px;
+  background: transparent;
+}
+
 .product-media--launcher img {
   aspect-ratio: 12 / 5;
   object-fit: cover;
   object-position: top;
+  transform: scale(1.12);
+  vertical-align: top;
 }

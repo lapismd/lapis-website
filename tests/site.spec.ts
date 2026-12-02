@@ -326,6 +326,11 @@ test("Create a vault crops the empty area below the launcher", async ({
     await expect(image).toHaveCSS("object-fit", "cover");
     await expect(image).toHaveCSS("object-position", "50% 0%");
     const rect = (await image.boundingBox())!;
-    expect(rect.width / rect.height).toBeCloseTo(2.4, 1);
+    const frame = (await page
+      .locator(".product-media--launcher")
+      .boundingBox())!;
+    expect(frame.width / frame.height).toBeCloseTo(2.4, 1);
+    expect(rect.width).toBeGreaterThan(frame.width);
+    expect(rect.height).toBeGreaterThan(frame.height);
   }
 });

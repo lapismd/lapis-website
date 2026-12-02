@@ -96,6 +96,15 @@ test("documentation terminals join their headers and wrap long commands", async 
   page,
 }) => {
   await page.setViewportSize({ width: 1046, height: 989 });
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", {
+      value: {
+        writeText: async (text: string) => {
+          document.documentElement.dataset.copied = text;
+        },
+      },
+    });
+  });
   await page.goto("/help/getting-started/cli/");
   const terminals = page.locator(".expressive-code .frame.is-terminal");
   await expect(terminals).toHaveCount(4);
@@ -109,16 +118,35 @@ test("documentation terminals join their headers and wrap long commands", async 
       const layout = await terminal.evaluate((frame) => {
         const header = frame.querySelector("figcaption")!;
         const pre = frame.querySelector("pre")!;
+        const button = frame
+          .querySelector(".copy button")!
+          .getBoundingClientRect();
+        const bar = header.getBoundingClientRect();
         return {
+          copyInHeader:
+            button.top - bar.top >= 3 && bar.bottom - button.bottom >= 3,
+          copyAtRight:
+            button.right < bar.right && bar.right - button.right < 16,
           gap:
             pre.getBoundingClientRect().top -
             header.getBoundingClientRect().bottom,
           overflow: pre.scrollWidth - pre.clientWidth,
         };
       });
-      expect(layout).toEqual({ gap: 0, overflow: 0 });
+      expect(layout).toEqual({
+        gap: 0,
+        overflow: 0,
+        copyInHeader: true,
+        copyAtRight: true,
+      });
     }
   }
+  await terminals.nth(2).getByRole("button", { name: /copy/i }).press("Enter");
+  await expect(page.locator("html")).toHaveAttribute(
+    "data-copied",
+    'lapis --target desktop note list --vault "$VAULT_ID" --limit 25\n' +
+      'lapis --target desktop note read --vault "$VAULT_ID" --path "Inbox/Meeting notes.md"',
+  );
 });
 
 test("CLI install timeline and platform tabs expose the correct paths", async ({
@@ -126,6 +154,15 @@ test("CLI install timeline and platform tabs expose the correct paths", async ({
 }) => {
   await page.goto("/cli/#install");
   const install = page.getByRole("region", { name: "Install Lapis CLI" });
+  const releaseLink = install.getByRole("link", {
+    name: "CLI releases and checksums",
+  });
+  await expect(releaseLink).toHaveAttribute(
+    "href",
+    "https://github.com/lapismd/lapis-server/releases/tag/v" + cli.version,
+  );
+  await expect(releaseLink).toHaveClass(/site-button--secondary/);
+  await expect(releaseLink.locator("svg")).toBeVisible();
   const steps = install.getByRole("list").filter({
     has: page.getByRole("heading", { name: "Download and verify" }),
   });

@@ -207,9 +207,11 @@ const installPlatforms = [
           >
         </aside>
       </div>
-      <a href={cliReleasePage}
-        >CLI releases and checksums <Icon name="external" /></a
-      >
+      <div class="site-actions">
+        <a class="site-button site-button--secondary" href={cliReleasePage}>
+          <Icon name="forward-slash" /> CLI releases and checksums
+        </a>
+      </div>
     </section>
   </main>
 </SiteLayout>
@@ -251,7 +253,7 @@ const installPlatforms = [
     font-size: clamp(1.05rem, 1.8vw, 1.3rem);
     line-height: 1.55;
   }
-  .cli-hero .site-button {
+  .cli-main .site-button {
     transition-property: border-color;
   }
   .cli-terminal {
