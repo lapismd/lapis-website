@@ -134,6 +134,13 @@ test("mobile workspace chooser keeps the selection on resize", async ({
   const tabs = page.getByRole("tablist", { name: "Workspace views" });
   await expect(tabs).toBeHidden();
   await expect(chooser).toHaveValue("Notes");
+  const chevron = chooser.locator("..").locator("svg");
+  await expect(chevron).toBeVisible();
+  const chooserBounds = (await chooser.boundingBox())!;
+  const iconBounds = (await chevron.boundingBox())!;
+  expect(
+    chooserBounds.x + chooserBounds.width - iconBounds.x - iconBounds.width,
+  ).toBeGreaterThanOrEqual(8);
   await chooser.selectOption("Beancount");
   await expect(
     page.getByRole("region", { name: "Beancount", exact: true }),

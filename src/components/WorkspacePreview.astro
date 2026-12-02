@@ -43,9 +43,12 @@ const views = [
       >
       <span class="workspace-name">Lapis workspace</span>
     </div>
-    <select class="workspace-chooser" aria-label="Workspace view" hidden>
-      {views.map(({ name }) => <option value={name}>{name}</option>)}
-    </select>
+    <div class="workspace-chooser-control" hidden>
+      <select class="workspace-chooser" aria-label="Workspace view">
+        {views.map(({ name }) => <option value={name}>{name}</option>)}
+      </select>
+      <Icon name="down-caret" />
+    </div>
     <div role="tablist" aria-label="Workspace views" hidden>
       {
         views.map(({ name, icon }, i) => (
@@ -88,8 +91,10 @@ const views = [
   const tabs = Array.from(
     tablist.querySelectorAll<HTMLButtonElement>('[role="tab"]'),
   );
-  const chooser =
-    preview.querySelector<HTMLSelectElement>(".workspace-chooser")!;
+  const chooserControl = preview.querySelector<HTMLElement>(
+    ".workspace-chooser-control",
+  )!;
+  const chooser = chooserControl.querySelector("select")!;
   const panels = Array.from(
     preview.querySelectorAll<HTMLElement>(".workspace-panel"),
   );
@@ -139,7 +144,7 @@ const views = [
   function updateToolbar() {
     const active = document.activeElement;
     const moveFocus = active === chooser || tablist.contains(active);
-    chooser.hidden = !narrow.matches;
+    chooserControl.hidden = !narrow.matches;
     tablist.hidden = narrow.matches;
     panels.forEach((panel, index) => {
       panel.setAttribute("role", narrow.matches ? "region" : "tabpanel");
