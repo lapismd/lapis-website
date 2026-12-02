@@ -1,34 +1,43 @@
 ---
 import { Icon } from "@astrojs/starlight/components";
-import release from "../../snapshots/desktop-release.json";
+import { desktopArchives } from "../lib/desktop-release";
 
-const guide = "/help/getting-started/download-and-install/";
-function archive(suffix: string) {
-  const asset = release.assets.find(({ name }) => name.endsWith(suffix));
-  if (!asset) throw new Error("Missing reviewed Desktop archive: " + suffix);
-  return asset.url;
+interface Props {
+  onDownloadPage?: boolean;
 }
+const { onDownloadPage = false } = Astro.props;
+const downloads = "/download/";
 ---
 
-<div class="landing-actions">
+<div class="site-actions">
   <a
     class="site-button site-button--primary"
-    href={guide}
+    href={onDownloadPage ? "#platforms" : downloads}
     data-desktop-download
-    data-macos-arm64={archive("-macos-arm64.zip")}
-    data-linux-arm64={archive("-linux-arm64.tar.gz")}
-    data-linux-x64={archive("-linux-x64.tar.gz")}
+    data-macos-arm64={desktopArchives.mac.url}
+    data-linux-arm64={desktopArchives.linuxArm.url}
+    data-linux-x64={desktopArchives.linuxX64.url}
   >
-    <Icon name="download" /><span>View desktop downloads</span>
+    <Icon name="download" /><span
+      >{onDownloadPage ? "Choose a download" : "View desktop downloads"}</span
+    >
   </a>
-  <a
-    class="site-button site-button--secondary"
-    href="https://app.lapis.md/"
-    data-web-demo
-  >
-    <Icon name="window" /> Open web demo
-  </a>
-  <a class="platforms-link" href={guide} hidden>All platforms</a>
+  {
+    !onDownloadPage && (
+      <>
+        <a
+          class="site-button site-button--secondary"
+          href="https://app.lapis.md/"
+          data-web-demo
+        >
+          <Icon name="window" /> Open web demo
+        </a>
+        <a class="platforms-link" href={downloads} hidden>
+          All platforms
+        </a>
+      </>
+    )
+  }
 </div>
 
 <script>
@@ -37,8 +46,8 @@ function archive(suffix: string) {
     const download = document.querySelector<HTMLAnchorElement>(
       "[data-desktop-download]",
     )!;
-    const demo = document.querySelector<HTMLAnchorElement>("[data-web-demo]")!;
-    const all = document.querySelector<HTMLAnchorElement>(".platforms-link")!;
+    const demo = document.querySelector<HTMLAnchorElement>("[data-web-demo]");
+    const all = document.querySelector<HTMLAnchorElement>(".platforms-link");
     const label = download.querySelector("span")!;
     const device = await detectDesktop(navigator);
 
@@ -57,11 +66,11 @@ function archive(suffix: string) {
             ? "Desktop preview for Apple Silicon, macOS 15 or later"
             : "Desktop preview for Ubuntu 24.04";
       } else {
-        download.setAttribute("href", all.getAttribute("href") + "#" + os);
+        download.setAttribute("href", download.pathname + "#" + os);
         label.textContent = "Choose " + platform + " preview";
       }
-      all.hidden = false;
-    } else {
+      if (all) all.hidden = false;
+    } else if (demo) {
       download.classList.replace(
         "site-button--primary",
         "site-button--secondary",

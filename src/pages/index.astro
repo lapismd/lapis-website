@@ -2,16 +2,80 @@
 import { Icon } from "@astrojs/starlight/components";
 import SiteLayout from "../components/SiteLayout.astro";
 import DesktopDownload from "../components/DesktopDownload.astro";
+import ProductCapture from "../components/ProductCapture.astro";
 import WorkspacePreview from "../components/WorkspacePreview.astro";
 import "../styles/homepage.css";
+import { discordUrl, forumUrl, pluginRegistryUrl } from "../lib/site-nav";
+
+const features = [
+  {
+    title: "Links",
+    description:
+      "Connect a meeting note to a project with a wiki link. Embed a heading when you want the original passage to appear in both places.",
+    href: "/help/editing/links-embeds-and-tags/",
+    scene: "markdown-overview",
+    alt: "A Markdown note linking to Ideas and displaying an embedded passage.",
+  },
+  {
+    title: "Graph",
+    description:
+      "See which notes point to the same idea. Follow a connection to open a note, or zoom out to see how a topic fits into your vault.",
+    href: "/help/plugins/graph-view/",
+    scene: "graph-overview",
+    alt: "A cluster of notes connected by links in the vault graph.",
+  },
+  {
+    title: "Tasks",
+    description:
+      "Bring tasks from different project notes into one daily planner. Open a task to review its schedule, checklist, and comments.",
+    href: "/help/plugins/tasks/",
+    scene: "tasks-planner",
+    alt: "The daily planner with scheduled tasks pulled from project notes.",
+  },
+  {
+    title: "Notebook",
+    description:
+      "Query vault files with SQL or run a JavaScript calculation. Keep the result beside the explanation in the same notebook.",
+    href: "/help/plugins/notebook/",
+    scene: "notebook-inputs",
+    alt: "An interactive input and its calculated output in a Lapis notebook.",
+  },
+];
+
+const communityCards = [
+  {
+    icon: "discord",
+    title: "Open Discord",
+    description:
+      "Chat with other Lapis users about your vault, plugins, and daily setup.",
+    href: discordUrl,
+  },
+  {
+    icon: "comment",
+    title: "Visit the forum",
+    description:
+      "Ask a question, share an idea, or write up a workflow others can try.",
+    href: forumUrl,
+  },
+  {
+    icon: "open-book",
+    title: "Developer docs",
+    description:
+      "Build your first plugin, explore the workspace API, and learn how to publish it.",
+    href: "/developers/",
+  },
+] as const;
 ---
 
-<SiteLayout title="Lapis Notes — a local-first Markdown workspace">
+<SiteLayout title="Lapis Notes — a home for your ideas">
   <main class="landing-main">
     <section class="landing-hero" aria-labelledby="hero-title">
-      <h1 id="hero-title">A workspace for your <span>Markdown notes.</span></h1>
+      <h1 id="hero-title">
+        A home for <span>your ideas.</span>
+      </h1>
       <p>
-        Write in local Markdown files and follow the links between your notes.
+        Write down a thought, connect it to another, and keep your notes on your
+        own device.
       </p>
       <DesktopDownload />
     </section>
@@ -19,27 +83,67 @@ import "../styles/homepage.css";
     <WorkspacePreview />
 
     <section
+      id="features"
+      class="landing-plugins"
+      aria-labelledby="plugins-title"
+    >
+      <header>
+        <h2 id="plugins-title">Put your notes to work.</h2>
+        <p>
+          A project can start with a line in your daily note. Link it to your
+          research, plan the next step, or work through a question in a
+          notebook.
+        </p>
+      </header>
+      <div class="feature-grid">
+        {
+          features.map(({ title, description, scene, alt, href }) => (
+            <article class="feature-card">
+              <div class="feature-copy">
+                <h3>
+                  <a href={href}>
+                    {title}
+                    <Icon name="right-arrow" />
+                  </a>
+                </h3>
+                <p>{description}</p>
+              </div>
+              <div class="feature-image" data-scene={scene}>
+                <ProductCapture scene={scene} alt={alt} />
+              </div>
+            </article>
+          ))
+        }
+      </div>
+      <a class="feature-registry" href={pluginRegistryUrl}
+        >Browse the plugin registry <Icon name="right-arrow" /></a
+      >
+    </section>
+
+    <section
       id="community"
       class="landing-community"
       aria-labelledby="community-title"
     >
-      <div>
-        <h2 id="community-title">Community</h2>
-        <p>Ask a question, share your setup, or meet other Lapis users.</p>
-      </div>
-      <div class="landing-actions">
+      <header>
+        <h2 id="community-title">Meet the Lapis community</h2>
         <a
-          class="site-button site-button--secondary"
-          href="https://discord.com/channels/1511718088381562940/1511719335909916807"
+          class="site-button site-button--primary community-registry"
+          href={pluginRegistryUrl}
         >
-          <Icon name="discord" /> Open Discord
+          <Icon name="puzzle" /> Explore the plugin registry
         </a>
-        <a
-          class="site-button site-button--secondary"
-          href="https://forum.lapis.md/"
-        >
-          <Icon name="comment" /> Visit the forum
-        </a>
+      </header>
+      <div class="community-cards">
+        {
+          communityCards.map(({ icon, title, description, href }) => (
+            <a class="community-card" href={href}>
+              <Icon name={icon} size="1.55rem" />
+              <h3>{title}</h3>
+              <p>{description}</p>
+            </a>
+          ))
+        }
       </div>
     </section>
   </main>

@@ -1,0 +1,31 @@
+---
+import media from "../../snapshots/media.json";
+
+interface Props {
+  scene: string;
+  alt?: string;
+  loading?: "eager" | "lazy";
+}
+
+const { scene, alt, loading = "lazy" } = Astro.props;
+const captures = ["light", "dark"].map((theme) => {
+  const path = `media/${scene}.${theme}.webp`;
+  const capture = media.files.find((file) => file.path === path);
+  if (!capture) throw new Error("Missing reviewed product capture: " + path);
+  return capture;
+});
+---
+
+{
+  captures.map((capture) => (
+    <img
+      src={"/" + capture.path}
+      alt={alt ?? capture.alt}
+      width="2400"
+      height="1600"
+      data-product-theme={capture.theme}
+      loading={loading}
+      decoding="async"
+    />
+  ))
+}

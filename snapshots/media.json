@@ -714,6 +714,40 @@
       },
       "deviceScaleFactor": 2,
       "sha256": "68e5f5f5769f47dbf0e90f1be949e5e183e7e09d34d17b324f0d8cb0a3337ae5"
+    },
+    {
+      "path": "media/tasks-planner.dark.webp",
+      "theme": "dark",
+      "alt": "Tasks daily planner in the real Lapis workspace with Explorer, project lists, a calendar and populated task rows.",
+      "storyId": "plugins-tasks-registry-screenshots--daily-planner",
+      "sha256": "8d2bcad5e4458f0fb79de29a32ec1f7cd41a3bc6f5fbc155c3221658063c5a26",
+      "viewport": {
+        "width": 1200,
+        "height": 800
+      },
+      "deviceScaleFactor": 2,
+      "revision": "5d9dc0046ef46e0c34c295d7c4682e598434efa5",
+      "repository": "https://github.com/lapismd/lapis-plugin-tasks",
+      "packageName": "@lapis-notes/lapis-plugin-tasks",
+      "version": "0.3.0",
+      "sourcePath": "registry-assets/banner.dark.webp"
+    },
+    {
+      "path": "media/tasks-planner.light.webp",
+      "theme": "light",
+      "alt": "Tasks daily planner in the real Lapis workspace with Explorer, project lists, a calendar and populated task rows.",
+      "storyId": "plugins-tasks-registry-screenshots--daily-planner",
+      "sha256": "13be24c95fad49e86e5cd94fbb93f988b2ec2027724c1c9734c092ddfd18c641",
+      "viewport": {
+        "width": 1200,
+        "height": 800
+      },
+      "deviceScaleFactor": 2,
+      "revision": "5d9dc0046ef46e0c34c295d7c4682e598434efa5",
+      "repository": "https://github.com/lapismd/lapis-plugin-tasks",
+      "packageName": "@lapis-notes/lapis-plugin-tasks",
+      "version": "0.3.0",
+      "sourcePath": "registry-assets/banner.light.webp"
     }
   ]
 }

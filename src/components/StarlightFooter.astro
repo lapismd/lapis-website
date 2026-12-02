@@ -1,4 +1,5 @@
 ---
+import { pluginRegistryUrl } from "../lib/site-nav";
 import EditLink from "@astrojs/starlight/components/EditLink.astro";
 import LastUpdated from "@astrojs/starlight/components/LastUpdated.astro";
 import Pagination from "@astrojs/starlight/components/Pagination.astro";
@@ -7,6 +8,11 @@ import Pagination from "@astrojs/starlight/components/Pagination.astro";
 <footer class="sl-page-footer sl-flex">
   <div class="meta sl-flex">
     <EditLink />
+    {
+      Astro.locals.starlightRoute.hasSidebar && (
+        <a href={pluginRegistryUrl}>Plugin registry</a>
+      )
+    }
     <LastUpdated />
   </div>
   <Pagination />

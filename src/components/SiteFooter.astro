@@ -1,79 +1,95 @@
 ---
-const appUrl = "/help/getting-started/download-and-install/";
-const year = new Date().getFullYear();
+import logo from "../assets/logo.svg";
+import { discordUrl, forumUrl, pluginRegistryUrl } from "../lib/site-nav";
 
 const columns = [
-  {
-    title: "Lapis Notes",
-    links: [
-      { label: "Overview", href: "/" },
-      { label: "Help", href: "/help/" },
-      { label: "Developers", href: "/developers/" },
-      { label: "Desktop preview", href: appUrl },
-    ],
-  },
-  {
-    title: "Learn",
-    links: [
-      {
-        label: "Getting started",
-        href: "/help/getting-started/create-a-vault/",
-      },
-      { label: "FAQ", href: "/help/help-and-support/faq/" },
-      {
-        label: "Attributions",
-        href: "/help/help-and-support/attributions/",
-      },
-      {
-        label: "Report a bug",
-        href: "/help/help-and-support/report-a-bug/",
-      },
-    ],
-  },
-  {
-    title: "Legal",
-    links: [
-      { label: "License", href: "/license/" },
-      { label: "Terms", href: "/terms/" },
-      { label: "Privacy", href: "/privacy/" },
-    ],
-  },
-  {
-    title: "Community",
-    links: [
-      {
-        label: "Source",
-        href: "https://github.com/lapismd/lapis-desktop",
-      },
-      {
-        label: "Community links",
-        href: "/help/help-and-support/community-links/",
-      },
-    ],
-  },
+  [
+    {
+      title: "Get started",
+      links: [
+        { label: "Overview", href: "/" },
+        { label: "Download", href: "/download/" },
+        { label: "Web demo", href: "https://app.lapis.md/" },
+        {
+          label: "Getting started",
+          href: "/help/getting-started/create-a-vault/",
+        },
+      ],
+    },
+  ],
+  [
+    {
+      title: "Learn",
+      links: [
+        { label: "Help", href: "/help/" },
+        { label: "Developers", href: "/developers/" },
+        { label: "FAQ", href: "/help/help-and-support/faq/" },
+        { label: "Report a bug", href: "/help/help-and-support/report-a-bug/" },
+      ],
+    },
+    {
+      title: "Resources",
+      links: [
+        { label: "License", href: "/license/" },
+        { label: "Terms", href: "/terms/" },
+        { label: "Privacy", href: "/privacy/" },
+        { label: "Attributions", href: "/help/help-and-support/attributions/" },
+      ],
+    },
+  ],
+  [
+    {
+      title: "Community",
+      links: [
+        { label: "Plugin registry", href: pluginRegistryUrl },
+        { label: "Forum", href: forumUrl },
+        {
+          label: "Community links",
+          href: "/help/help-and-support/community-links/",
+        },
+      ],
+    },
+  ],
 ];
 ---
 
-<footer class="site-footer">
+<footer class="site-footer" id="footer">
   <div class="site-footer__inner">
-    <div class="site-footer__grid">
+    <div class="site-footer__identity">
+      <a class="site-footer__brand" href="/">
+        <img src={logo.src} width="32" height="32" alt="" />
+        Lapis Notes
+      </a>
+      <div>
+        <h2 class="site-footer__heading" id="follow-title">Follow us</h2>
+        <ul class="site-footer__social" aria-labelledby="follow-title">
+          <li><a href={discordUrl}>Discord</a></li>
+          <li><a href="https://github.com/lapismd/lapis-desktop">GitHub</a></li>
+        </ul>
+      </div>
+      <p class="site-footer__copyright">
+        © {new Date().getFullYear()} Lapis Notes
+      </p>
+    </div>
+    <nav class="site-footer__nav" aria-label="Footer">
       {
         columns.map((column) => (
           <div class="site-footer__column">
-            <h2 class="site-footer__heading">{column.title}</h2>
-            <ul class="site-footer__list">
-              {column.links.map((link) => (
-                <li>
-                  <a href={link.href}>{link.label}</a>
-                </li>
-              ))}
-            </ul>
+            {column.map(({ title, links }) => (
+              <div>
+                <h2 class="site-footer__heading">{title}</h2>
+                <ul class="site-footer__list">
+                  {links.map(({ label, href }) => (
+                    <li>
+                      <a href={href}>{label}</a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         ))
       }
-    </div>
-    <div class="site-footer__bottom">
-      <p class="site-footer__copyright">© {year} Lapis Notes</p>
-    </div>
+    </nav>
   </div>
 </footer>

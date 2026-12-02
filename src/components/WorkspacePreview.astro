@@ -1,40 +1,45 @@
 ---
-import media from "../../snapshots/media.json";
+import { Icon } from "@astrojs/starlight/components";
+import ProductCapture from "./ProductCapture.astro";
 
 const views = [
   {
     name: "Notes",
+    icon: "document",
     scene: "desktop-workspace",
     caption: "Write and link Markdown files in your vault.",
   },
   {
     name: "Graph",
+    icon: "code-branch",
     scene: "graph-overview",
     caption: "Explore the links between notes in Graph.",
   },
   {
-    name: "Canvas",
-    scene: "canvas-banner",
-    caption: "Arrange notes on a board with the Canvas plugin.",
+    name: "Tasks",
+    icon: "approve-check",
+    scene: "tasks-planner",
+    caption: "Plan your day with tasks from your vault.",
   },
-].map((view) => ({
-  ...view,
-  captures: ["light", "dark"].map((theme) => {
-    const path = "media/" + view.scene + "." + theme + ".webp";
-    const capture = media.files.find((file) => file.path === path);
-    if (!capture)
-      throw new Error("Missing reviewed workspace capture: " + path);
-    return capture;
-  }),
-}));
+  {
+    name: "Notebook",
+    icon: "open-book",
+    scene: "notebook-workspace",
+    caption: "Run cells and read the results beside your notes.",
+  },
+] as const;
 ---
 
 <figure class="workspace-preview" aria-label="Lapis workspace preview">
   <div class="workspace-toolbar">
-    <span class="workspace-name">Lapis workspace</span>
+    <div class="workspace-title">
+      <span class="window-lights" aria-hidden="true"><i></i><i></i><i></i></span
+      >
+      <span class="workspace-name">Lapis workspace</span>
+    </div>
     <div role="tablist" aria-label="Workspace views" hidden>
       {
-        views.map(({ name }, i) => (
+        views.map(({ name, icon }, i) => (
           <button
             type="button"
             role="tab"
@@ -43,14 +48,14 @@ const views = [
             aria-selected={i === 0 ? "true" : "false"}
             tabindex={i === 0 ? 0 : -1}
           >
-            {name}
+            <Icon name={icon} /> {name}
           </button>
         ))
       }
     </div>
   </div>
   {
-    views.map(({ name, captures, caption }, i) => (
+    views.map(({ name, scene, caption }, i) => (
       <div
         id={"panel-" + name}
         role="tabpanel"
@@ -59,16 +64,7 @@ const views = [
         hidden={i !== 0}
       >
         <div class="workspace-image">
-          {captures.map((capture) => (
-            <img
-              src={"/" + capture.path}
-              alt={capture.alt}
-              width="2400"
-              height="1600"
-              data-product-theme={capture.theme}
-              loading={i === 0 ? "eager" : "lazy"}
-            />
-          ))}
+          <ProductCapture scene={scene} loading={i === 0 ? "eager" : "lazy"} />
         </div>
         <p>{caption}</p>
       </div>

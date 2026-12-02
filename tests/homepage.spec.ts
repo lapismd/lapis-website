@@ -1,6 +1,9 @@
 import { test, expect } from "@playwright/test";
 
-const guide = "/help/getting-started/download-and-install/";
+import { setTheme } from "./theme";
+import release from "../snapshots/desktop-release.json" with { type: "json" };
+import containers from "../snapshots/container-images.json" with { type: "json" };
+const downloadPage = "/download/";
 const demo = "https://app.lapis.md/";
 
 test("homepage actions and community destinations", async ({ page }) => {
@@ -13,6 +16,18 @@ test("homepage actions and community destinations", async ({ page }) => {
     .getByText("Community")
     .click();
   await expect(page).toHaveURL(/#community$/);
+  const community = page.getByRole("region", {
+    name: "Meet the Lapis community",
+  });
+  await expect(community.getByRole("heading", { level: 3 })).toHaveCount(3);
+  await expect(
+    community.getByRole("link", { name: "Developer docs" }),
+  ).toHaveAttribute("href", "/developers/");
+  await expect(
+    community.getByRole("link", { name: "Explore the plugin registry" }),
+  ).toHaveAttribute("href", "https://registry.lapis.md/");
+  await expect(community.locator("a svg[aria-hidden=true]")).toHaveCount(4);
+
   await expect(
     page.getByRole("link", { name: "Open Discord" }),
   ).toHaveAttribute(
@@ -30,10 +45,17 @@ for (const width of [375, 768, 1440]) {
     await page.goto("/");
     const tabs = page.getByRole("tablist", { name: "Workspace views" });
     for (const theme of ["light", "dark"]) {
-      await page.getByLabel("Select theme").selectOption(theme);
+      await setTheme(page, theme);
       await tabs.getByRole("tab", { name: "Notes" }).click();
+      await expect(tabs.getByRole("tab")).toHaveCount(4);
+      await expect(tabs.locator('button svg[aria-hidden="true"]')).toHaveCount(
+        4,
+      );
+      expect(
+        (await page.locator(".workspace-toolbar").boundingBox())!.height,
+      ).toBeLessThanOrEqual(39);
       let firstHeight;
-      for (const name of ["Notes", "Graph", "Canvas"]) {
+      for (const name of ["Notes", "Graph", "Tasks", "Notebook"]) {
         const tab = tabs.getByRole("tab", { name });
         if (name !== "Notes") await page.keyboard.press("ArrowRight");
         await expect(tab).toBeFocused();
@@ -60,7 +82,7 @@ for (const width of [375, 768, 1440]) {
       await page.keyboard.press("Home");
       await expect(tabs.getByRole("tab", { name: "Notes" })).toBeFocused();
       await page.keyboard.press("End");
-      await expect(tabs.getByRole("tab", { name: "Canvas" })).toBeFocused();
+      await expect(tabs.getByRole("tab", { name: "Notebook" })).toBeFocused();
     }
     expect(
       await page.evaluate(
@@ -74,16 +96,16 @@ const downloads = [
   { platform: "macOS", arch: "arm", bits: "64", target: "macos-arm64.zip" },
   { platform: "Linux", arch: "arm", bits: "64", target: "linux-arm64.tar.gz" },
   { platform: "Linux", arch: "x86", bits: "64", target: "linux-x64.tar.gz" },
-  { platform: "macOS", target: guide + "#macos" },
-  { platform: "Linux", target: guide + "#linux" },
-  { platform: "Linux", deny: true, target: guide + "#linux" },
-  { platform: "macOS", arch: "x86", bits: "64", target: guide },
-  { platform: "Linux", arch: "arm", bits: "32", target: guide },
-  { platform: "Windows", target: guide },
-  { platform: "Chrome OS", target: guide },
-  { platform: "Android", target: guide },
-  { platform: "iPadOS", target: guide },
-  { platform: "Unknown", target: guide },
+  { platform: "macOS", target: downloadPage + "#macos" },
+  { platform: "Linux", target: downloadPage + "#linux" },
+  { platform: "Linux", deny: true, target: downloadPage + "#linux" },
+  { platform: "macOS", arch: "x86", bits: "64", target: downloadPage },
+  { platform: "Linux", arch: "arm", bits: "32", target: downloadPage },
+  { platform: "Windows", target: downloadPage },
+  { platform: "Chrome OS", target: downloadPage },
+  { platform: "Android", target: downloadPage },
+  { platform: "iPadOS", target: downloadPage },
+  { platform: "Unknown", target: downloadPage },
 ];
 
 for (const [i, device] of downloads.entries()) {
@@ -118,30 +140,29 @@ for (const [i, device] of downloads.entries()) {
           },
         });
       }, device);
-      await page.goto("/");
-      const link = page
-        .getByRole("link", {
-          name: /^(View desktop downloads|Download preview for|Choose .+ preview)/,
-        })
-        .first();
-      if (device.target.startsWith("/")) {
-        await expect(link).toHaveAttribute("href", device.target);
-      } else {
-        await expect(link).toHaveAttribute(
-          "href",
-          new RegExp(
-            "/releases/download/.+" +
-              device.target.replaceAll(".", "\\.") +
-              "$",
-          ),
-        );
+      for (const route of ["/", downloadPage]) {
+        await page.goto(route);
+        const link = page.locator("[data-desktop-download]");
+        if (device.target.startsWith("/")) {
+          const expected =
+            route === downloadPage && device.target === downloadPage
+              ? "#platforms"
+              : device.target;
+          await expect(link).toHaveAttribute("href", expected);
+        } else {
+          const asset = release.assets.find((asset) =>
+            asset.name.endsWith(device.target),
+          )!;
+          await expect(link).toHaveAttribute("href", asset.url);
+          if (route === "/")
+            await expect(
+              page.getByRole("link", { name: "All platforms" }),
+            ).toHaveAttribute("href", downloadPage);
+        }
         await expect(
-          page.getByRole("link", { name: "All platforms" }),
-        ).toHaveAttribute("href", guide);
+          page.getByRole("link", { name: "Open web demo" }),
+        ).toBeVisible();
       }
-      await expect(
-        page.getByRole("link", { name: "Open web demo" }),
-      ).toBeVisible();
     },
   );
 }
@@ -153,14 +174,223 @@ test("homepage fallback without JavaScript", async ({ browser, baseURL }) => {
     const main = page.getByRole("main");
     await expect(
       main.getByRole("link", { name: "View desktop downloads" }),
-    ).toHaveAttribute("href", guide);
+    ).toHaveAttribute("href", downloadPage);
     await expect(
       main.getByRole("link", { name: "Open web demo" }),
     ).toHaveAttribute("href", demo);
-    await expect(main.getByRole("img")).toHaveCount(1);
-    await expect(main.getByRole("img")).toBeVisible();
+    const preview = main.getByRole("figure", {
+      name: "Lapis workspace preview",
+    });
+    await expect(preview.getByRole("img")).toHaveCount(1);
+    await expect(preview.getByRole("img")).toBeVisible();
+    await expect(main.locator("#features").getByRole("img")).toHaveCount(4);
     await expect(main.getByRole("tablist")).toHaveCount(0);
+    await main.getByRole("link", { name: "View desktop downloads" }).click();
+    await expect(
+      main.getByRole("link", { name: "Choose a download" }),
+    ).toHaveAttribute("href", "#platforms");
+    await expect(
+      main.getByRole("link", { name: "Open web demo" }),
+    ).toHaveAttribute("href", demo);
+    for (const asset of release.assets) {
+      if (asset.name.endsWith(".zip") || asset.name.endsWith(".tar.gz"))
+        await expect(main.locator('a[href="' + asset.url + '"]')).toBeVisible();
+    }
   } finally {
     await page.close();
+  }
+});
+
+test("plugin features link to the guides and registry", async ({ page }) => {
+  await page.goto("/");
+  const plugins = page.getByRole("region", { name: "Put your notes to work." });
+  for (const [name, path] of [
+    ["Links", "/help/editing/links-embeds-and-tags/"],
+    ["Tasks", "/help/plugins/tasks/"],
+    ["Notebook", "/help/plugins/notebook/"],
+    ["Graph", "/help/plugins/graph-view/"],
+  ]) {
+    await expect(
+      plugins.getByRole("link", { name, exact: true }),
+    ).toHaveAttribute("href", path);
+  }
+  await expect(
+    plugins.getByRole("link", { name: "Browse the plugin registry" }),
+  ).toHaveAttribute("href", "https://registry.lapis.md/");
+  for (const route of ["/", "/help/", "/download/"]) {
+    await page.goto(route);
+    await expect(
+      page.locator('footer a[href="https://registry.lapis.md/"]').first(),
+    ).toBeVisible();
+  }
+});
+
+test("download page orders web and desktop builds and lists reviewed Docker images", async ({
+  page,
+}) => {
+  await page.goto(downloadPage);
+  await expect(page.locator("main h2")).toHaveText([
+    "Web app",
+    "Available downloads",
+    "Docker images",
+  ]);
+  await expect(
+    page.locator("#browser").getByRole("link", { name: "Open web demo" }),
+  ).toHaveAttribute("href", demo);
+  await expect(page.locator(".release-date time")).toHaveAttribute(
+    "datetime",
+    release.publishedAt,
+  );
+  await expect(page.locator("#docker summary")).toHaveText([
+    "Agent mods and loader",
+  ]);
+  await page.getByText("Agent mods and loader", { exact: true }).click();
+  for (const image of containers.images) {
+    await expect(
+      page.locator("#docker code").filter({ hasText: image.image }),
+    ).toBeVisible();
+    await expect(
+      page.locator('#docker a[href="' + image.packageUrl + '"]').first(),
+    ).toBeVisible();
+    expect(image.digest).toMatch(/^sha256:[0-9a-f]{64}$/);
+  }
+});
+
+test("keyboard theme switch stays synchronized across pages and reloads", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const toggle = page.getByRole("switch", { name: "Dark mode" });
+  await expect(toggle).toBeChecked();
+  await toggle.press("Space");
+  await expect(toggle).not.toBeChecked();
+  await page
+    .getByRole("navigation", { name: "Primary" })
+    .getByRole("link", { name: "Download" })
+    .click();
+  await expect(toggle).not.toBeChecked();
+  await toggle.press("Enter");
+  await page.goto("/help/");
+  await expect(toggle).toBeChecked();
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(toggle).toBeChecked();
+});
+
+test("copy the Docker pull command and recover from denied clipboard access", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    let attempts = 0;
+    Object.defineProperty(navigator, "clipboard", {
+      value: {
+        writeText: async (text: string) => {
+          attempts++;
+          if (attempts === 1)
+            throw new DOMException("Copy denied", "NotAllowedError");
+          document.documentElement.dataset.copied = text;
+        },
+      },
+    });
+  });
+  await page.goto("/download/");
+  const copy = page.getByRole("button", { name: "Copy Docker pull command" });
+  const snippet = page.locator(".copy-command");
+  const copyIcon = copy.locator(".copy-icon");
+  const tickIcon = copy.locator(".tick-icon");
+  await expect(copy).toHaveText("");
+  await expect(copyIcon).toBeVisible();
+  await expect(tickIcon).toBeHidden();
+  const command = await snippet.locator("code").innerText();
+  expect(command).toBe(
+    "docker pull " +
+      containers.images.find((img) => img.group === "server")!.image,
+  );
+  await copy.press("Enter");
+  await expect(snippet.getByRole("status")).toHaveText(/selected command/);
+  await expect(copyIcon).toBeVisible();
+  await expect(tickIcon).toBeHidden();
+  expect(await page.evaluate(() => getSelection()?.toString())).toBe(command);
+  await copy.click();
+  await expect(page.locator("html")).toHaveAttribute("data-copied", command);
+  await expect(snippet.getByRole("status")).toHaveText("Copied to clipboard.");
+  await expect(tickIcon).toBeVisible();
+  await expect(copyIcon).toBeHidden();
+  await expect(copyIcon).toBeVisible();
+  await expect(tickIcon).toBeHidden();
+});
+
+test("feature cards show four illustrated workflows in both themes", async ({
+  page,
+}) => {
+  await page.goto("/#features");
+  const features = page.getByRole("region", {
+    name: "Put your notes to work.",
+  });
+  for (const width of [375, 1006]) {
+    await page.setViewportSize({ width, height: 989 });
+    for (const theme of ["dark", "light"]) {
+      await setTheme(page, theme);
+      await expect(features.getByRole("heading", { level: 3 })).toHaveText([
+        "Links",
+        "Graph",
+        "Tasks",
+        "Notebook",
+      ]);
+      const images = features.getByRole("img");
+      await expect(images).toHaveCount(4);
+      const boxes = [];
+      for (const image of await images.all()) {
+        await image.scrollIntoViewIfNeeded();
+        await image.evaluate((el) => (el as HTMLImageElement).decode());
+        await expect(image).toHaveAttribute(
+          "src",
+          new RegExp("\\." + theme + "\\.webp$"),
+        );
+        boxes.push((await image.locator("..").boundingBox())!);
+      }
+      for (const box of boxes) {
+        expect(Math.abs(box.width - boxes[0].width)).toBeLessThan(1);
+        expect(Math.abs(box.height - boxes[0].height)).toBeLessThan(1);
+      }
+      if (width === 375)
+        expect(boxes[1].y).toBeGreaterThan(boxes[0].y + boxes[0].height);
+      else expect(boxes[1].y).toBe(boxes[0].y);
+    }
+  }
+});
+
+test("site footer groups links beside the Lapis brand", async ({ page }) => {
+  for (const route of ["/", "/download/", "/privacy/"]) {
+    await page.goto(route);
+    const footer = page.getByRole("contentinfo");
+    const nav = footer.getByRole("navigation", { name: "Footer" });
+    await expect(
+      footer.getByRole("list", { name: "Follow us" }).getByRole("link"),
+    ).toHaveText(["Discord", "GitHub"]);
+    await expect(
+      footer.getByRole("link", { name: "Lapis Notes" }),
+    ).toHaveAttribute("href", "/");
+    await expect(nav.getByRole("heading")).toHaveText([
+      "Get started",
+      "Learn",
+      "Resources",
+      "Community",
+    ]);
+    await expect(nav.getByRole("link", { name: "Web demo" })).toHaveAttribute(
+      "href",
+      demo,
+    );
+    await expect(
+      nav.getByRole("link", { name: "Plugin registry" }),
+    ).toHaveAttribute("href", "https://registry.lapis.md/");
+    await expect(footer.getByRole("link", { name: "Forum" })).toHaveAttribute(
+      "href",
+      "https://forum.lapis.md/",
+    );
+    await expect(footer.getByRole("link", { name: "Discord" })).toHaveAttribute(
+      "href",
+      /discord\.com\/channels\//,
+    );
   }
 });

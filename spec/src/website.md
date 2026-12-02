@@ -11,16 +11,32 @@
 | LW-BUILD-001  | Frozen installs, checks and static builds MUST work without sibling checkouts or source services. Reviewed snapshots MUST include hashes and provenance and reject unsafe import paths or mismatched content.                                                |
 | LW-DEPLOY-001 | Deployment MUST preserve the lapis-md Pages project and lapis.md domain. Preview and production publication require authorization. Legacy publisher disablement MUST precede the first new production deployment, with a retained rollback deployment.       |
 
+Marketing and documentation pages MUST provide a keyboard-operable light/dark
+switch. An explicit choice persists across routes. The initial theme follows
+the existing page default for visitors without a saved choice.
+
 On the homepage, Desktop downloads MUST use the reviewed release snapshot. A
 direct archive link requires a matching OS and architecture. An OS-only match
-opens the corresponding installation section. Other visitors MUST have a
-general download link and access to the web demo. The demo and installation
-guide MUST also be reachable with JavaScript disabled.
+opens the corresponding platform section of the download page. Other visitors MUST have a
+general download link and access to the web demo. The demo, full archive list and installation
+guide MUST also be reachable with JavaScript disabled. The public `/download/`
+page MUST show the reviewed preview version, publication date, platform
+requirements and links to the installation guide and checksums. Its web demo
+precedes the desktop builds. Container listings MUST use reviewed public OCI
+image references with recorded manifest digests and platforms. The server pull
+command MUST have a keyboard-operable copy icon that changes to a check mark
+after a successful copy and announces the result to screen readers.
 
-The homepage MUST present Notes, Graph and Canvas in a single keyboard-operable
+The homepage MUST present Notes, Graph, Tasks and Notebook in a single keyboard-operable
 workspace preview. Each view uses a reviewed, theme-matched capture at the
-same 3:2 aspect ratio. Notes is the initial view. The homepage MUST link to the
-Lapis Discord channel and forum from a Community section.
+same 3:2 aspect ratio. Notes is the initial view. Illustrated feature cards MUST
+explain Links, Graph, Tasks and Notebook, link to their guides, and use equally
+sized frames with reviewed captures in both themes. The section MUST link to
+the public Lapis plugin registry. The homepage MUST link to the
+Lapis Discord channel, forum and developer docs from three Community cards,
+with a separate link to the plugin registry. The site footer MUST group its
+getting started, learning, resource and community links alongside the Lapis brand,
+social links and copyright. The groups MUST reflow on small screens.
 
 The authored plugin inventory MUST cover every plugin in the reviewed public
 catalog and source manifests with a dedicated guide or explanatory status page,

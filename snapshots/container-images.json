@@ -1,0 +1,59 @@
+{
+  "reviewedOn": "2026-12-02",
+  "images": [
+    {
+      "name": "Lapis Server",
+      "group": "server",
+      "image": "ghcr.io/lapismd/lapis-server:latest",
+      "digest": "sha256:69430166084e8b257f9b5055b8c408457176f070781aaf874efce19b789104ee",
+      "platforms": ["linux/amd64", "linux/arm64"],
+      "packageUrl": "https://github.com/orgs/lapismd/packages/container/package/lapis-server",
+      "source": "https://github.com/lapismd/lapis-server"
+    },
+    {
+      "name": "Codex",
+      "group": "mods",
+      "image": "ghcr.io/lapismd/mods:codex-0.167.0",
+      "digest": "sha256:211949f1765bf7b4c6469168dd4be54d1a1c30b49edbcb592ceb823cf45b058d",
+      "platforms": ["linux/amd64", "linux/arm64"],
+      "packageUrl": "https://github.com/orgs/lapismd/packages/container/package/mods",
+      "source": "https://github.com/lapismd/lapis-server"
+    },
+    {
+      "name": "Claude Code",
+      "group": "mods",
+      "image": "ghcr.io/lapismd/mods:claude-2.1.311",
+      "digest": "sha256:8aea3167a5aa804653839952bbb978463644bb5a58898ffee537e2afda2c915d",
+      "platforms": ["linux/amd64", "linux/arm64"],
+      "packageUrl": "https://github.com/orgs/lapismd/packages/container/package/mods",
+      "source": "https://github.com/lapismd/lapis-server"
+    },
+    {
+      "name": "Cursor",
+      "group": "mods",
+      "image": "ghcr.io/lapismd/mods:cursor-2026.11.05-86047df",
+      "digest": "sha256:64da320fd64ab386efed7407d29344fdd4305d2fb87f3685c8e298b6863aa9fa",
+      "platforms": ["linux/amd64", "linux/arm64"],
+      "packageUrl": "https://github.com/orgs/lapismd/packages/container/package/mods",
+      "source": "https://github.com/lapismd/lapis-server"
+    },
+    {
+      "name": "OpenCode",
+      "group": "mods",
+      "image": "ghcr.io/lapismd/mods:opencode-2.2.6",
+      "digest": "sha256:8cdb601495fa0d2c421fdb7a9a44376b9d13438b216a8150c5d145b59fdf9478",
+      "platforms": ["linux/amd64", "linux/arm64"],
+      "packageUrl": "https://github.com/orgs/lapismd/packages/container/package/mods",
+      "source": "https://github.com/lapismd/lapis-server"
+    },
+    {
+      "name": "Mod loader",
+      "group": "mods",
+      "image": "ghcr.io/lapismd/mod-loader:latest",
+      "digest": "sha256:bcc75cdef19038f0c4ad339509ae7f8c11724e37f87108200cae3a73a07dd9c4",
+      "platforms": ["linux/amd64", "linux/arm64"],
+      "packageUrl": "https://github.com/orgs/lapismd/packages/container/package/mod-loader",
+      "source": "https://github.com/lapismd/lapis-server"
+    }
+  ]
+}
