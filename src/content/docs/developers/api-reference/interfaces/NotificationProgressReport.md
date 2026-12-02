@@ -1,9 +1,9 @@
 ---
 title: "NotificationProgressReport"
-description: "Source-generated public API reference for NotificationProgressReport."
+description: "TypeScript API reference for NotificationProgressReport."
 ---
 
-API reference uses a reviewed source snapshot. Source links open the [published source](https://github.com/lapismd/lapis-notes/tree/e157bf8cc5f9cdfa1b82bdfe728bc5cd06d4ebb7); unverified line locations are omitted.
+[Browse the source for this API reference](https://github.com/lapismd/lapis-notes/tree/e157bf8cc5f9cdfa1b82bdfe728bc5cd06d4ebb7).
 
 Defined in: [notifications.ts:51](https://github.com/lapismd/lapis-notes/blob/e157bf8cc5f9cdfa1b82bdfe728bc5cd06d4ebb7/packages/api/src/lib/notifications.ts#L51)
 

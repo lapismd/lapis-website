@@ -1,6 +1,6 @@
 ---
 title: Community links
-description: Find the owning source and support repository.
+description: Find the Lapis forum, Discord, and issue trackers.
 ---
 
 Open the [Lapis Discord channel](https://discord.com/channels/1511718088381562940/1511719335909916807) for chat, or visit the [Lapis forum](https://forum.lapis.md/) to ask questions and share your setup.

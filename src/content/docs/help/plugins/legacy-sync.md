@@ -1,14 +1,14 @@
 ---
 title: Legacy Sync status
-description: The parked Sync package is separate from Nostr Sync.
+description: Check availability of the old Sync package.
 ---
 
-The shared package with runtime ID `sync` is private and parked. It is not listed in the reviewed public catalog and this site provides no installation instructions for it.
+The legacy Sync package with ID `sync` is unavailable for installation.
 
-The experimental [Nostr Sync preview](/help/plugins/nostr-sync/) uses a different package and runtime ID. Installing or copying the parked package is not a supported way to enable that preview.
+Check the [Nostr Sync preview guide](/help/plugins/nostr-sync/) for builds that support the separate Nostr Sync plugin.
 
-Keep an independent vault backup and use the storage or synchronization workflows explicitly supported by your host. This status page does not promise an available built-in synchronization service.
+Keep a separate vault backup and use a sync method your app supports.
 
 ## Source and availability
 
-[Owning source](https://github.com/lapismd/lapis-plugins/tree/main/packages/sync). Check [plugin availability](/help/plugins/core-plugins-overview/) and your build's installed plugin list before following this guide.
+[Plugin source](https://github.com/lapismd/lapis-plugins/tree/main/packages/sync). See [plugin availability](/help/plugins/core-plugins-overview/) and check your app’s plugin list in Settings.

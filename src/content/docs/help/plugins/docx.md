@@ -3,7 +3,7 @@ title: Word documents
 description: View and embed Word documents in a vault.
 ---
 
-The DOCX plugin renders `.docx` Word documents inside Lapis. It supports document viewing and embedding; it does not promise a full Microsoft Word editing workflow.
+The DOCX plugin renders `.docx` Word documents inside Lapis. Open a document to read it or embed it in a note.
 
 ## Open a document
 
@@ -15,4 +15,4 @@ The plugin can also provide a rendered document in supported embeds. Availabilit
 
 ## Source and availability
 
-[Owning source](https://github.com/lapismd/lapis-plugins/tree/main/packages/docx). Check [plugin availability](/help/plugins/core-plugins-overview/) and your build's installed plugin list before following this guide.
+[Plugin source](https://github.com/lapismd/lapis-plugins/tree/main/packages/docx). See [plugin availability](/help/plugins/core-plugins-overview/) and check your app’s plugin list in Settings.

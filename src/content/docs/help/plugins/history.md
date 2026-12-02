@@ -15,4 +15,4 @@ This local History plugin is separate from the experimental [Nostr Sync history]
 
 ## Source and availability
 
-[Owning source](https://github.com/lapismd/lapis-plugins/tree/main/packages/history). Check [plugin availability](/help/plugins/core-plugins-overview/) and your build's installed plugin list before following this guide.
+[Plugin source](https://github.com/lapismd/lapis-plugins/tree/main/packages/history). See [plugin availability](/help/plugins/core-plugins-overview/) and check your app’s plugin list in Settings.

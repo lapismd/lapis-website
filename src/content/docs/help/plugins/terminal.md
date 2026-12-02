@@ -1,18 +1,18 @@
 ---
 title: Terminal
-description: Interactive shell sessions through an admitted host service.
+description: Open a shell in the Lapis workspace.
 ---
 
-Terminal provides interactive shell sessions in the workspace bottom panel. The plugin renders the terminal; an admitted host service provides process execution.
+Terminal opens a shell in the workspace’s bottom panel. Your app needs a compatible terminal service to run commands.
 
 ## Before opening a session
 
-Use a build that explicitly supports Terminal and supplies its compatible terminal service. Enable the plugin and open the terminal surface exposed by that build. The reviewed plugin uses Ghostty WASM for its terminal display.
+If your app supports Terminal, enable the plugin and open the terminal panel.
 
 A terminal runs real commands through the host with that session's permissions. Check the working directory before changing files and review commands before executing them.
 
-Installing the plugin in a browser does not grant native shell access. Web use requires an explicitly configured compatible host service. Terminal has public source but was not in the reviewed public plugin catalog; check your build's supported installation path.
+To use Terminal in a browser, connect to an app or server configured to provide terminal sessions. Check your app’s plugin settings for availability.
 
 ## Source and availability
 
-[Owning source](https://github.com/lapismd/lapis-plugin-terminal). Check [plugin availability](/help/plugins/core-plugins-overview/) and your build's installed plugin list before following this guide.
+[Plugin source](https://github.com/lapismd/lapis-plugin-terminal). See [plugin availability](/help/plugins/core-plugins-overview/) and check your app’s plugin list in Settings.

@@ -1,14 +1,12 @@
 ---
 title: Community package status
-description: The parked Community source package is unavailable.
+description: Find community plugins through your app’s plugin browser.
 ---
 
-The shared Community plugin package is private and parked in the reviewed source inventory. It is not listed in the reviewed public catalog and has no supported installation path on this site.
+The standalone Community package is unavailable for installation.
 
-This package is separate from the host's [community-plugin browser and installation workflow](/help/plugins/community-plugins/). A host can support installing community plugins without shipping this parked Community package.
-
-Check your build's plugin management settings for supported installation features. Do not treat a source directory or an old screenshot as evidence that a Community workspace plugin is available.
+Use your app’s [community plugin browser](/help/plugins/community-plugins/) to find and install available plugins.
 
 ## Source and availability
 
-[Owning source](https://github.com/lapismd/lapis-plugins/tree/main/packages/community). Check [plugin availability](/help/plugins/core-plugins-overview/) and your build's installed plugin list before following this guide.
+[Plugin source](https://github.com/lapismd/lapis-plugins/tree/main/packages/community). See [plugin availability](/help/plugins/core-plugins-overview/) and check your app’s plugin list in Settings.

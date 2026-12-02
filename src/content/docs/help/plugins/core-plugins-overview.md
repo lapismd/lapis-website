@@ -1,19 +1,19 @@
 ---
 title: First-party plugins
-description: Find every reviewed first-party plugin and understand its availability.
+description: Find official Lapis plugins and check which ones your app supports.
 ---
 
 First-party plugins are independently versioned. Your Desktop or web build determines which are bundled, installed and enabled. Review the installed plugin list in Settings before following a guide.
 
-This inventory was reviewed on November 13, 2026: **26 known plugins**, including public catalog entries, host-dependent packages, source previews, parked packages and retired shared AI. The website keeps a checked source snapshot for each entry; a source version can be newer than the published catalog version below.
+This guide covers **26 known plugins** as of 13 November 2026, including previews and retired packages. Find current releases in the [Lapis plugin registry](https://registry.lapis.md/).
 
 ## Shared default profile
 
-The reviewed Notes profile enables [Source Editor](/help/plugins/source-editor/), [Markdown](/help/plugins/markdown/), [File Explorer](/help/plugins/file-explorer/) and [Search](/help/plugins/search/) by default. All four remain user-disableable. Host builds may add other plugins. File Explorer comes from Notes and is not a separate entry in the reviewed public catalog.
+The default Notes setup enables [Source Editor](/help/plugins/source-editor/), [Markdown](/help/plugins/markdown/), [File Explorer](/help/plugins/file-explorer/) and [Search](/help/plugins/search/) by default. You can disable them individually in Settings. File Explorer comes with Notes.
 
 ## Published catalog
 
-These 18 active plugin entries appeared in the [public catalog](https://registry.lapis.md/v2/index.json). A catalog entry does not prove that your host bundles it or meets its runtime requirements. Follow the host's [plugin installation workflow](/help/plugins/community-plugins/).
+The versions below were listed in the registry on 13 November 2026. Check the current registry and your app’s compatibility before [installing a plugin](/help/plugins/community-plugins/).
 
 | Plugin                                        | Use                                    | Catalog version |
 | --------------------------------------------- | -------------------------------------- | --------------- |
@@ -38,7 +38,7 @@ These 18 active plugin entries appeared in the [public catalog](https://registry
 
 ## Additional public source packages
 
-These separately versioned plugins have public source but were absent from the reviewed catalog. Availability depends on a compatible host installation.
+Check whether your app includes or supports installing these plugins.
 
 - [Docs](/help/plugins/docs/): vault-native documents, books, cards and spaced review.
 - [Terminal](/help/plugins/terminal/): interactive shell sessions through an admitted host service. A browser cannot supply native process access on its own.
@@ -48,19 +48,19 @@ These separately versioned plugins have public source but were absent from the r
 Public package or catalog installation was not confirmed for these previews. Use them only in a host that explicitly provides them.
 
 - [CV Roles](/help/plugins/cv-roles/): role records, CVs and applications.
-- [Nostr Sync](/help/plugins/nostr-sync/): experimental encrypted vault synchronization and its own history, disabled by default in the reviewed source.
+- [Nostr Sync](/help/plugins/nostr-sync/): experimental encrypted vault synchronization and its own history, disabled by default.
 
-## Parked packages
+## Unavailable packages
 
-- [Community package status](/help/plugins/community-status/): private parked source, separate from the host's community-plugin browser.
-- [Legacy Sync status](/help/plugins/legacy-sync/): private parked source with runtime ID `sync`, separate from Nostr Sync.
+- [Community package status](/help/plugins/community-status/): an unavailable package. The app’s community plugin browser has its own installation workflow.
+- [Legacy Sync status](/help/plugins/legacy-sync/): the unavailable Sync package with ID `sync`.
 
-## Screenshots and support
+## Get support
 
-Screenshots demonstrate their named plugin or Desktop scene. They do not imply that every preview includes those plugins. Report application integration issues to [Desktop](https://github.com/lapismd/lapis-desktop/issues), plugin behavior to the owner linked from its guide, and website errors to [this website](https://github.com/lapismd/lapis-website/issues).
+Report app problems in the [Desktop issue tracker](https://github.com/lapismd/lapis-desktop/issues). For a plugin issue, use the repository linked from its guide. Report documentation issues in the [website issue tracker](https://github.com/lapismd/lapis-website/issues).
 
 Use [Safe Mode](/help/plugins/safe-mode/) when diagnosing plugin-related startup problems.
 
 ## Bundled AI and retired shared package
 
-[AI](/help/plugins/ai/) in current Desktop builds is owned by the Tauri application. The external shared AI package is retired. It remains in the historical 19-entry catalog snapshot for provenance, and is excluded from active installation guidance. Keep existing AI settings, conversations and memory.
+Use the [AI](/help/plugins/ai/) built into Lapis Desktop if your build offers it. The former external AI package is retired. Keep your existing AI settings, conversations, and memory.

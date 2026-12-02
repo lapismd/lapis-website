@@ -11,8 +11,8 @@ Open a `.md` note with Markdown enabled. Use source when you want to edit the li
 
 Start with [Markdown basics](/help/editing/markdown-basics/) and [links and embeds](/help/editing/links-embeds-and-tags/). Rendering an embedded plugin view requires that plugin too: installing Markdown alone does not supply Bases, PDF or executable Notebook behavior.
 
-Markdown is part of the reviewed shared default profile and remains user-disableable. Host builds can change the installed profile.
+Lapis enables Markdown by default. Check your app’s plugin settings if the editor or reading view is unavailable.
 
 ## Source and availability
 
-[Owning source](https://github.com/lapismd/lapis-plugins/tree/main/packages/markdown). Check [plugin availability](/help/plugins/core-plugins-overview/) and your build's installed plugin list before following this guide.
+[Plugin source](https://github.com/lapismd/lapis-plugins/tree/main/packages/markdown). See [plugin availability](/help/plugins/core-plugins-overview/) and check your app’s plugin list in Settings.

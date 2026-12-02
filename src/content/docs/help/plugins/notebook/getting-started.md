@@ -52,7 +52,7 @@ Your `.notebook.md` source file is not changed.
 
 Use **Create demo notebook folder** (`lapis-notebook:create-demo-notebooks`)
 when the plugin is enabled to add its example notes. The source catalog also
-includes disposable **Getting Started** and **System Guide** fixtures covering
+includes disposable **Getting Started** and **System Guide** examples covering
 SQL, inputs, tables, and attachments.
 
 ## Related pages

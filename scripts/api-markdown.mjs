@@ -40,7 +40,7 @@ export function formatApiMarkdown(
       },
     );
   const notice = sourceReview
-    ? `API reference uses a reviewed source snapshot. Source links open the [published source](https://github.com/lapismd/lapis-notes/tree/${sourceReview.publicRevision}); unverified line locations are omitted.\n\n`
+    ? `[Browse the source for this API reference](https://github.com/lapismd/lapis-notes/tree/${sourceReview.publicRevision}).\n\n`
     : "";
-  return `---\ntitle: ${JSON.stringify(title)}\ndescription: ${JSON.stringify(`Source-generated public API reference for ${title}.`)}\n---\n\n${notice}${body}\n`;
+  return `---\ntitle: ${JSON.stringify(title)}\ndescription: ${JSON.stringify(`TypeScript API reference for ${title}.`)}\n---\n\n${notice}${body}\n`;
 }

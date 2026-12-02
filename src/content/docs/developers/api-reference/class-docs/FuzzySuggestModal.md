@@ -1,9 +1,9 @@
 ---
 title: "FuzzySuggestModal<T>"
-description: "Source-generated public API reference for FuzzySuggestModal<T>."
+description: "TypeScript API reference for FuzzySuggestModal<T>."
 ---
 
-API reference uses a reviewed source snapshot. Source links open the [published source](https://github.com/lapismd/lapis-notes/tree/e157bf8cc5f9cdfa1b82bdfe728bc5cd06d4ebb7); unverified line locations are omitted.
+[Browse the source for this API reference](https://github.com/lapismd/lapis-notes/tree/e157bf8cc5f9cdfa1b82bdfe728bc5cd06d4ebb7).
 
 Defined in: [suggest.ts:472](https://github.com/lapismd/lapis-notes/blob/e157bf8cc5f9cdfa1b82bdfe728bc5cd06d4ebb7/packages/api/src/lib/suggest.ts#L472)
 
