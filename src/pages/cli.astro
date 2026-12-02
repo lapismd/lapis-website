@@ -1,6 +1,6 @@
 ---
-import { Icon } from "@astrojs/starlight/components";
-import CopyCommand from "../components/CopyCommand.astro";
+import { Icon, Tabs, TabItem } from "@astrojs/starlight/components";
+import CliSnippet from "../components/CliSnippet.astro";
 import SiteLayout from "../components/SiteLayout.astro";
 import { cliGuide, cliReleasePage } from "../lib/cli-release";
 
@@ -14,6 +14,68 @@ const examples = [
   "# See the options for reading a note",
   "lapis note read --help",
 ].join("\n");
+
+const useCases = [
+  {
+    title: "See what’s in a folder",
+    icon: "list-format",
+    description:
+      "List the first 25 notes in your Inbox. Use the vault UUID from the vault list.",
+    command: 'lapis note list --vault "$VAULT_ID" --directory Inbox --limit 25',
+  },
+  {
+    title: "Read a note from a script",
+    icon: "notes",
+    description:
+      "Get the saved Markdown by its path, so you can display it or pass it to another tool.",
+    command:
+      'lapis note read --vault "$VAULT_ID" --path "Inbox/Meeting notes.md"',
+  },
+  {
+    title: "Save a note list as JSON",
+    icon: "document",
+    description:
+      "Write one page of note results to a file your script can parse.",
+    command: 'lapis note list --vault "$VAULT_ID" --json > notes.json',
+  },
+  {
+    title: "List tasks from a vault",
+    icon: "approve-check",
+    description:
+      "Read saved tasks from a compatible host with Tasks enabled and tasks:read access.",
+    command: 'lapis --json tasks list --vault "$VAULT_ID"',
+  },
+  {
+    title: "Check a Server connection",
+    icon: "server",
+    description:
+      "Ask your Server what it supports, using its HTTPS origin and a protected credential file.",
+    command:
+      'lapis --target "$LAPIS_ORIGIN" --token-file "$LAPIS_TOKEN_FILE" capabilities',
+  },
+  {
+    title: "Connect an MCP client",
+    icon: "puzzle",
+    description:
+      "Configure an MCP client to launch this command using a scoped Desktop connection.",
+    command: "lapis --target desktop mcp serve --stdio",
+  },
+] as const;
+
+const installPlatforms = [
+  {
+    label: "macOS",
+    icon: "apple",
+    requirements: "Apple Silicon with macOS 11 or later.",
+    checksum: "shasum -a 256 -c FILE.sha256",
+  },
+  {
+    label: "Linux",
+    icon: "linux",
+    requirements: "ARM64 or x64 with glibc 2.38 or later.",
+    checksum: "sha256sum -c FILE.sha256",
+  },
+] as const;
 ---
 
 <SiteLayout title="Lapis CLI — Your notes in the terminal">
@@ -38,40 +100,118 @@ const examples = [
       </div>
       <div class="cli-terminal">
         <div class="terminal-title"><Icon name="code-branch" /> Terminal</div>
-        <CopyCommand command={examples} label="Copy CLI examples" />
+        <CliSnippet command={examples} label="Copy CLI examples" />
       </div>
     </section>
 
     <section class="cli-uses" aria-labelledby="cli-uses-title">
-      <h2 id="cli-uses-title">Work with your vault from a script</h2>
+      <h2 id="cli-uses-title">What you can do with the CLI</h2>
+      <p>
+        These examples use an approved Desktop connection unless a Server is
+        specified. Set <code>VAULT_ID</code> to the UUID returned by
+        <code>lapis vault list --json</code>.
+      </p>
       <div class="use-grid">
-        <article>
-          <Icon name="notes" />
-          <h3>Find a file to read</h3>
-          <p>
-            List notes in a folder, then read a note by its path to get the
-            saved Markdown.
-          </p>
-        </article>
-        <article>
-          <Icon name="list-format" />
-          <h3>Use the output in a script</h3>
-          <p>
-            Request JSON from list commands to pass vault and note details to
-            another command.
-          </p>
-        </article>
-        <article>
-          <Icon name="padlock" />
-          <h3>Choose what scripts can access</h3>
-          <p>
-            Approve a credential for the vaults and permissions a script needs.
-          </p>
-        </article>
+        {
+          useCases.map(({ title, icon, description, command }) => (
+            <article>
+              <h3>
+                <Icon name={icon} /> {title}
+              </h3>
+              <p>{description}</p>
+              <CliSnippet
+                command={command}
+                label={"Copy example for " + title.toLowerCase()}
+              />
+            </article>
+          ))
+        }
       </div>
-      <a href={cliReleasePage}
-        >CLI releases and checksums <Icon name="external" /></a
-      >
+    </section>
+
+    <section
+      id="install"
+      class="cli-install"
+      aria-labelledby="cli-install-title"
+    >
+      <h2 id="cli-install-title">Install Lapis CLI</h2>
+      <div class="install-grid">
+        <div>
+          <ol class="install-steps" role="list">
+            <li>
+              <span class="step-marker" aria-hidden="true">1</span>
+              <h3>Download and verify</h3>
+              <p>
+                Get the archive and matching SHA-256 file for Apple Silicon,
+                Linux ARM64, or Linux x64.
+              </p>
+              <a href="/download/#cli"
+                >Choose an archive <Icon name="right-arrow" /></a
+              >
+            </li>
+            <li>
+              <span class="step-marker" aria-hidden="true">2</span>
+              <h3>Install the command</h3>
+              <p>
+                Extract the verified archive, then run this from the folder
+                containing the executable.
+              </p>
+              <CliSnippet
+                command="./lapis cli install"
+                label="Copy CLI install command"
+              />
+            </li>
+            <li>
+              <span class="step-marker" aria-hidden="true">3</span>
+              <h3>Check your shell</h3>
+              <p>
+                Run <code>lapis --version</code>. If your shell can’t find it,
+                add <code>~/.local/bin</code> to your PATH and open a new terminal.
+              </p>
+            </li>
+          </ol>
+        </div>
+        <aside class="install-paths" aria-labelledby="install-paths-title">
+          <h3 id="install-paths-title">Where Lapis installs</h3>
+          <Tabs>
+            {
+              installPlatforms.map(
+                ({ label, icon, requirements, checksum }) => (
+                  <TabItem label={label} icon={icon}>
+                    <p>{requirements}</p>
+                    <dl>
+                      <dt>Executable</dt>
+                      <dd>
+                        <code>~/.local/share/lapis/cli/lapis</code>
+                      </dd>
+                      <dt>Command link</dt>
+                      <dd>
+                        <code>~/.local/bin/lapis</code>
+                      </dd>
+                      <dt>Verify the archive</dt>
+                      <dd>
+                        <code>{checksum}</code>
+                        <p>
+                          Replace <code>FILE.sha256</code> with the downloaded
+                          checksum filename.
+                        </p>
+                      </dd>
+                    </dl>
+                  </TabItem>
+                ),
+              )
+            }
+          </Tabs>
+          <a href={cliGuide}
+            >Installation and connection guide <Icon name="right-arrow" /></a
+          >
+        </aside>
+      </div>
+      <div class="site-actions">
+        <a class="site-button site-button--secondary" href={cliReleasePage}>
+          <Icon name="forward-slash" /> CLI releases and checksums
+        </a>
+      </div>
     </section>
   </main>
 </SiteLayout>
@@ -113,7 +253,7 @@ const examples = [
     font-size: clamp(1.05rem, 1.8vw, 1.3rem);
     line-height: 1.55;
   }
-  .cli-hero .site-button {
+  .cli-main .site-button {
     transition-property: border-color;
   }
   .cli-terminal {
@@ -136,41 +276,145 @@ const examples = [
     align-items: flex-start;
     padding: 0.7rem;
   }
-  .cli-uses {
+  .cli-uses,
+  .cli-install {
     border-top: 1px solid var(--lapis-hairline-strong);
     padding-block: clamp(2.5rem, 6vw, 4.5rem);
   }
-  .cli-uses h2 {
+  .cli-main h2 {
     margin: 0 0 1.35rem;
     font-size: clamp(1.65rem, 3.5vw, 2.5rem);
     letter-spacing: -0.04em;
   }
   .use-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;
     margin-bottom: 1.5rem;
   }
-  article {
+  article,
+  .install-paths {
     padding: 1.25rem;
     border: 1px solid var(--lapis-hairline-strong);
     border-radius: 0.75rem;
     background: var(--lapis-surface-1);
   }
-  article svg {
+  article h3 svg {
+    flex: none;
     color: var(--lapis-primary);
   }
-  article h3 {
+  .cli-main h3 {
     margin: 0.55rem 0;
   }
-  article p {
+  .use-grid h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 0;
+  }
+  .cli-uses p,
+  .cli-install p {
     margin: 0;
     color: var(--lapis-ink-muted);
     line-height: 1.5;
   }
+  .cli-uses > p {
+    max-width: 43rem;
+    margin-bottom: 1.5rem;
+  }
+  article {
+    display: flex;
+    flex-direction: column;
+  }
+  article p {
+    flex-grow: 1;
+    margin-bottom: 1rem;
+  }
+  .install-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(1.5rem, 5vw, 4rem);
+    margin-bottom: 1.5rem;
+  }
+  .install-steps {
+    --step-size: 1.85rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .install-steps li {
+    position: relative;
+    padding-inline-start: calc(var(--step-size) + 0.85rem);
+  }
+  .install-steps li:not(:last-child) {
+    padding-block-end: 1.65rem;
+  }
+  .install-steps li:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    inset-block: calc(var(--step-size) / 2) calc(-1 * var(--step-size) / 2);
+    inset-inline-start: calc(var(--step-size) / 2);
+    border-inline-start: 1px solid var(--lapis-hairline-strong);
+  }
+  .step-marker {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    display: grid;
+    place-items: center;
+    inline-size: var(--step-size);
+    block-size: var(--step-size);
+    border: 1px solid var(--lapis-hairline-strong);
+    border-radius: 50%;
+    background: var(--lapis-surface-1);
+    color: var(--lapis-primary);
+    font-size: 0.85rem;
+    font-weight: 650;
+  }
+  .install-steps h3 {
+    margin-top: 0;
+    min-block-size: var(--step-size);
+    display: flex;
+    align-items: center;
+  }
+  .install-steps a,
+  .install-steps :global(.shell-snippet) {
+    display: inline-block;
+    margin-top: 0.7rem;
+  }
+  .install-paths {
+    padding: clamp(1rem, 3vw, 1.65rem);
+  }
+  .install-paths h3 {
+    margin-top: 0;
+  }
+  .install-paths :global([role="tablist"]) {
+    margin: 0.85rem 0;
+  }
+  .install-paths :global([role="tab"]:focus-visible) {
+    outline: 2px solid var(--lapis-primary);
+    outline-offset: -2px;
+  }
+  .install-paths :global([role="tabpanel"] p) {
+    color: var(--lapis-ink-muted);
+    line-height: 1.5;
+  }
+  .install-paths :global(dt) {
+    color: var(--lapis-ink-muted);
+    font-size: 0.9rem;
+  }
+  .install-paths :global(dd) {
+    margin: 0.25rem 0 0.85rem;
+  }
+  .install-paths :global(code),
+  .cli-main code {
+    overflow-wrap: anywhere;
+  }
   @media (max-width: 760px) {
     .cli-hero,
-    .use-grid {
+    .use-grid,
+    .install-grid {
       grid-template-columns: minmax(0, 1fr);
     }
   }

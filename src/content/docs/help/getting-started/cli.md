@@ -18,7 +18,7 @@ The macOS archive targets Apple Silicon and macOS 11 or later. The Linux archive
    lapis --version
    ```
 
-The installer registers `lapis` in `~/.local/bin`. If your shell cannot find the command, add that directory to your PATH. For Bash or Zsh, you can run `./lapis cli install --setup-path bash` or `./lapis cli install --setup-path zsh` to add the PATH entry, then open a new terminal.
+The installer stores the executable at `~/.local/share/lapis/cli/lapis` and links it from `~/.local/bin/lapis`. If your shell cannot find the command, add that directory to your PATH. For Bash or Zsh, you can run `./lapis cli install --setup-path bash` or `./lapis cli install --setup-path zsh` to add the PATH entry, then open a new terminal.
 
 Use `lapis cli status` to check the registration. Use `lapis cli uninstall --remove-path` to remove the installed command and its managed PATH entry.
 
