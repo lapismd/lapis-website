@@ -650,7 +650,7 @@ a {
   color: var(--lapis-ink);
 }
 
-.sl-markdown-content pre {
+.sl-markdown-content pre:not(:where(.expressive-code pre)) {
   border: 1px solid var(--lapis-hairline);
   border-radius: 8px;
   background: var(--lapis-surface-1);
@@ -658,6 +658,7 @@ a {
 
 .sl-markdown-content .expressive-code {
   --ec-codeFontFml: var(--sl-font-mono);
+  --ec-brdCol: var(--lapis-hairline-strong);
 }
 
 .sl-markdown-content .expressive-code pre {
@@ -665,8 +666,9 @@ a {
   background: var(--lapis-surface-1);
 }
 
-.sl-markdown-content .expressive-code .frame:not(.has-title) {
-  --ec-brdCol: var(--lapis-hairline-strong);
+.sl-markdown-content .expressive-code .frame.is-terminal .ec-line .code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .sl-markdown-content .expressive-code .copy button {
@@ -840,4 +842,10 @@ a {
 .sl-markdown-content a:hover,
 .legal-content a:not(.site-button):hover {
   text-decoration-line: underline;
+}
+
+.product-media--launcher img {
+  aspect-ratio: 12 / 5;
+  object-fit: cover;
+  object-position: top;
 }

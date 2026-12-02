@@ -366,16 +366,17 @@
       "path": "src/content/docs/help/getting-started/cli.md",
       "route": "/help/getting-started/cli/",
       "sources": ["cli"],
-      "review": "Reviewed the published archive manifest, shipped command help, scoped credentials and connection requirements.",
+      "review": "Reviewed the published archive manifest, shipped command help, scoped credentials and connection requirements. Verified the linked executable and install path.",
       "followUpReviewedOn": "2026-12-02",
-      "sha256": "a300bb1cf0d972c09454f22b2d0a04fa1dacab49eb1fae8063bf3489f578a0c8"
+      "sha256": "5d450b1d4393c38e02057704a7069da0f5c3b2631d3b48313e5b18d8f573a7be"
     },
     {
       "path": "src/content/docs/help/getting-started/create-a-vault.md",
       "route": "/help/getting-started/create-a-vault/",
       "sources": ["desktop", "notes"],
-      "review": "Use Tauri preview and local folder workflows; qualify browser storage, platform and download claims.",
-      "sha256": "5308ee00e1dcbc5fd2ba8842114e44316754f53e4b7ae98efeadb5c5db1843b1"
+      "review": "Use Tauri preview and local folder workflows; qualify browser storage, platform and download claims. Framed the launcher controls in both themes.",
+      "sha256": "bc91d1db7bbf99897debcae8982b0533b4ec09135f1214d6b9f32cb6b1b32cc7",
+      "followUpReviewedOn": "2026-12-02"
     },
     {
       "path": "src/content/docs/help/getting-started/download-and-install.md",

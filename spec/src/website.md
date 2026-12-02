@@ -31,6 +31,12 @@ The website MUST list the reviewed Lapis CLI archives and their checksums on
 `/download/`. A public `/cli/` page linked from the site footer MUST demonstrate
 supported commands and link to the download listing and the Help guide. The Help
 guide MUST cover installation and scoped Desktop and Server connections.
+The CLI page MUST show syntax-highlighted, copyable shell examples and name
+the installed executable and command link paths in macOS and Linux tabs.
+Installation steps MUST be presented as an ordered timeline. Documentation terminal frames
+MUST connect the header to the code and wrap long shell commands in the viewport.
+The Create a vault guide MUST frame the launcher controls without its empty
+lower area, using both reviewed theme variants.
 
 The homepage MUST present Notes, Graph, Tasks, Notebook and Beancount in a single keyboard-operable
 workspace preview. Each view uses a reviewed, theme-matched capture at the

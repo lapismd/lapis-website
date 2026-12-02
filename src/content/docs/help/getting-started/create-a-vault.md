@@ -5,7 +5,7 @@ description: Set up a local vault to store your notes.
 
 A vault is the folder or browser-local workspace where Lapis Notes stores your notes, canvas files, plugin data, and generated app state.
 
-<figure class="product-media">
+<figure class="product-media product-media--launcher">
 <img src="/media/desktop-launcher.light.webp" data-product-theme="light" alt="The Desktop preview vault launcher with create and open actions." loading="lazy" width="2400" height="1600" />
 <img src="/media/desktop-launcher.dark.webp" data-product-theme="dark" alt="The Desktop preview vault launcher with create and open actions." loading="lazy" width="2400" height="1600" />
 </figure>

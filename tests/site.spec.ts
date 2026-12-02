@@ -312,3 +312,20 @@ for (const width of [375, 1440]) {
     });
   });
 }
+
+test("Create a vault crops the empty area below the launcher", async ({
+  page,
+}) => {
+  await page.goto("/help/getting-started/create-a-vault/");
+  for (const theme of ["light", "dark"]) {
+    await setTheme(page, theme);
+    const image = page.getByRole("img", {
+      name: /Desktop preview vault launcher/,
+    });
+    await expect(image).toHaveAttribute("data-product-theme", theme);
+    await expect(image).toHaveCSS("object-fit", "cover");
+    await expect(image).toHaveCSS("object-position", "50% 0%");
+    const rect = (await image.boundingBox())!;
+    expect(rect.width / rect.height).toBeCloseTo(2.4, 1);
+  }
+});

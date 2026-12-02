@@ -1,0 +1,46 @@
+---
+import { Code } from "astro:components";
+import CopyCommand from "./CopyCommand.astro";
+
+interface Props {
+  command: string;
+  label: string;
+}
+
+const { command, label } = Astro.props;
+---
+
+<div class="shell-snippet">
+  <CopyCommand command={command} label={label}>
+    <Code
+      code={command}
+      lang="bash"
+      themes={{ light: "github-light", dark: "github-dark-dimmed" }}
+      defaultColor={false}
+      wrap={null}
+    />
+  </CopyCommand>
+</div>
+
+<style>
+  .shell-snippet :global(.command-row) {
+    align-items: flex-start;
+  }
+  .shell-snippet :global(pre) {
+    min-width: 0;
+    margin: 0;
+    padding-block: 0.4rem;
+    color: var(--shiki-light, var(--lapis-ink));
+  }
+  .shell-snippet :global(code) {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .shell-snippet :global(pre span) {
+    color: var(--shiki-light, inherit);
+  }
+  :global(:root[data-theme="dark"]) .shell-snippet :global(pre),
+  :global(:root[data-theme="dark"]) .shell-snippet :global(pre span) {
+    color: var(--shiki-dark, inherit);
+  }
+</style>

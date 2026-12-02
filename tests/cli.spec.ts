@@ -58,6 +58,26 @@ test("CLI examples copy exactly and the landing page fits a phone", async ({
   await page.goto("/cli/");
   const terminal = page.locator(".cli-terminal");
   const snippet = await terminal.locator("code").textContent();
+  const tokens = terminal.locator('span[style*="--shiki-"]');
+  expect(await tokens.count()).toBeGreaterThan(5);
+  const examples = page.getByRole("region", {
+    name: "What you can do with the CLI",
+  });
+  await expect(examples.getByRole("article")).toHaveCount(6);
+  for (const heading of await examples
+    .getByRole("heading", { level: 3 })
+    .all()) {
+    await expect(heading.locator('svg[aria-hidden="true"]')).toBeVisible();
+    await expect(heading).toHaveCSS("display", "flex");
+    await expect(heading).toHaveCSS("align-items", "center");
+  }
+  const macPaths = page.getByRole("tabpanel", { name: "macOS" });
+  await expect(
+    macPaths.getByText("~/.local/share/lapis/cli/lapis", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    macPaths.getByText("~/.local/bin/lapis", { exact: true }),
+  ).toBeVisible();
   expect(snippet).toContain("\nlapis --target desktop vault list --json\n");
   await terminal
     .getByRole("button", { name: "Copy CLI examples" })
@@ -70,4 +90,61 @@ test("CLI examples copy exactly and the landing page fits a phone", async ({
     ).toBe(320);
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   }
+});
+
+test("documentation terminals join their headers and wrap long commands", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1046, height: 989 });
+  await page.goto("/help/getting-started/cli/");
+  const terminals = page.locator(".expressive-code .frame.is-terminal");
+  await expect(terminals).toHaveCount(4);
+  for (const theme of ["dark", "light"]) {
+    await setTheme(page, theme);
+    for (const terminal of await terminals.all()) {
+      const code = terminal.locator("pre");
+      await expect(code).toHaveCSS("border-top-left-radius", "0px");
+      await expect(code).toHaveCSS("border-top-right-radius", "0px");
+      await expect(code).toHaveCSS("border-top-width", "0px");
+      const layout = await terminal.evaluate((frame) => {
+        const header = frame.querySelector("figcaption")!;
+        const pre = frame.querySelector("pre")!;
+        return {
+          gap:
+            pre.getBoundingClientRect().top -
+            header.getBoundingClientRect().bottom,
+          overflow: pre.scrollWidth - pre.clientWidth,
+        };
+      });
+      expect(layout).toEqual({ gap: 0, overflow: 0 });
+    }
+  }
+});
+
+test("CLI install timeline and platform tabs expose the correct paths", async ({
+  page,
+}) => {
+  await page.goto("/cli/#install");
+  const install = page.getByRole("region", { name: "Install Lapis CLI" });
+  const steps = install.getByRole("list").filter({
+    has: page.getByRole("heading", { name: "Download and verify" }),
+  });
+  await expect(steps.getByRole("heading")).toHaveText([
+    "Download and verify",
+    "Install the command",
+    "Check your shell",
+  ]);
+  const mac = install.getByRole("tab", { name: "macOS" });
+  const linux = install.getByRole("tab", { name: "Linux" });
+  await expect(mac).toHaveAttribute("aria-selected", "true");
+  const macPanel = install.getByRole("tabpanel", { name: "macOS" });
+  await expect(macPanel).toContainText("shasum -a 256 -c FILE.sha256");
+  await mac.focus();
+  await mac.press("ArrowRight");
+  await expect(linux).toBeFocused();
+  await expect(linux).toHaveAttribute("aria-selected", "true");
+  const linuxPanel = install.getByRole("tabpanel", { name: "Linux" });
+  await expect(linuxPanel).toContainText("sha256sum -c FILE.sha256");
+  await expect(linuxPanel).toContainText("~/.local/share/lapis/cli/lapis");
+  await expect(linuxPanel).toContainText("~/.local/bin/lapis");
 });
