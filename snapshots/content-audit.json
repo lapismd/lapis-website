@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "reviewedOn": "2026-11-01",
-  "scope": "All 97 authored help/developer pages reviewed against source contracts, imported APIs and capture evidence. Original 79-page review retained with November 13 follow-up for new and revised guides. This is documentation review, not new native platform qualification.",
+  "scope": "All 98 authored help/developer pages reviewed against source contracts, imported APIs and capture evidence. Original 79-page review retained with November 13 follow-up for new and revised guides. This is documentation review, not new native platform qualification. December 2 follow-up covers the released CLI.",
   "sources": {
     "notes": {
       "repository": "https://github.com/lapismd/lapis-notes",
@@ -72,6 +72,12 @@
       "snapshot": "snapshots/plugins.json",
       "reviewedOn": "2026-11-13",
       "note": "Pinned public catalog and source metadata for all 26 known plugin IDs; private previews and parked packages have status pages rather than install links."
+    },
+    "cli": {
+      "repository": "https://github.com/lapismd/lapis-server",
+      "revision": "b14c17cf32af84c74853a59a7741e88a0234c8c8",
+      "version": "2.11.0",
+      "paths": ["crates/lapis-cli/README.md", "crates/lapis-cli/src/main.rs"]
     }
   },
   "files": [
@@ -357,6 +363,14 @@
       "sha256": "cced02e5ae3836e53b15d86f1533ca5109ecdc04d09931315a203e0c2ff7a8f8"
     },
     {
+      "path": "src/content/docs/help/getting-started/cli.md",
+      "route": "/help/getting-started/cli/",
+      "sources": ["cli"],
+      "review": "Reviewed the published archive manifest, shipped command help, scoped credentials and connection requirements.",
+      "followUpReviewedOn": "2026-12-02",
+      "sha256": "a300bb1cf0d972c09454f22b2d0a04fa1dacab49eb1fae8063bf3489f578a0c8"
+    },
+    {
       "path": "src/content/docs/help/getting-started/create-a-vault.md",
       "route": "/help/getting-started/create-a-vault/",
       "sources": ["desktop", "notes"],
@@ -366,9 +380,9 @@
     {
       "path": "src/content/docs/help/getting-started/download-and-install.md",
       "route": "/help/getting-started/download-and-install/",
-      "sources": ["desktop", "notes"],
-      "review": "Reviewed public Desktop 2026.31.6-rc.5 archive hashes, platform selection and release limits.",
-      "sha256": "74c0a45a557054bc1a34fa663cd7a3e69ef6e549f797963e4e2554d938c13e6f",
+      "sources": ["desktop", "notes", "cli"],
+      "review": "Reviewed public Desktop 2026.31.6-rc.5 archive hashes, platform selection and release limits. Added links to the separately released CLI.",
+      "sha256": "d6707d6531ea933ef386b21d70cd01beba4531a33f2f86242ac57678a1856806",
       "followUpReviewedOn": "2026-12-02"
     },
     {

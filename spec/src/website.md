@@ -27,6 +27,11 @@ image references with recorded manifest digests and platforms. The server pull
 command MUST have a keyboard-operable copy icon that changes to a check mark
 after a successful copy and announces the result to screen readers.
 
+The website MUST list the reviewed Lapis CLI archives and their checksums on
+`/download/`. A public `/cli/` page linked from the site footer MUST demonstrate
+supported commands and link to the download listing and the Help guide. The Help
+guide MUST cover installation and scoped Desktop and Server connections.
+
 The homepage MUST present Notes, Graph, Tasks, Notebook and Beancount in a single keyboard-operable
 workspace preview. Each view uses a reviewed, theme-matched capture at the
 same 3:2 aspect ratio and a compact caption that keeps the preview steady

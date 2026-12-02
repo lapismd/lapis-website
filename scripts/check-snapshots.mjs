@@ -69,6 +69,29 @@ for (const asset of release.assets) {
     `Reviewed download missing from guide: ${asset.name}`,
   );
 }
+const cli = JSON.parse(await readFile("snapshots/cli-release.json", "utf8"));
+assert.equal(cli.schemaVersion, 1);
+assert.match(cli.version, /^\d+\.\d+\.\d+$/);
+assert.match(cli.sourceCommit, /^[a-f0-9]{40}$/);
+assert.deepEqual(cli.archives.map(({ target }) => target).sort(), [
+  "aarch64-apple-darwin",
+  "aarch64-unknown-linux-gnu",
+  "x86_64-unknown-linux-gnu",
+]);
+for (const archive of cli.archives) {
+  assert.equal(archive.version, cli.version);
+  assert.equal(archive.sourceCommit, cli.sourceCommit);
+  assert.match(
+    archive.file,
+    /^lapis-v[0-9.]+-(macos-arm64|linux-arm64|linux-x64)\.tar\.gz$/,
+  );
+  assert.equal(
+    archive.url,
+    `https://github.com/lapismd/lapis-server/releases/download/v${cli.version}/${archive.file}`,
+  );
+  assert.match(archive.sha256, /^[a-f0-9]{64}$/);
+  assert.ok(Number.isSafeInteger(archive.size) && archive.size > 0);
+}
 for (const file of media.files) {
   assert.match(file.version, /^\d+\.\d+\.\d+/);
   assert.equal(

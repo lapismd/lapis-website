@@ -1,0 +1,177 @@
+---
+import { Icon } from "@astrojs/starlight/components";
+import CopyCommand from "../components/CopyCommand.astro";
+import SiteLayout from "../components/SiteLayout.astro";
+import { cliGuide, cliReleasePage } from "../lib/cli-release";
+
+const examples = [
+  "# Check an open Desktop connection",
+  "lapis --target desktop capabilities",
+  "",
+  "# List the vaults you can access",
+  "lapis --target desktop vault list --json",
+  "",
+  "# See the options for reading a note",
+  "lapis note read --help",
+].join("\n");
+---
+
+<SiteLayout title="Lapis CLI — Your notes in the terminal">
+  <main class="cli-main">
+    <section class="cli-hero" aria-labelledby="cli-title">
+      <div>
+        <p class="cli-label"><Icon name="forward-slash" /> Lapis CLI</p>
+        <h1 id="cli-title">Your notes in the terminal.</h1>
+        <p class="cli-intro">
+          Read Markdown from a vault, list your notes, and pass the results to a
+          script. Connect to a compatible Lapis Desktop or Server with access
+          you approve.
+        </p>
+        <div class="site-actions">
+          <a class="site-button site-button--primary" href="/download/#cli">
+            <Icon name="download" /> Download CLI
+          </a>
+          <a class="site-button site-button--secondary" href={cliGuide}
+            >CLI guide</a
+          >
+        </div>
+      </div>
+      <div class="cli-terminal">
+        <div class="terminal-title"><Icon name="code-branch" /> Terminal</div>
+        <CopyCommand command={examples} label="Copy CLI examples" />
+      </div>
+    </section>
+
+    <section class="cli-uses" aria-labelledby="cli-uses-title">
+      <h2 id="cli-uses-title">Work with your vault from a script</h2>
+      <div class="use-grid">
+        <article>
+          <Icon name="notes" />
+          <h3>Find a file to read</h3>
+          <p>
+            List notes in a folder, then read a note by its path to get the
+            saved Markdown.
+          </p>
+        </article>
+        <article>
+          <Icon name="list-format" />
+          <h3>Use the output in a script</h3>
+          <p>
+            Request JSON from list commands to pass vault and note details to
+            another command.
+          </p>
+        </article>
+        <article>
+          <Icon name="padlock" />
+          <h3>Choose what scripts can access</h3>
+          <p>
+            Approve a credential for the vaults and permissions a script needs.
+          </p>
+        </article>
+      </div>
+      <a href={cliReleasePage}
+        >CLI releases and checksums <Icon name="external" /></a
+      >
+    </section>
+  </main>
+</SiteLayout>
+
+<style>
+  .cli-main {
+    width: min(66rem, calc(100% - clamp(2rem, 9vw, 8rem)));
+    margin-inline: auto;
+  }
+  .cli-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    align-items: center;
+    gap: clamp(1.8rem, 5vw, 4.5rem);
+    padding-block: clamp(3rem, 9vw, 8rem);
+  }
+  .cli-label,
+  .terminal-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+  }
+  .cli-label {
+    font-weight: 600;
+    color: var(--lapis-primary);
+  }
+  h1 {
+    margin: 0.65rem 0 0;
+    font-size: clamp(2.65rem, 5.65vw, 5.25rem);
+    font-weight: 620;
+    line-height: 1.02;
+    letter-spacing: -0.055em;
+    text-wrap: balance;
+  }
+  .cli-intro {
+    margin: 1.25rem 0 1.65rem;
+    color: var(--lapis-ink-muted);
+    font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+    line-height: 1.55;
+  }
+  .cli-hero .site-button {
+    transition-property: border-color;
+  }
+  .cli-terminal {
+    min-width: 0;
+    border: 1px solid var(--lapis-hairline-strong);
+    border-radius: 0.85rem;
+    background: var(--lapis-surface-1);
+    box-shadow: 0 16px 45px -28px rgb(0 0 0 / 0.45);
+  }
+  .terminal-title {
+    border-bottom: 1px solid var(--lapis-hairline-strong);
+    padding: 0.55rem 1rem;
+    color: var(--lapis-ink-muted);
+    font-size: 0.84rem;
+  }
+  .cli-terminal :global(.copy-command) {
+    padding: 0.6rem;
+  }
+  .cli-terminal :global(.command-row) {
+    align-items: flex-start;
+    padding: 0.7rem;
+  }
+  .cli-uses {
+    border-top: 1px solid var(--lapis-hairline-strong);
+    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  }
+  .cli-uses h2 {
+    margin: 0 0 1.35rem;
+    font-size: clamp(1.65rem, 3.5vw, 2.5rem);
+    letter-spacing: -0.04em;
+  }
+  .use-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  article {
+    padding: 1.25rem;
+    border: 1px solid var(--lapis-hairline-strong);
+    border-radius: 0.75rem;
+    background: var(--lapis-surface-1);
+  }
+  article svg {
+    color: var(--lapis-primary);
+  }
+  article h3 {
+    margin: 0.55rem 0;
+  }
+  article p {
+    margin: 0;
+    color: var(--lapis-ink-muted);
+    line-height: 1.5;
+  }
+  @media (max-width: 760px) {
+    .cli-hero,
+    .use-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

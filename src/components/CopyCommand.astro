@@ -1,19 +1,15 @@
 ---
 interface Props {
   command: string;
+  label?: string;
 }
-const { command } = Astro.props;
+const { command, label = "Copy Docker pull command" } = Astro.props;
 ---
 
 <div class="copy-command">
   <div class="command-row">
     <code>{command}</code>
-    <button
-      type="button"
-      aria-label="Copy Docker pull command"
-      title="Copy Docker pull command"
-      hidden
-    >
+    <button type="button" aria-label={label} title={label} hidden>
       <svg viewBox="0 0 24 24" class="copy-icon" aria-hidden="true">
         <rect x="8" y="8" width="12" height="13" rx="2"></rect>
         <path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"
@@ -78,6 +74,7 @@ const { command } = Astro.props;
     font: 0.85rem/1.5 var(--sl-font-mono);
     overflow-wrap: anywhere;
     user-select: all;
+    white-space: pre-wrap;
   }
   button:not([hidden]) {
     display: grid;

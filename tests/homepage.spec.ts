@@ -293,6 +293,7 @@ test("download page orders web and desktop builds and lists reviewed Docker imag
   await expect(page.locator("main h2")).toHaveText([
     "Web app",
     "Available downloads",
+    "Lapis CLI",
     "Docker images",
   ]);
   await expect(
