@@ -5,6 +5,12 @@ import CopyCommand from "../components/CopyCommand.astro";
 import DesktopDownload from "../components/DesktopDownload.astro";
 import containers from "../../snapshots/container-images.json";
 import logo from "../assets/logo.svg";
+import {
+  cliArchives,
+  cliGuide,
+  cliRelease,
+  cliReleasePage,
+} from "../lib/cli-release";
 import { checksums, desktopArchives, release } from "../lib/desktop-release";
 
 const server = containers.images.find((image) => image.group === "server")!;
@@ -82,6 +88,44 @@ const published = new Intl.DateTimeFormat("en-GB", {
           >installation guide</a
         > for system requirements and preview limitations. Verify your archive with
         the <a href={checksums.url}>SHA-256 checksums</a>.
+      </p>
+    </section>
+
+    <section class="download-section" id="cli" aria-labelledby="cli-title">
+      <h2 id="cli-title">Lapis CLI</h2>
+      <div class="builds">
+        <div class="build">
+          <div>
+            <h3><Icon name="forward-slash" /> Command-line tools</h3>
+            <p>Version {cliRelease.version} · macOS and Linux</p>
+          </div>
+          <a href="/cli/">Explore the CLI <Icon name="right-arrow" /></a>
+        </div>
+        {
+          cliArchives.map((archive) => (
+            <div class="build">
+              <h3>{archive.platform}</h3>
+              <div class="archive-links">
+                <a
+                  href={archive.url}
+                  aria-label={"Download archive for " + archive.platform}
+                >
+                  Download archive <Icon name="download" />
+                </a>
+                <a
+                  href={archive.url + ".sha256"}
+                  aria-label={archive.platform + " SHA-256 checksum"}
+                >
+                  SHA-256
+                </a>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+      <p class="guidance">
+        See the <a href={cliGuide}>CLI installation guide</a> or the
+        <a href={cliReleasePage}>GitHub release</a>.
       </p>
     </section>
 

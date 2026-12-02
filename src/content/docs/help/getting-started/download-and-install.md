@@ -32,6 +32,12 @@ Verify your archive against the [published SHA-256 checksums](https://github.com
 
 Follow the build prerequisites and commands in the [Desktop repository](https://github.com/lapismd/lapis-desktop#readme). Building successfully does not establish native behavior or support on another platform.
 
+## Command line
+
+Install the standalone `lapis` command to read notes and list vaults from a
+terminal through an approved Desktop or Server connection. See the
+[CLI downloads](/download/#cli) and the [CLI guide](/help/getting-started/cli/).
+
 ## Web app
 
 The separate [web app](https://app.lapis.md) uses browser-managed vault storage and has different host capabilities. A running web deployment may lag the Desktop preview; check its version before relying on a feature. Native terminals, desktop services, and filesystem behavior are host-specific.
