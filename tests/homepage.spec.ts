@@ -6,6 +6,50 @@ import containers from "../snapshots/container-images.json" with { type: "json" 
 const downloadPage = "/download/";
 const demo = "https://app.lapis.md/";
 
+test("header and footer wordmarks swap colors on hover and keyboard focus", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 976, height: 989 });
+  await page.goto("/");
+  const header = page.getByRole("banner");
+  const footer = page.getByRole("contentinfo");
+  for (const theme of ["dark", "light"]) {
+    await setTheme(page, theme);
+    const accent =
+      theme === "dark" ? "rgb(167, 139, 250)" : "rgb(120, 82, 238)";
+    const ink = theme === "dark" ? "rgb(229, 229, 229)" : "rgb(34, 34, 34)";
+    const activeInk = theme === "dark" ? "rgb(255, 255, 255)" : ink;
+    for (const [region, nextLink] of [
+      [header, "Download"],
+      [footer, "Discord"],
+    ] as const) {
+      const brand = region.getByRole("link", {
+        name: "Lapis Notes",
+        exact: true,
+      });
+      const lapis = brand.getByText("Lapis", { exact: true });
+      const notes = brand.getByText("Notes", { exact: true });
+      await expect(brand).toHaveAttribute("href", "/");
+      await expect(brand.locator("img")).toHaveCSS("width", "24px");
+      await expect(lapis).toHaveCSS("color", ink);
+      await expect(notes).toHaveCSS("color", accent);
+
+      await brand.hover();
+      await expect(lapis).toHaveCSS("color", accent);
+      await expect(notes).toHaveCSS("color", activeInk);
+      await page.mouse.move(0, 0);
+      await expect(lapis).toHaveCSS("color", ink);
+      await expect(notes).toHaveCSS("color", accent);
+
+      await region.getByRole("link", { name: nextLink, exact: true }).focus();
+      await page.keyboard.press("Shift+Tab");
+      await expect(brand).toBeFocused();
+      await expect(lapis).toHaveCSS("color", accent);
+      await expect(notes).toHaveCSS("color", activeInk);
+    }
+  }
+});
+
 test("homepage actions and community destinations", async ({ page }) => {
   await page.goto("/");
   await expect(
