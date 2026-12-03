@@ -1,0 +1,61 @@
+---
+import logo from "../assets/logo.svg";
+---
+
+<a class="site-brand" href="/">
+  <img src={logo.src} width={24} height={24} alt="" />
+  <span class="site-brand__wordmark">
+    <span class="site-brand__product">Lapis</span>
+    <span class="site-brand__accent">Notes</span>
+  </span>
+</a>
+
+<style>
+  .site-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 40px;
+    color: var(--lapis-ink);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.43;
+    text-decoration: none;
+  }
+  img {
+    object-fit: contain;
+  }
+  .site-brand__wordmark {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+    white-space: nowrap;
+  }
+  .site-brand__product {
+    color: var(--lapis-ink);
+  }
+  .site-brand__accent {
+    color: var(--lapis-primary);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .site-brand:is(:hover, :focus-visible)
+      :is(.site-brand__product, .site-brand__accent) {
+      transition: color 150ms ease;
+    }
+  }
+  .site-brand:is(:hover, :focus-visible) .site-brand__product {
+    color: var(--lapis-primary);
+  }
+  .site-brand:is(:hover, :focus-visible) .site-brand__accent {
+    color: var(--lapis-ink);
+  }
+  :global([data-theme="dark"])
+    .site-brand:is(:hover, :focus-visible)
+    .site-brand__accent {
+    color: #fff;
+  }
+  .site-brand:focus-visible {
+    outline: 2px solid var(--lapis-primary);
+    outline-offset: 3px;
+  }
+</style>

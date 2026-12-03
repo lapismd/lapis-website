@@ -1,6 +1,6 @@
 ---
 import "../styles/lapis-starlight.css";
-import logo from "../assets/logo.svg";
+import SiteBrand from "./SiteBrand.astro";
 import LapisThemeBootstrap from "./LapisThemeBootstrap.astro";
 import LapisThemeSwitch from "./LapisThemeSwitch.astro";
 import SiteFooter from "./SiteFooter.astro";
@@ -37,10 +37,7 @@ const primaryNav = [
   <body>
     <div class="site-shell">
       <header class="site-header">
-        <a class="site-header__brand" href="/">
-          <img src={logo.src} width={32} height={32} alt="" />
-          <span>Lapis Notes</span>
-        </a>
+        <SiteBrand />
         <nav class="site-header__nav" aria-label="Primary">
           {
             primaryNav.map((link) => (
@@ -78,14 +75,6 @@ const primaryNav = [
     flex-direction: row;
     align-items: center;
     flex-wrap: wrap;
-  }
-  .site-header__brand {
-    font-size: 1.13rem;
-    letter-spacing: -0.035em;
-  }
-  .site-header__brand img {
-    width: 1.85rem;
-    height: 1.85rem;
   }
   .site-header__nav {
     gap: 0.1rem 0.35rem;

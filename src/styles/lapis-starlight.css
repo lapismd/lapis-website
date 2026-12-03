@@ -242,22 +242,6 @@ a {
   background: var(--lapis-canvas);
 }
 
-.site-header__brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
-  color: var(--lapis-ink);
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.43;
-}
-
-.site-header__brand img {
-  width: 2rem;
-  height: 2rem;
-}
-
 .site-header__nav {
   display: flex;
   align-items: center;
@@ -406,7 +390,7 @@ a {
   color: inherit;
   text-decoration: none;
 }
-.site-footer a:hover {
+.site-footer a:not(.site-brand):hover {
   color: var(--lapis-primary);
   text-decoration: underline;
   text-underline-offset: 0.2em;
@@ -424,20 +408,6 @@ a {
 .site-footer__identity .site-footer__heading {
   font-weight: 400;
   margin: 0 0 0.4rem;
-}
-.site-footer__brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  font-size: 1.4rem;
-  font-weight: 650;
-  letter-spacing: -0.04em;
-  line-height: 1;
-}
-/* Align the ink of the padded logo asset with the text below it. */
-.site-footer__brand img,
-.site-header__brand img {
-  margin-inline-start: -0.25rem;
 }
 .site-footer__social,
 .site-footer__list {
