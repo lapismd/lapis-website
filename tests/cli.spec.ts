@@ -15,6 +15,15 @@ test("CLI connects downloads, the landing page, the footer, and Help", async ({
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "Your notes in the terminal.",
   );
+  await expect(
+    page.getByRole("link", { name: "Save a context" }),
+  ).toHaveAttribute(
+    "href",
+    "/help/getting-started/cli/#save-and-switch-contexts",
+  );
+  await expect(
+    page.getByText("lapis --context work vault list --json", { exact: true }),
+  ).toBeVisible();
   await page.getByRole("link", { name: "Download CLI" }).click();
   await expect(page).toHaveURL(/\/download\/#cli$/);
   const downloads = page.getByRole("region", { name: "Lapis CLI" });
@@ -40,6 +49,18 @@ test("CLI connects downloads, the landing page, the footer, and Help", async ({
   await expect(
     page.getByRole("heading", { name: "Connect to Lapis Server" }),
   ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Save and switch contexts" }),
+  ).toBeVisible();
+  await expect(
+    page.getByText("lapis context use personal", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "release CLI reference" }),
+  ).toHaveAttribute(
+    "href",
+    `https://github.com/lapismd/lapis-server/blob/${cli.sourceCommit}/crates/lapis-cli/README.md`,
+  );
 });
 
 test("CLI examples copy exactly and the landing page fits a phone", async ({
@@ -107,7 +128,7 @@ test("documentation terminals join their headers and wrap long commands", async 
   });
   await page.goto("/help/getting-started/cli/");
   const terminals = page.locator(".expressive-code .frame.is-terminal");
-  await expect(terminals).toHaveCount(4);
+  await expect(terminals).toHaveCount(6);
   for (const theme of ["dark", "light"]) {
     await setTheme(page, theme);
     for (const terminal of await terminals.all()) {

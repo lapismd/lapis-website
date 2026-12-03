@@ -75,8 +75,8 @@
     },
     "cli": {
       "repository": "https://github.com/lapismd/lapis-server",
-      "revision": "b14c17cf32af84c74853a59a7741e88a0234c8c8",
-      "version": "2.11.0",
+      "revision": "065c5a4ac90a39ba9c4a95603fc2a5cbb4041ae6",
+      "version": "2.12.0",
       "paths": ["crates/lapis-cli/README.md", "crates/lapis-cli/src/main.rs"]
     },
     "registry": {
@@ -377,9 +377,9 @@
       "path": "src/content/docs/help/getting-started/cli.md",
       "route": "/help/getting-started/cli/",
       "sources": ["cli"],
-      "review": "Reviewed the published archive manifest, shipped command help, scoped credentials and connection requirements. Verified the linked executable and install path.",
-      "followUpReviewedOn": "2026-12-02",
-      "sha256": "5d450b1d4393c38e02057704a7069da0f5c3b2631d3b48313e5b18d8f573a7be"
+      "review": "Reviewed the published archive manifest, shipped command help, scoped credentials and connection requirements. Verified the linked executable and install path. Verified named context commands and paths against the CLI 2.12.0 archives and release source.",
+      "followUpReviewedOn": "2026-12-03",
+      "sha256": "aff1837a537a677fbd08ecb09d43bae36b9d7c199f562b0dfbc342aa2e8a68f1"
     },
     {
       "path": "src/content/docs/help/getting-started/create-a-vault.md",
