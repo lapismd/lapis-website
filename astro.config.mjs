@@ -79,73 +79,81 @@ const helpSidebar = [
     items: [
       {
         label: "First-party plugins",
-        link: "/help/plugins/core-plugins-overview/",
-      },
-      { label: "Search", link: "/help/plugins/search/" },
-      { label: "Graph view", link: "/help/plugins/graph-view/" },
-      { label: "Canvas", link: "/help/plugins/canvas/" },
-      { label: "Bases", link: "/help/plugins/bases/" },
-      { label: "Tasks", link: "/help/plugins/tasks/" },
-      {
-        label: "Notebook",
-        items: [
-          { label: "Overview", link: "/help/plugins/notebook/" },
-          {
-            label: "Getting started",
-            link: "/help/plugins/notebook/getting-started/",
-          },
-          {
-            label: "Cells and syntax",
-            link: "/help/plugins/notebook/cells-and-syntax/",
-          },
-          {
-            label: "Execution and stale cells",
-            link: "/help/plugins/notebook/execution-and-stale-cells/",
-          },
-          {
-            label: "SQL and DuckDB",
-            link: "/help/plugins/notebook/sql-and-duckdb/",
-          },
-          {
-            label: "Inputs and outputs",
-            link: "/help/plugins/notebook/inputs-and-outputs/",
-          },
-          {
-            label: "Panels and packages",
-            link: "/help/plugins/notebook/panels-and-packages/",
-          },
-          {
-            label: "Limitations",
-            link: "/help/plugins/notebook/limitations/",
-          },
-        ],
-      },
-      { label: "Slides", link: "/help/plugins/slides/" },
-      { label: "PDF", link: "/help/plugins/pdf/" },
-      {
-        label: "Editing and files",
         collapsed: true,
         items: [
-          { label: "Markdown", link: "/help/plugins/markdown/" },
-          { label: "Source Editor", link: "/help/plugins/source-editor/" },
-          { label: "File Explorer", link: "/help/plugins/file-explorer/" },
-          { label: "CSV", link: "/help/plugins/csv/" },
-          { label: "Word documents", link: "/help/plugins/docx/" },
-          { label: "Transcripts", link: "/help/plugins/transcripts/" },
-          { label: "Markdown Lint", link: "/help/plugins/markdown-lint/" },
-          { label: "Spell Check", link: "/help/plugins/spell-check/" },
-          { label: "Word Count", link: "/help/plugins/word-count/" },
-        ],
-      },
-      {
-        label: "Workspace tools",
-        collapsed: true,
-        items: [
-          { label: "AI", link: "/help/plugins/ai/" },
-          { label: "Bookmarks", link: "/help/plugins/bookmarks/" },
-          { label: "History", link: "/help/plugins/history/" },
-          { label: "Docs", link: "/help/plugins/docs/" },
-          { label: "Terminal", link: "/help/plugins/terminal/" },
+          {
+            label: "Overview",
+            link: "/help/plugins/core-plugins-overview/",
+          },
+          { label: "Search", link: "/help/plugins/search/" },
+          { label: "Graph view", link: "/help/plugins/graph-view/" },
+          { label: "Canvas", link: "/help/plugins/canvas/" },
+          { label: "Bases", link: "/help/plugins/bases/" },
+          { label: "Beancount", link: "/help/plugins/beancount/" },
+          { label: "Tasks", link: "/help/plugins/tasks/" },
+          {
+            label: "Notebook",
+            collapsed: true,
+            items: [
+              { label: "Overview", link: "/help/plugins/notebook/" },
+              {
+                label: "Getting started",
+                link: "/help/plugins/notebook/getting-started/",
+              },
+              {
+                label: "Cells and syntax",
+                link: "/help/plugins/notebook/cells-and-syntax/",
+              },
+              {
+                label: "Execution and stale cells",
+                link: "/help/plugins/notebook/execution-and-stale-cells/",
+              },
+              {
+                label: "SQL and DuckDB",
+                link: "/help/plugins/notebook/sql-and-duckdb/",
+              },
+              {
+                label: "Inputs and outputs",
+                link: "/help/plugins/notebook/inputs-and-outputs/",
+              },
+              {
+                label: "Panels and packages",
+                link: "/help/plugins/notebook/panels-and-packages/",
+              },
+              {
+                label: "Limitations",
+                link: "/help/plugins/notebook/limitations/",
+              },
+            ],
+          },
+          { label: "Slides", link: "/help/plugins/slides/" },
+          { label: "PDF", link: "/help/plugins/pdf/" },
+          {
+            label: "Editing and files",
+            collapsed: true,
+            items: [
+              { label: "Markdown", link: "/help/plugins/markdown/" },
+              { label: "Source Editor", link: "/help/plugins/source-editor/" },
+              { label: "File Explorer", link: "/help/plugins/file-explorer/" },
+              { label: "CSV", link: "/help/plugins/csv/" },
+              { label: "Word documents", link: "/help/plugins/docx/" },
+              { label: "Transcripts", link: "/help/plugins/transcripts/" },
+              { label: "Markdown Lint", link: "/help/plugins/markdown-lint/" },
+              { label: "Spell Check", link: "/help/plugins/spell-check/" },
+              { label: "Word Count", link: "/help/plugins/word-count/" },
+            ],
+          },
+          {
+            label: "Workspace tools",
+            collapsed: true,
+            items: [
+              { label: "AI", link: "/help/plugins/ai/" },
+              { label: "Bookmarks", link: "/help/plugins/bookmarks/" },
+              { label: "History", link: "/help/plugins/history/" },
+              { label: "Docs", link: "/help/plugins/docs/" },
+              { label: "Terminal", link: "/help/plugins/terminal/" },
+            ],
+          },
         ],
       },
       {
@@ -170,6 +178,10 @@ const helpSidebar = [
     items: [{ autogenerate: { directory: "help/desktop-and-web" } }],
   },
   {
+    label: "Self-hosting",
+    items: [{ label: "Docker deployment", link: "/help/self-hosting/docker/" }],
+  },
+  {
     label: "Import",
     items: [{ autogenerate: { directory: "help/import" } }],
   },
@@ -192,6 +204,12 @@ const developersSidebar = [
   {
     label: "Language & editor extensions",
     items: [{ autogenerate: { directory: "developers/language-extensions" } }],
+  },
+  {
+    label: "Host services",
+    items: [
+      { label: "Rust host services", link: "/developers/host-services/rust/" },
+    ],
   },
   {
     label: "API",

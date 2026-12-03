@@ -30,7 +30,7 @@ async function fixture(t) {
 }
 
 test("every reviewed plugin has a guide, overview link and navigation", async () => {
-  assert.deepEqual(await checkPlugins(), { plugins: 26, catalog: 19 });
+  assert.deepEqual(await checkPlugins(), { plugins: 27, catalog: 20 });
 });
 
 test("new source inventory cannot silently lose a plugin", async (t) => {

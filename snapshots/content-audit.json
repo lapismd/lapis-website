@@ -70,8 +70,8 @@
     },
     "plugin-inventory": {
       "snapshot": "snapshots/plugins.json",
-      "reviewedOn": "2026-11-13",
-      "note": "Pinned public catalog and source metadata for all 26 known plugin IDs; private previews and parked packages have status pages rather than install links."
+      "reviewedOn": "2026-12-03",
+      "note": "Reviewed the live registry and pinned source metadata for 27 known plugin IDs, including Beancount. The inventory retains status pages for retired and preview plugins."
     },
     "cli": {
       "repository": "https://github.com/lapismd/lapis-server",
@@ -83,6 +83,26 @@
       "repository": "https://github.com/lapismd/plugin-registry",
       "revision": "3b7c9b32effddc01da7aa4d8af796c024cc0a2cc",
       "paths": ["docs/publishing-official-plugins.md"]
+    },
+    "host-services": {
+      "repository": "https://github.com/lapismd/lapis-notes",
+      "revision": "cfe4ad95ad2a34223fa68d91031c7c1b4c2a221f",
+      "paths": [
+        "spec/src/plugin-model/application-services.md",
+        "spec/src/packages/native-service-exports.md",
+        "packages/api/src/lib/operations.ts",
+        "packages/api/src/lib/operations-availability.ts"
+      ]
+    },
+    "server-deploy": {
+      "repository": "https://github.com/lapismd/lapis-server",
+      "revision": "c38457cfc94e0a349a80db682331814acffc26ae",
+      "paths": [
+        "README.md",
+        "docker-compose.yml",
+        "crates/lapis-server/Dockerfile",
+        "crates/lapis-server/src/main.rs"
+      ]
     }
   },
   "files": [
@@ -186,20 +206,28 @@
       "sha256": "1e333018c3c3a4f65849b7e01cff70841d9de0d9d4371e3485adb4de1591805a"
     },
     {
+      "path": "src/content/docs/developers/host-services/rust.md",
+      "route": "/developers/host-services/rust/",
+      "sources": ["host-services", "server-deploy"],
+      "review": "Reviewed public operation discovery, admitted ports, and host differences.",
+      "sha256": "2f0efa5437b12b752277b10461196cfa1e1e858d5f82b8bd3cc10ea1133c555c",
+      "followUpReviewedOn": "2026-12-03"
+    },
+    {
       "path": "src/content/docs/developers/index.md",
       "route": "/developers/",
-      "sources": ["notes", "plugins"],
-      "review": "Check public API/manifest guidance, owned App, runtime admission and registration cleanup. Edited for reader-facing guidance.",
-      "sha256": "4c519d96fb168799eb8ed0308286cc12cfa94d2f05de6e7dfec2be34f4aa9756",
-      "followUpReviewedOn": "2026-12-02"
+      "sources": ["host-services", "notes", "plugins"],
+      "review": "Linked the Rust host services guide from Developer Docs.",
+      "sha256": "0e20a76c9cc87ec88b0cf73243effb26626479df8d5d5e2249c04cf2ed6e34bb",
+      "followUpReviewedOn": "2026-12-03"
     },
     {
       "path": "src/content/docs/developers/introduction/runtime-overview.md",
       "route": "/developers/introduction/runtime-overview/",
-      "sources": ["notes", "plugins"],
-      "review": "Check public API/manifest guidance, owned App, runtime admission and registration cleanup. Edited for reader-facing guidance.",
-      "sha256": "9e361cad7c4f541ea6329d4f714d21c77a6e6aff6e3aec1f5a7523bf8eb0421a",
-      "followUpReviewedOn": "2026-12-02"
+      "sources": ["host-services", "notes", "plugins"],
+      "review": "Linked host service discovery from the runtime overview.",
+      "sha256": "df9b311b99929d1c98a907b46fc42f8b8fbd3d421f7572dfa43c82150c9987e3",
+      "followUpReviewedOn": "2026-12-03"
     },
     {
       "path": "src/content/docs/developers/introduction/what-is-a-lapis-plugin.md",
@@ -450,9 +478,10 @@
     {
       "path": "src/content/docs/help/index.md",
       "route": "/help/",
-      "sources": ["notes"],
-      "review": "Retain practical guidance; align public names and host/plugin boundaries.",
-      "sha256": "b6dfe35de9805f6a79412bc249c47c95620966a8bb7e5d950771878e72209d9c"
+      "sources": ["notes", "server-deploy"],
+      "review": "Linked Docker setup from Help.",
+      "sha256": "a4f58a2148969b98c2be89d15bf614a99a8ed4a633641a52e104ed32ff58af0b",
+      "followUpReviewedOn": "2026-12-03"
     },
     {
       "path": "src/content/docs/help/notes-and-files/attachments.md",
@@ -492,6 +521,14 @@
       "followUpReviewedOn": "2026-12-02"
     },
     {
+      "path": "src/content/docs/help/plugins/beancount.md",
+      "route": "/help/plugins/beancount/",
+      "sources": ["plugin-inventory"],
+      "review": "Verified the registered Studio command, editor association, and host-dependent Bank Sync against the catalog release source.",
+      "sha256": "2cf9d602ed0b5bc62ca072c875361e86ef72f6e3ec15c40cb6a954efd22cc073",
+      "followUpReviewedOn": "2026-12-03"
+    },
+    {
       "path": "src/content/docs/help/plugins/bookmarks.md",
       "route": "/help/plugins/bookmarks/",
       "sources": ["plugin-inventory"],
@@ -527,9 +564,9 @@
       "path": "src/content/docs/help/plugins/core-plugins-overview.md",
       "route": "/help/plugins/core-plugins-overview/",
       "sources": ["plugin-inventory"],
-      "review": "Reviewed retired shared AI against the November 17 source landing; current Desktop/native ownership and preserved settings/conversation/memory guidance remain distinct from historical catalog/source/media snapshots. Edited for reader-facing guidance.",
-      "sha256": "ae267ad27fbb26cb485abdc88b02c37327ef2f318c370fa7d54f15d3089adf3c",
-      "followUpReviewedOn": "2026-12-02"
+      "review": "Matched the published catalog versions and Beancount listing to the reviewed registry snapshot. Kept retired AI separate.",
+      "sha256": "e966ec7b125830020d7f10f7492002a7b6bbac503b68911e1c0a22371f065b45",
+      "followUpReviewedOn": "2026-12-03"
     },
     {
       "path": "src/content/docs/help/plugins/csv.md",
@@ -619,6 +656,13 @@
       "followUpReviewedOn": "2026-12-02"
     },
     {
+      "path": "src/content/docs/help/plugins/notebook.md",
+      "route": "/help/plugins/notebook/",
+      "sources": ["notebook", "notes"],
+      "review": "Update runtime ID, controls, explicit execution, persistence, WASM and current themed captures.",
+      "sha256": "74e90c6bf9c45c7fe905fdaf408a69b9760a02486dde7042eddfa61bfbf5e079"
+    },
+    {
       "path": "src/content/docs/help/plugins/notebook/cells-and-syntax.md",
       "route": "/help/plugins/notebook/cells-and-syntax/",
       "sources": ["notebook", "notes"],
@@ -668,13 +712,6 @@
       "sources": ["notebook", "notes"],
       "review": "Update runtime ID, controls, explicit execution, persistence, WASM and current themed captures.",
       "sha256": "b230246ae3a218bf1ef70a9a98a315b2865dfba24ae3f6c5fd8947ac20404231"
-    },
-    {
-      "path": "src/content/docs/help/plugins/notebook.md",
-      "route": "/help/plugins/notebook/",
-      "sources": ["notebook", "notes"],
-      "review": "Update runtime ID, controls, explicit execution, persistence, WASM and current themed captures.",
-      "sha256": "74e90c6bf9c45c7fe905fdaf408a69b9760a02486dde7042eddfa61bfbf5e079"
     },
     {
       "path": "src/content/docs/help/plugins/pdf.md",
@@ -753,6 +790,14 @@
       "review": "Reviewed plugin behavior, host availability, source/catalog distinction and source-owned media against the November 13 inventory. Edited for reader-facing guidance.",
       "sha256": "b574b89fe96279d176a0c04c31e26e7bd584f714678233619566deb8f9d2d659",
       "followUpReviewedOn": "2026-12-02"
+    },
+    {
+      "path": "src/content/docs/help/self-hosting/docker.md",
+      "route": "/help/self-hosting/docker/",
+      "sources": ["server-deploy"],
+      "review": "Reviewed Compose, startup, persistent storage, owner bootstrap, and optional native agent configuration against the current Server release.",
+      "sha256": "365f4047b1935a15c8494cadcd367e92f84402ab27fcd191769833f7264e2f54",
+      "followUpReviewedOn": "2026-12-03"
     },
     {
       "path": "src/content/docs/help/user-interface/command-palette.md",
