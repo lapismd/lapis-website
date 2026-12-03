@@ -13,6 +13,10 @@ Build plugins that add commands, settings, views, and editor features to Lapis. 
 4. Build a [first plugin](/developers/getting-started/first-plugin/).
 5. Use the [development workflow](/developers/getting-started/development-workflow/) in a test vault.
 
+## Host services
+
+Use the [Rust host services guide](/developers/host-services/rust/) to check what Desktop, Server, and standalone web can provide to a plugin.
+
 ## Core API topics
 
 - [App model](/developers/api/app-model/)

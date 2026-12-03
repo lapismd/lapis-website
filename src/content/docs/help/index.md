@@ -13,6 +13,10 @@ The Tauri Desktop preview opens local vault folders. Editing, Search, and Graph 
 4. [Link notes together](/help/getting-started/link-notes/).
 5. Enable the core plugins that fit your workflow from [Settings](/help/user-interface/settings/).
 
+## Self-host Lapis Server
+
+Use the [Docker deployment guide](/help/self-hosting/docker/) to start a server, persist its vaults, and configure HTTPS.
+
 ## Common workflows
 
 - Use [Markdown basics](/help/editing/markdown-basics/) to start, then move through the Editing section for links, embeds, properties, callouts, tables, math, and diagrams.

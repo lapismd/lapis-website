@@ -1,13 +1,114 @@
 {
   "schemaVersion": 1,
-  "reviewedOn": "2026-11-13",
+  "reviewedOn": "2026-12-03",
   "catalog": {
     "url": "https://registry.lapis.md/v2/index.json",
     "snapshotPath": "snapshots/plugin-sources/catalog.json",
-    "sha256": "9fdfec901a08806de3ead91029cb842518046ff5c47542d3d085f56ed4348218",
+    "sha256": "89fbfe9cf1225a72b365955adbdbc15c09519d16cc0c7565fe8b5362af2781ac",
     "signatureVerification": "not-performed"
   },
   "sources": {
+    "beancount": {
+      "revision": "244a1c6ad45eeef8f8fee69a3fa9918dd1a2b5c1",
+      "repository": "https://github.com/lapismd/lapis-plugin-beancount",
+      "files": [
+        {
+          "path": "package.json",
+          "snapshotPath": "snapshots/plugin-sources/beancount/package.json",
+          "sha256": "887b875d669e2aa596fc4dbb2c04273d2dc55d87cc9b78b94080f859eed363f7"
+        },
+        {
+          "path": "manifest.json",
+          "snapshotPath": "snapshots/plugin-sources/beancount/manifest.json",
+          "sha256": "8013b0a4d5ef8798ffd55de8a37a12ac8a13ccb1f6a4411538767b5fa94201d0"
+        }
+      ]
+    },
+    "cv-roles": {
+      "revision": "3e9a683fadbc94de6b54288a9980d74f8be7424e",
+      "repository": null,
+      "files": [
+        {
+          "path": "package.json",
+          "snapshotPath": "snapshots/plugin-sources/cv-roles/package.json",
+          "sha256": "b76f0ee830da76e2a10a1e56e135bb2b59ab55f24c01cd7864ec1d03b42b906f"
+        },
+        {
+          "path": "manifest.json",
+          "snapshotPath": "snapshots/plugin-sources/cv-roles/manifest.json",
+          "sha256": "2de64a9004a788a9175d6d1d45254e9fb9b128aeec3b43d7752c7f751e91eb35"
+        }
+      ]
+    },
+    "docs": {
+      "revision": "3b78e7148c78802b88a4ed18aa696ef9d891e811",
+      "repository": "https://github.com/lapismd/lapis-plugin-docs",
+      "files": [
+        {
+          "path": "package.json",
+          "snapshotPath": "snapshots/plugin-sources/docs/package.json",
+          "sha256": "8041e92f8cfab7e0f3d103829341b07674c672ae0b2882e5a7edfeec075b0317"
+        },
+        {
+          "path": "manifest.json",
+          "snapshotPath": "snapshots/plugin-sources/docs/manifest.json",
+          "sha256": "ac5a4c9cd4845edfe0970d08312a20eb284c11a5071d04eb88b0d3cba75e02e9"
+        }
+      ]
+    },
+    "nostr-sync": {
+      "revision": "fe4754133736debe3214406ee13a8f378d7dda5d",
+      "repository": null,
+      "files": [
+        {
+          "path": "package.json",
+          "snapshotPath": "snapshots/plugin-sources/nostr-sync/package.json",
+          "sha256": "687fb503bee66b8f7edbf293a2e4f0b941aafb6a981f50561a44591ade553488"
+        },
+        {
+          "path": "manifest.json",
+          "snapshotPath": "snapshots/plugin-sources/nostr-sync/manifest.json",
+          "sha256": "dda0149740ead6e28239234d34180b1b3d8e57b8541dd037204a978acc0b0f0d"
+        }
+      ]
+    },
+    "notebook": {
+      "revision": "c92afea1794569f1f85e3b5a1ec20ad1ebf51d7a",
+      "repository": "https://github.com/lapismd/lapis-plugin-notebook",
+      "files": [
+        {
+          "path": "package.json",
+          "snapshotPath": "snapshots/plugin-sources/notebook/package.json",
+          "sha256": "1310c1d4dca83aa927a36032053c169d3a75c39913cddcbdcdd1e3e2b137f08f"
+        },
+        {
+          "path": "manifest.json",
+          "snapshotPath": "snapshots/plugin-sources/notebook/manifest.json",
+          "sha256": "0f60131c4059308c5ada28048398001d73c8fbbf86670a12c20af6b6da13b21b"
+        }
+      ]
+    },
+    "notes": {
+      "revision": "cdad0cde972f64bc0f20896d493c97268cc97b51",
+      "repository": "https://github.com/lapismd/lapis-notes",
+      "files": [
+        {
+          "path": "packages/file-explorer/package.json",
+          "snapshotPath": "snapshots/plugin-sources/notes/packages/file-explorer/package.json",
+          "sha256": "7dedc9cb8ea93bbc8f333f0da17376ded20ff1188cda19c51d0e96c0268dba32"
+        },
+        {
+          "path": "packages/file-explorer/src/lib/index.ts",
+          "snapshotPath": "snapshots/plugin-sources/notes/packages/file-explorer/src/lib/index.ts",
+          "sha256": "388e8c3ea088f8121706327681a05c7d1eb3aefb3c69af6be187e18bf8ae1d6c"
+        },
+        {
+          "path": "packages/app-profile/src/index.ts",
+          "snapshotPath": "snapshots/plugin-sources/notes/packages/app-profile/src/index.ts",
+          "sha256": "14b9ac4e6c18af16ab16a7738de9d49e6f89886838cb6ddd3000c5000ca01ba4"
+        }
+      ]
+    },
     "shared": {
       "revision": "42bc2291ac6527b05b4996ed5df5d975eefed277",
       "repository": "https://github.com/lapismd/lapis-plugins",
@@ -209,22 +310,6 @@
         }
       ]
     },
-    "notebook": {
-      "revision": "c92afea1794569f1f85e3b5a1ec20ad1ebf51d7a",
-      "repository": "https://github.com/lapismd/lapis-plugin-notebook",
-      "files": [
-        {
-          "path": "package.json",
-          "snapshotPath": "snapshots/plugin-sources/notebook/package.json",
-          "sha256": "1310c1d4dca83aa927a36032053c169d3a75c39913cddcbdcdd1e3e2b137f08f"
-        },
-        {
-          "path": "manifest.json",
-          "snapshotPath": "snapshots/plugin-sources/notebook/manifest.json",
-          "sha256": "0f60131c4059308c5ada28048398001d73c8fbbf86670a12c20af6b6da13b21b"
-        }
-      ]
-    },
     "tasks": {
       "revision": "2f8153328bc1022e522b4fb4b3b23589639f990c",
       "repository": "https://github.com/lapismd/lapis-plugin-tasks",
@@ -238,22 +323,6 @@
           "path": "manifest.json",
           "snapshotPath": "snapshots/plugin-sources/tasks/manifest.json",
           "sha256": "f2b4fb5fac395eb3279c6e3a93fe5324b2b5b8ae107cf3e967796e160b767c01"
-        }
-      ]
-    },
-    "docs": {
-      "revision": "3b78e7148c78802b88a4ed18aa696ef9d891e811",
-      "repository": "https://github.com/lapismd/lapis-plugin-docs",
-      "files": [
-        {
-          "path": "package.json",
-          "snapshotPath": "snapshots/plugin-sources/docs/package.json",
-          "sha256": "8041e92f8cfab7e0f3d103829341b07674c672ae0b2882e5a7edfeec075b0317"
-        },
-        {
-          "path": "manifest.json",
-          "snapshotPath": "snapshots/plugin-sources/docs/manifest.json",
-          "sha256": "ac5a4c9cd4845edfe0970d08312a20eb284c11a5071d04eb88b0d3cba75e02e9"
         }
       ]
     },
@@ -272,59 +341,6 @@
           "sha256": "b09a8fcc09afaf74bc9266df230855c8c5b7e3e2e31930c43b3cfb738d483ec6"
         }
       ]
-    },
-    "cv-roles": {
-      "revision": "3e9a683fadbc94de6b54288a9980d74f8be7424e",
-      "repository": null,
-      "files": [
-        {
-          "path": "package.json",
-          "snapshotPath": "snapshots/plugin-sources/cv-roles/package.json",
-          "sha256": "b76f0ee830da76e2a10a1e56e135bb2b59ab55f24c01cd7864ec1d03b42b906f"
-        },
-        {
-          "path": "manifest.json",
-          "snapshotPath": "snapshots/plugin-sources/cv-roles/manifest.json",
-          "sha256": "2de64a9004a788a9175d6d1d45254e9fb9b128aeec3b43d7752c7f751e91eb35"
-        }
-      ]
-    },
-    "nostr-sync": {
-      "revision": "fe4754133736debe3214406ee13a8f378d7dda5d",
-      "repository": null,
-      "files": [
-        {
-          "path": "package.json",
-          "snapshotPath": "snapshots/plugin-sources/nostr-sync/package.json",
-          "sha256": "687fb503bee66b8f7edbf293a2e4f0b941aafb6a981f50561a44591ade553488"
-        },
-        {
-          "path": "manifest.json",
-          "snapshotPath": "snapshots/plugin-sources/nostr-sync/manifest.json",
-          "sha256": "dda0149740ead6e28239234d34180b1b3d8e57b8541dd037204a978acc0b0f0d"
-        }
-      ]
-    },
-    "notes": {
-      "revision": "cdad0cde972f64bc0f20896d493c97268cc97b51",
-      "repository": "https://github.com/lapismd/lapis-notes",
-      "files": [
-        {
-          "path": "packages/file-explorer/package.json",
-          "snapshotPath": "snapshots/plugin-sources/notes/packages/file-explorer/package.json",
-          "sha256": "7dedc9cb8ea93bbc8f333f0da17376ded20ff1188cda19c51d0e96c0268dba32"
-        },
-        {
-          "path": "packages/file-explorer/src/lib/index.ts",
-          "snapshotPath": "snapshots/plugin-sources/notes/packages/file-explorer/src/lib/index.ts",
-          "sha256": "388e8c3ea088f8121706327681a05c7d1eb3aefb3c69af6be187e18bf8ae1d6c"
-        },
-        {
-          "path": "packages/app-profile/src/index.ts",
-          "snapshotPath": "snapshots/plugin-sources/notes/packages/app-profile/src/index.ts",
-          "sha256": "14b9ac4e6c18af16ab16a7738de9d49e6f89886838cb6ddd3000c5000ca01ba4"
-        }
-      ]
     }
   },
   "plugins": [
@@ -338,7 +354,7 @@
       "packagePath": "packages/ai/package.json",
       "guide": "/help/plugins/ai/",
       "status": "retired",
-      "catalogVersion": "0.1.8"
+      "catalogVersion": "0.1.16"
     },
     {
       "id": "bases",
@@ -350,7 +366,19 @@
       "packagePath": "packages/bases/package.json",
       "guide": "/help/plugins/bases/",
       "status": "catalog",
-      "catalogVersion": "0.3.0"
+      "catalogVersion": "0.4.4"
+    },
+    {
+      "id": "beancount",
+      "name": "Beancount",
+      "package": "@lapis-notes/lapis-plugin-beancount",
+      "version": "0.1.3",
+      "source": "beancount",
+      "manifestPath": "manifest.json",
+      "packagePath": "package.json",
+      "guide": "/help/plugins/beancount/",
+      "status": "catalog",
+      "catalogVersion": "0.1.3"
     },
     {
       "id": "bookmarks",
@@ -362,7 +390,7 @@
       "packagePath": "packages/bookmarks/package.json",
       "guide": "/help/plugins/bookmarks/",
       "status": "catalog",
-      "catalogVersion": "0.1.6"
+      "catalogVersion": "0.1.15"
     },
     {
       "id": "community",
@@ -396,7 +424,7 @@
       "packagePath": "packages/history/package.json",
       "guide": "/help/plugins/history/",
       "status": "catalog",
-      "catalogVersion": "0.2.4"
+      "catalogVersion": "0.5.1"
     },
     {
       "id": "lapis-canvas",
@@ -408,7 +436,7 @@
       "packagePath": "packages/canvas/package.json",
       "guide": "/help/plugins/canvas/",
       "status": "catalog",
-      "catalogVersion": "0.2.2"
+      "catalogVersion": "0.4.4"
     },
     {
       "id": "lapis-csv",
@@ -420,7 +448,7 @@
       "packagePath": "packages/csv/package.json",
       "guide": "/help/plugins/csv/",
       "status": "catalog",
-      "catalogVersion": "0.2.2"
+      "catalogVersion": "0.2.12"
     },
     {
       "id": "lapis-docx",
@@ -432,7 +460,7 @@
       "packagePath": "packages/docx/package.json",
       "guide": "/help/plugins/docx/",
       "status": "catalog",
-      "catalogVersion": "0.2.1"
+      "catalogVersion": "0.2.3"
     },
     {
       "id": "lapis-file-explorer",
@@ -455,7 +483,7 @@
       "packagePath": "packages/graph/package.json",
       "guide": "/help/plugins/graph-view/",
       "status": "catalog",
-      "catalogVersion": "0.1.6"
+      "catalogVersion": "0.1.15"
     },
     {
       "id": "lapis-markdown-lint",
@@ -467,7 +495,7 @@
       "packagePath": "packages/markdown-lint/package.json",
       "guide": "/help/plugins/markdown-lint/",
       "status": "catalog",
-      "catalogVersion": "0.1.3"
+      "catalogVersion": "0.1.5"
     },
     {
       "id": "lapis-notebook",
@@ -491,7 +519,7 @@
       "packagePath": "packages/pdf/package.json",
       "guide": "/help/plugins/pdf/",
       "status": "catalog",
-      "catalogVersion": "0.2.1"
+      "catalogVersion": "0.2.3"
     },
     {
       "id": "lapis-slides",
@@ -503,7 +531,7 @@
       "packagePath": "packages/slides/package.json",
       "guide": "/help/plugins/slides/",
       "status": "catalog",
-      "catalogVersion": "0.1.2"
+      "catalogVersion": "0.1.4"
     },
     {
       "id": "lapis-source-editor",
@@ -515,7 +543,7 @@
       "packagePath": "packages/source-editor/package.json",
       "guide": "/help/plugins/source-editor/",
       "status": "catalog",
-      "catalogVersion": "0.1.5"
+      "catalogVersion": "0.1.14"
     },
     {
       "id": "lapis-transcripts",
@@ -527,7 +555,7 @@
       "packagePath": "packages/transcripts/package.json",
       "guide": "/help/plugins/transcripts/",
       "status": "catalog",
-      "catalogVersion": "0.2.2"
+      "catalogVersion": "0.2.11"
     },
     {
       "id": "markdown",
@@ -539,7 +567,7 @@
       "packagePath": "packages/markdown/package.json",
       "guide": "/help/plugins/markdown/",
       "status": "catalog",
-      "catalogVersion": "0.2.3"
+      "catalogVersion": "0.3.3"
     },
     {
       "id": "nostr-sync",
@@ -573,7 +601,7 @@
       "packagePath": "packages/search/package.json",
       "guide": "/help/plugins/search/",
       "status": "catalog",
-      "catalogVersion": "0.1.6"
+      "catalogVersion": "0.1.15"
     },
     {
       "id": "spellcheck",
@@ -585,7 +613,7 @@
       "packagePath": "packages/spellcheck/package.json",
       "guide": "/help/plugins/spell-check/",
       "status": "catalog",
-      "catalogVersion": "0.1.4"
+      "catalogVersion": "0.1.6"
     },
     {
       "id": "sync",
@@ -608,7 +636,7 @@
       "packagePath": "package.json",
       "guide": "/help/plugins/tasks/",
       "status": "catalog",
-      "catalogVersion": "0.1.2"
+      "catalogVersion": "0.4.0"
     },
     {
       "id": "terminal",
@@ -631,7 +659,7 @@
       "packagePath": "packages/wordcount/package.json",
       "guide": "/help/plugins/word-count/",
       "status": "catalog",
-      "catalogVersion": "0.1.3"
+      "catalogVersion": "0.1.5"
     }
   ]
 }

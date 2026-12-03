@@ -16,7 +16,7 @@ switch. An explicit choice persists across routes. The initial theme follows
 the existing page default for visitors without a saved choice.
 
 Built documentation pages MUST preserve Starlight's Markdown spacing around
-section headings.
+section headings and render heading levels with a distinct size hierarchy.
 
 The marketing header and site footer MUST use the registry-style Lapis Notes
 wordmark. The accent starts on “Notes” and moves to “Lapis” on hover and
@@ -61,6 +61,12 @@ Lapis Discord channel, forum and developer docs from three Community cards,
 with a separate link to the plugin registry. The site footer MUST group its
 getting started, learning, resource and community links alongside the Lapis brand,
 social links and copyright. The groups MUST reflow on small screens.
+
+Help MUST group official plugin guides under an expandable First-party plugins
+section and link to Docker deployment instructions from Help and Downloads.
+The Docker guide MUST describe setup, credentials, persistent storage, HTTPS,
+and upgrades. Developer docs MUST describe Rust service availability by host
+and how plugins discover admitted operations.
 
 The authored plugin inventory MUST cover every plugin in the reviewed public
 catalog and source manifests with a dedicated guide or explanatory status page,

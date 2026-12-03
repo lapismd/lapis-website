@@ -42,6 +42,80 @@ test("documentation headings have space above and below them", async ({
   }
 });
 
+test("Markdown heading levels have distinct sizes on desktop and mobile", async ({
+  page,
+}) => {
+  for (const width of [375, 1099]) {
+    await page.setViewportSize({ width, height: 989 });
+    await page.goto("/developers/api-reference/interfaces/vaultsession/");
+    const sizes = await page
+      .locator("main")
+      .locator(
+        "h1, #properties, #awaitappdatabase, #parameters, #options, #signal",
+      )
+      .evaluateAll((headings) =>
+        headings.map((heading) =>
+          parseFloat(getComputedStyle(heading).fontSize),
+        ),
+      );
+    expect(sizes).toHaveLength(6);
+    for (const [index, size] of sizes.slice(1).entries()) {
+      expect(size).toBeLessThan(sizes[index]);
+    }
+  }
+});
+
+test("Help groups official plugins and links to Docker setup", async ({
+  page,
+}) => {
+  await page.goto("/help/");
+  const sidebar = page.locator(".sidebar-content");
+  const firstParty = sidebar
+    .locator("summary")
+    .filter({ has: page.getByText("First-party plugins", { exact: true }) });
+  const group = firstParty.locator("..");
+  await expect(firstParty).toBeVisible();
+  await expect(group).not.toHaveAttribute("open", "");
+  await firstParty.click();
+  for (const [name, href] of [
+    ["Search", "/help/plugins/search/"],
+    ["Graph view", "/help/plugins/graph-view/"],
+    ["Beancount", "/help/plugins/beancount/"],
+  ]) {
+    const link = group.getByRole("link", { name, exact: true });
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute("href", href);
+  }
+  await group.getByRole("link", { name: "Beancount", exact: true }).click();
+  await expect(
+    page.getByRole("heading", { name: "Beancount", level: 1 }),
+  ).toBeVisible();
+  await expect(group).toHaveAttribute("open", "");
+
+  await page.goto("/download/");
+  await page.getByRole("link", { name: "Docker deployment guide" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Docker deployment", level: 1 }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Put it behind HTTPS" }),
+  ).toBeVisible();
+});
+
+test("Developer docs link to Rust host services", async ({ page }) => {
+  await page.goto("/developers/");
+  await page
+    .locator(".sidebar-content")
+    .getByRole("link", { name: "Rust host services" })
+    .click();
+  await expect(
+    page.getByRole("heading", { name: "Rust host services", level: 1 }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Discover native operations" }),
+  ).toBeVisible();
+});
+
 test("selected sidebar text remains readable in both themes", async ({
   page,
 }) => {
@@ -265,9 +339,9 @@ for (const width of [375, 1440]) {
       if (width < 800) await menu.click();
     }
     const content = page.locator(".sl-markdown-content");
-    await expect(content).toContainText("26 known plugins");
+    await expect(content).toContainText("27 known plugins");
     const activeRows = content.locator("table tbody tr");
-    await expect(activeRows).toHaveCount(18);
+    await expect(activeRows).toHaveCount(19);
     await expect(
       activeRows.getByRole("link", { name: "AI", exact: true }),
     ).toHaveCount(0);
