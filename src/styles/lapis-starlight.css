@@ -1,3 +1,6 @@
+/* A bundled component can introduce a Starlight layer before its main CSS. */
+@layer starlight.base, starlight.reset, starlight.core, starlight.content, starlight.components, starlight.utils;
+
 :root {
   --sl-font: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     "Segoe UI", sans-serif;

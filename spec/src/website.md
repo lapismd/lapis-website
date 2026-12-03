@@ -15,6 +15,9 @@ Marketing and documentation pages MUST provide a keyboard-operable light/dark
 switch. An explicit choice persists across routes. The initial theme follows
 the existing page default for visitors without a saved choice.
 
+Built documentation pages MUST preserve Starlight's Markdown spacing around
+section headings.
+
 The marketing header and site footer MUST use the registry-style Lapis Notes
 wordmark. The accent starts on “Notes” and moves to “Lapis” on hover and
 keyboard focus. In that state, “Notes” is white in dark mode and uses the dark
