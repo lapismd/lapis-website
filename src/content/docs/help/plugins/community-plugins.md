@@ -3,17 +3,17 @@ title: Community plugins
 description: Install compatible extensions explicitly.
 ---
 
-Use the Community plugin surface available in your build to review plugin metadata, version, host requirements, and installation status before installing. The [plugin registry](https://registry.lapis.md) describes published packages; host support still depends on your application version.
+Open the community plugin browser in your app to check a plugin’s version and requirements. You can browse published plugins in the [Lapis plugin registry](https://registry.lapis.md/). Installation options depend on your app version.
 
 ## Installation and recovery
 
-Current hosts use `.lapis/` for application state and `.lapis/plugins/<plugin-id>/` for installed plugins by default. Signed `.lapis-plugin` archives carry verified release metadata and assets. Restart when the host marks an installation as requiring restart; an older running owner must not reactivate a replacement module.
+Lapis stores installed plugins in `.lapis/plugins/<plugin-id>/` by default. If you install from a file, use a signed `.lapis-plugin` archive from a publisher you trust. Restart Lapis when the app asks you to finish an installation or update.
 
-Only install code you trust. Plugin code is not automatically harmless because it is signed or compatible. Desktop's native operations require host admission; do not assume an Electron sidecar or arbitrary Node access exists.
+Review the publisher and the access a plugin requests before installing it. Desktop authorizes access to native features separately.
 
 Use [Safe Mode](/help/plugins/safe-mode/) to recover from failures. Keep vault backups before testing unfamiliar plugins.
 
 ## Related pages
 
-- [Developer installation guide](/developers/publishing/install-community-plugins/)
+- [Package a community plugin](/developers/publishing/install-community-plugins/)
 - [Plugin availability](/help/plugins/core-plugins-overview/)

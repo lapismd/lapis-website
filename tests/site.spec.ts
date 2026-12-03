@@ -334,3 +334,30 @@ test("Create a vault crops the empty area below the launcher", async ({
     expect(rect.height).toBeGreaterThan(frame.height);
   }
 });
+
+test("plugin publishing and API pages address developers directly", async ({
+  page,
+}) => {
+  await page.goto("/developers/publishing/install-community-plugins/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Package a community plugin",
+  );
+  const article = page.locator(".sl-markdown-content");
+  await expect(
+    article.getByRole("link", { name: "official registry publishing guide" }),
+  ).toHaveAttribute(
+    "href",
+    /github\.com\/lapismd\/plugin-registry\/blob\/[a-f0-9]{40}\/docs\/publishing-official-plugins\.md$/,
+  );
+  await expect(article).not.toContainText("Forgejo");
+  await page.goto("/developers/api-reference/");
+  await expect(
+    page.getByRole("link", {
+      name: "Browse the source for this API reference",
+    }),
+  ).toHaveAttribute(
+    "href",
+    /github\.com\/lapismd\/lapis-notes\/tree\/[a-f0-9]{40}$/,
+  );
+  await expect(article).not.toContainText("unverified line locations");
+});

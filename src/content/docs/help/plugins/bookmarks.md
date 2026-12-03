@@ -15,4 +15,4 @@ Bookmark availability and sidebar placement depend on your installed plugin prof
 
 ## Source and availability
 
-[Owning source](https://github.com/lapismd/lapis-plugins/tree/main/packages/bookmarks). Check [plugin availability](/help/plugins/core-plugins-overview/) and your build's installed plugin list before following this guide.
+[Plugin source](https://github.com/lapismd/lapis-plugins/tree/main/packages/bookmarks). See [plugin availability](/help/plugins/core-plugins-overview/) and check your app’s plugin list in Settings.

@@ -115,7 +115,7 @@ Request context includes the virtual document (`uri`, `languageId`, `text`, `ver
 | `in-process` | Renderer thread              | Lightweight providers and tests              |
 | `lsp`        | Reserved                     | Not implemented; do not rely on it           |
 
-Provider priority controls selection where multiple providers match. A native provider must be supplied and admitted by the host; the Desktop preview does not promise one for every language.
+Provider priority controls selection where multiple providers match. Check whether your app supplies and authorizes a native provider for the language your plugin supports.
 
 ## Wire providers into the editor
 

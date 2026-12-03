@@ -13,11 +13,11 @@ Register during `onload` and let the plugin runtime dispose the registration on
 unload:
 
 ```ts
-this.registerConfigurationOptionSource("fixtureTags", {
-  label: "Fixture tags",
+this.registerConfigurationOptionSource("projectTags", {
+  label: "Project tags",
   cache: "session",
   getOptions: ({ query, limit }) => {
-    const values = ["release", "beta", "manual"];
+    const values = ["planning", "in-progress", "shipped"];
     const filtered = query
       ? values.filter((value) => value.includes(query.toLowerCase()))
       : values;
@@ -26,8 +26,8 @@ this.registerConfigurationOptionSource("fixtureTags", {
 });
 ```
 
-Relative ids are prefixed with the plugin manifest id (`fixtureTags` →
-`plugin-test.fixtureTags`). Use a fully qualified id when referencing the source
+Relative ids are prefixed with the plugin manifest id (`projectTags` →
+`project-tools.projectTags`). Use a fully qualified id when referencing the source
 from manifest JSON.
 
 ## Manifest schema fields

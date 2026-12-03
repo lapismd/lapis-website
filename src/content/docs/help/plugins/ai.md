@@ -3,7 +3,7 @@ title: AI
 description: Bundled Desktop AI and the retired shared plugin.
 ---
 
-Current AI functionality is owned by the [Tauri Desktop application](https://github.com/lapismd/lapis-desktop). It uses the app's native integration; installing the old shared AI plugin or starting its Deno controller is unnecessary.
+Use the AI tools included with [Lapis Desktop](https://github.com/lapismd/lapis-desktop) if your build offers them.
 
 ## Use the AI supplied by your host
 
@@ -13,10 +13,10 @@ A standalone browser cannot start native agent processes. AI in a browser requir
 
 ## Retired external plugin
 
-The shared `@lapis-notes/ai` package from `lapis-plugins` is retired and is no longer an active installation recommendation. Historical catalog versions and media describe that former implementation, not proof of current native behavior. See [plugin availability](/help/plugins/core-plugins-overview/).
+The external `@lapis-notes/ai` package is retired. Check [plugin availability](/help/plugins/core-plugins-overview/) for the AI tools available in your build.
 
-Retirement does not require deleting settings, conversations or memory. Keep existing data in place and use the host's normal enable/disable controls. The bundled/native implementation retains the AI identity; an old external package is not a replacement for the host integration.
+Keep existing data in place, including your AI settings, conversations, and memory. Use the AI controls in your app’s settings to turn the feature on or off.
 
 ## Owning source
 
-[Desktop AI](https://github.com/lapismd/lapis-desktop/tree/main/src/components/ai) and [Notes native chat](https://github.com/lapismd/lapis-notes/tree/main/packages/app-profile/src/native-chat) own the current implementations. Their release and host support determine availability in your build.
+[Desktop AI](https://github.com/lapismd/lapis-desktop/tree/main/src/components/ai) and [Notes native chat](https://github.com/lapismd/lapis-notes/tree/main/packages/app-profile/src/native-chat) contain the source for the AI features in Lapis.

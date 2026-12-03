@@ -64,6 +64,10 @@ Current AI guidance MUST point to Desktop-owned bundled/native functionality.
 Historical source/media provenance MUST remain distinguishable from current
 promotion; new shared-AI media imports MUST fail before writing assets.
 
+Public guides MUST describe what readers can do, which versions support a
+feature, and where to get help. Keep release qualification, internal inventory
+reviews and publishing automation details in maintainer documentation.
+
 ## Ownership
 
 Website content and presentation live here. Notes owns API definitions and their

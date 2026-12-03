@@ -11,8 +11,8 @@ Enable the plugin and open a Markdown note. Inspect a highlighted issue or its P
 
 Rule configuration determines which issues are reported. Check the plugin settings before changing an established writing style merely to satisfy a default rule. Not every diagnostic has an automatic fix.
 
-The reviewed behavior covers open-document diagnostics. Do not assume it scans or rewrites every file in a vault. [Spell Check](/help/plugins/spell-check/) handles spelling separately.
+Markdown Lint checks the Markdown document you have open. [Spell Check](/help/plugins/spell-check/) handles spelling separately.
 
 ## Source and availability
 
-[Owning source](https://github.com/lapismd/lapis-plugins/tree/main/packages/markdown-lint). Check [plugin availability](/help/plugins/core-plugins-overview/) and your build's installed plugin list before following this guide.
+[Plugin source](https://github.com/lapismd/lapis-plugins/tree/main/packages/markdown-lint). See [plugin availability](/help/plugins/core-plugins-overview/) and check your app’s plugin list in Settings.

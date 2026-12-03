@@ -3,7 +3,7 @@ title: File Explorer
 description: Browse vault files and folders in the workspace.
 ---
 
-File Explorer supplies the workspace file tree. It belongs to the reviewed shared default profile, alongside Markdown, Source Editor and Search; each remains user-disableable.
+File Explorer supplies the workspace file tree. Lapis enables it by default alongside Markdown, Source Editor, and Search. You can turn each one off in Settings.
 
 ## Navigate a vault
 
@@ -15,4 +15,4 @@ If Explorer is missing, check the sidebar layout and installed plugin settings. 
 
 ## Source and availability
 
-[Owning source](https://github.com/lapismd/lapis-notes). Check [plugin availability](/help/plugins/core-plugins-overview/) and your build's installed plugin list before following this guide.
+[Plugin source](https://github.com/lapismd/lapis-notes). See [plugin availability](/help/plugins/core-plugins-overview/) and check your app’s plugin list in Settings.

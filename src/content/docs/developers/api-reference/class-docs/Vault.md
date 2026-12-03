@@ -1,9 +1,9 @@
 ---
 title: "Vault"
-description: "Source-generated public API reference for Vault."
+description: "TypeScript API reference for Vault."
 ---
 
-API reference uses a reviewed source snapshot. Source links open the [published source](https://github.com/lapismd/lapis-notes/tree/e157bf8cc5f9cdfa1b82bdfe728bc5cd06d4ebb7); unverified line locations are omitted.
+[Browse the source for this API reference](https://github.com/lapismd/lapis-notes/tree/e157bf8cc5f9cdfa1b82bdfe728bc5cd06d4ebb7).
 
 Defined in: [storage/vault.svelte.ts:65](https://github.com/lapismd/lapis-notes/blob/e157bf8cc5f9cdfa1b82bdfe728bc5cd06d4ebb7/packages/api/src/lib/storage/vault.svelte.ts#L65)
 

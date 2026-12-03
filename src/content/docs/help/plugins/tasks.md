@@ -3,19 +3,17 @@ title: Tasks
 description: Plan vault-backed tasks and inspect their Markdown source.
 ---
 
-Tasks is a separately versioned plugin with a vault-backed planner, indexing and queries. The reviewed current source registers a workspace view and an **Open tasks** command. Plain Markdown checklists still work without it.
+Tasks brings work from your vault into a planner. You can also keep checklists directly in Markdown notes.
 
 ## Open the planner
 
-In a compatible host with Tasks installed and enabled, run **Open tasks** from the command palette. Use the planner and task details to organize work, then inspect the underlying vault content when you need to review the saved representation.
+In a compatible host with Tasks installed and enabled, run **Open tasks** from the command palette. Use the planner to organize your work. Open the source note if you want to see how Lapis saved a task.
 
 Keep tasks in Markdown and frontmatter. Back up important task files before importing or making broad changes. Task indexing, recurring occurrences and planner behavior depend on the installed plugin and the host's supported metadata services.
 
 ## Check your host version
 
-Older host integrations exposed indexing and queries without the standalone planner. The current plugin has its own planner runtime, but a published package or screenshot does not establish integration in every Desktop preview. If **Open tasks** is unavailable, check your build's installed version and plugin settings.
-
-The old website's blanket promises of Kanban, Fizzy, calendar and agenda surfaces do not describe every current host. Use the views actually provided by your installed version.
+If **Open tasks** is missing from the command palette, check that Tasks is enabled in Settings. The available planner views depend on your app and plugin versions.
 
 ## Source and related guides
 

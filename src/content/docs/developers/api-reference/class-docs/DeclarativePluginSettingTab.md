@@ -1,9 +1,9 @@
 ---
 title: "DeclarativePluginSettingTab"
-description: "Source-generated public API reference for DeclarativePluginSettingTab."
+description: "TypeScript API reference for DeclarativePluginSettingTab."
 ---
 
-API reference uses a reviewed source snapshot. Source links open the [published source](https://github.com/lapismd/lapis-notes/tree/e157bf8cc5f9cdfa1b82bdfe728bc5cd06d4ebb7); unverified line locations are omitted.
+[Browse the source for this API reference](https://github.com/lapismd/lapis-notes/tree/e157bf8cc5f9cdfa1b82bdfe728bc5cd06d4ebb7).
 
 Defined in: [plugin-settings.ts:50](https://github.com/lapismd/lapis-notes/blob/e157bf8cc5f9cdfa1b82bdfe728bc5cd06d4ebb7/packages/api/src/lib/plugin-settings.ts#L50)
 

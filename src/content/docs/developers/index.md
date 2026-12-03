@@ -3,7 +3,7 @@ title: Lapis Notes Developer Docs
 description: Plugin and API documentation for Lapis Notes
 ---
 
-These docs describe the public plugin surface for authors and integrators. Internal boot details stay in the project architecture spec and are not published here.
+Build plugins that add commands, settings, views, and editor features to Lapis. Use these guides to get started and the TypeScript reference to look up an API.
 
 ## Start here
 
@@ -12,8 +12,6 @@ These docs describe the public plugin surface for authors and integrators. Inter
 3. Create a [manifest](/developers/getting-started/manifest/).
 4. Build a [first plugin](/developers/getting-started/first-plugin/).
 5. Use the [development workflow](/developers/getting-started/development-workflow/) in a test vault.
-
-Plugins should use documented app services rather than reaching into workspace internals.
 
 ## Core API topics
 
@@ -30,9 +28,7 @@ Plugins should use documented app services rather than reaching into workspace i
 
 ## TypeScript API reference
 
-Use the generated [TypeScript API reference](/developers/api-reference/) when you
-need the current exported signatures, parameter descriptions, and source links
-for the supported plugin-author surface.
+Look up types, method signatures, and parameters in the [TypeScript API reference](/developers/api-reference/).
 
 ## Language & editor extensions
 

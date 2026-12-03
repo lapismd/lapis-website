@@ -70,7 +70,7 @@ LIMIT 10
 
 ## Slash menu templates
 
-In a `.notebook.md` source editor, type `/` to insert canonical templates for:
+In a `.notebook.md` source editor, type `/` to insert templates for:
 
 - `/code` — JavaScript/TypeScript cell
 - `/sql` — SQL cell

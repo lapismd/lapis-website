@@ -1,9 +1,9 @@
 ---
 title: "MarkdownFileSurfaceProvider"
-description: "Source-generated public API reference for MarkdownFileSurfaceProvider."
+description: "TypeScript API reference for MarkdownFileSurfaceProvider."
 ---
 
-API reference uses a reviewed source snapshot. Source links open the [published source](https://github.com/lapismd/lapis-notes/tree/e157bf8cc5f9cdfa1b82bdfe728bc5cd06d4ebb7); unverified line locations are omitted.
+[Browse the source for this API reference](https://github.com/lapismd/lapis-notes/tree/e157bf8cc5f9cdfa1b82bdfe728bc5cd06d4ebb7).
 
 > **MarkdownFileSurfaceProvider** = (`options`) => [`MarkdownFileSurfaceHandle`](/developers/api-reference/interfaces/markdownfilesurfacehandle/) \| `Promise`\<[`MarkdownFileSurfaceHandle`](/developers/api-reference/interfaces/markdownfilesurfacehandle/)\>
 

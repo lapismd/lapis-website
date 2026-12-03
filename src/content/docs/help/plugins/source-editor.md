@@ -11,8 +11,8 @@ Open a supported text file from the vault. If another plugin owns its default vi
 
 Use source mode for configuration and structured text that you need to inspect exactly. Syntax highlighting does not prove that an application-specific configuration is valid; check the owning tool's format and requirements before changing it.
 
-Source Editor belongs to the reviewed shared default profile and remains optional. Markdown has its own [editing and reading views](/help/plugins/markdown/).
+Lapis enables Source Editor by default. You can turn it off in Settings. Markdown has its own [editing and reading views](/help/plugins/markdown/).
 
 ## Source and availability
 
-[Owning source](https://github.com/lapismd/lapis-plugins/tree/main/packages/source-editor). Check [plugin availability](/help/plugins/core-plugins-overview/) and your build's installed plugin list before following this guide.
+[Plugin source](https://github.com/lapismd/lapis-plugins/tree/main/packages/source-editor). See [plugin availability](/help/plugins/core-plugins-overview/) and check your app’s plugin list in Settings.

@@ -15,4 +15,4 @@ This plugin is a transcript reader. It does not itself establish an audio record
 
 ## Source and availability
 
-[Owning source](https://github.com/lapismd/lapis-plugins/tree/main/packages/transcripts). Check [plugin availability](/help/plugins/core-plugins-overview/) and your build's installed plugin list before following this guide.
+[Plugin source](https://github.com/lapismd/lapis-plugins/tree/main/packages/transcripts). See [plugin availability](/help/plugins/core-plugins-overview/) and check your app’s plugin list in Settings.

@@ -15,4 +15,4 @@ The indicator describes the active document; it is not a vault-wide writing repo
 
 ## Source and availability
 
-[Owning source](https://github.com/lapismd/lapis-plugins/tree/main/packages/wordcount). Check [plugin availability](/help/plugins/core-plugins-overview/) and your build's installed plugin list before following this guide.
+[Plugin source](https://github.com/lapismd/lapis-plugins/tree/main/packages/wordcount). See [plugin availability](/help/plugins/core-plugins-overview/) and check your app’s plugin list in Settings.

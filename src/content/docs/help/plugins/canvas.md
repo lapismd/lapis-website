@@ -5,7 +5,7 @@ description: Arrange notes, text, files, links, and groups on a board.
 
 Canvas opens `.canvas` files as editable JSON Canvas boards for spatial work.
 
-This is an optional plugin surface. Confirm it is installed and compatible with your host; see the [owning source](https://github.com/lapismd/lapis-plugins/tree/main/packages/canvas).
+Check your app’s plugin settings to see whether Canvas is available. [Plugin source](https://github.com/lapismd/lapis-plugins/tree/main/packages/canvas)
 
 <figure class="product-media"><img src="/media/canvas-banner.light.webp" data-product-theme="light" alt="A canvas board open in Lapis Notes." loading="lazy" width="2400" height="1600" /><img src="/media/canvas-banner.dark.webp" data-product-theme="dark" alt="A canvas board open in Lapis Notes." loading="lazy" width="2400" height="1600" /></figure>
 
