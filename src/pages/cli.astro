@@ -46,12 +46,11 @@ const useCases = [
     command: 'lapis --json tasks list --vault "$VAULT_ID"',
   },
   {
-    title: "Check a Server connection",
+    title: "Switch between saved connections",
     icon: "server",
     description:
-      "Ask your Server what it supports, using its HTTPS origin and a protected credential file.",
-    command:
-      'lapis --target "$LAPIS_ORIGIN" --token-file "$LAPIS_TOKEN_FILE" capabilities',
+      "Save your Desktop and Server connections as named contexts. Use one for a command without changing your default.",
+    command: "lapis --context work vault list --json",
   },
   {
     title: "Connect an MCP client",
@@ -107,9 +106,12 @@ const installPlatforms = [
     <section class="cli-uses" aria-labelledby="cli-uses-title">
       <h2 id="cli-uses-title">What you can do with the CLI</h2>
       <p>
-        These examples use an approved Desktop connection unless a Server is
-        specified. Set <code>VAULT_ID</code> to the UUID returned by
-        <code>lapis vault list --json</code>.
+        Commands use your active context, or Desktop if you haven’t selected
+        one. Set <code>VAULT_ID</code> to a UUID from <code
+          >lapis vault list --json</code
+        >.
+        <a href={cliGuide + "#save-and-switch-contexts"}>Save a context</a> to reuse
+        a connection and its default vault.
       </p>
       <div class="use-grid">
         {

@@ -1,6 +1,6 @@
 ---
 title: Lapis CLI
-description: Install the lapis command and read notes from an approved Desktop or Server connection.
+description: Install the lapis command, connect to Desktop or Server, and switch between saved contexts.
 ---
 
 The `lapis` command lists vaults and notes and reads saved Markdown. It connects to a running Lapis Desktop or Server that has granted access to the vault. Use `--json` with list commands when passing results to a script.
@@ -19,6 +19,8 @@ The macOS archive targets Apple Silicon and macOS 11 or later. The Linux archive
    ```
 
 The installer stores the executable at `~/.local/share/lapis/cli/lapis` and links it from `~/.local/bin/lapis`. If your shell cannot find the command, add that directory to your PATH. For Bash or Zsh, you can run `./lapis cli install --setup-path bash` or `./lapis cli install --setup-path zsh` to add the PATH entry, then open a new terminal.
+
+Run `lapis --version` after upgrading. Contexts require CLI 2.12.0 or later. If the installer reports a different Lapis-owned installation source, run `./lapis cli install --replace` to switch to the extracted release.
 
 Use `lapis cli status` to check the registration. Use `lapis cli uninstall --remove-path` to remove the installed command and its managed PATH entry.
 
@@ -49,6 +51,39 @@ lapis --target "$LAPIS_ORIGIN" --token-file "$LAPIS_TOKEN_FILE" capabilities
 lapis --target "$LAPIS_ORIGIN" --token-file "$LAPIS_TOKEN_FILE" vault list --json
 ```
 
-Remote targets require an HTTPS origin such as `https://notes.example.org`. HTTP is accepted for local loopback targets. Server credentials expire within 24 hours and must be recreated after a restart.
+Remote targets require an HTTPS origin such as `https://notes.example.org`. HTTP is accepted for local loopback targets. Create a new credential if the host expires or revokes your current one.
 
-For command flags, run `lapis --help` or `lapis note read --help`. See the [release CLI reference](https://github.com/lapismd/lapis-server/blob/b14c17cf32af84c74853a59a7741e88a0234c8c8/crates/lapis-cli/README.md) for credential options, JSON output, Tasks commands, and the MCP stdio bridge.
+## Save and switch contexts
+
+A context gives a Desktop or Server connection a name. It can also remember the vault you usually use with that connection. Find its UUID with `vault list --json` using one of the connections above.
+
+To create a Desktop context, set `PERSONAL_VAULT_ID` to a vault UUID your Desktop connection can access. To create a Server context, set `WORK_VAULT_ID` to a UUID from that server.
+
+```sh
+lapis context set personal --target desktop --vault "$PERSONAL_VAULT_ID"
+lapis context set work --target "$LAPIS_ORIGIN" --vault "$WORK_VAULT_ID" \
+  --token-file "$LAPIS_TOKEN_FILE"
+```
+
+Use `context use` to set the default for future commands. Pass `--context` to choose a different connection for one command.
+
+```sh
+lapis context use personal
+lapis note list --limit 10
+lapis --context work note list --limit 10
+```
+
+| Command                     | What it does                                                         |
+| --------------------------- | -------------------------------------------------------------------- |
+| `lapis context list`        | Lists saved contexts and marks the active one                        |
+| `lapis context show [NAME]` | Shows the named context or, if you omit the name, the active one     |
+| `lapis context clear`       | Clears the active selection and returns to the Desktop default       |
+| `lapis context remove NAME` | Deletes an inactive context. Switch or clear it first if it’s active |
+
+Use `--json` with `context list` or `context show` in scripts. To edit a context, run `context set` with the full definition, including any vault and token-file path you want to keep.
+
+For a command that needs a different vault, pass `--vault` to override the saved vault UUID. An explicit `--target` bypasses the saved host, vault, and credential. Choose either `--target` or `--context` for a command. The active context also applies to MCP startup. The MCP client still supplies a vault UUID in each tool request that requires one.
+
+The CLI stores contexts in `$XDG_CONFIG_HOME/lapis/contexts.json`, or `~/.config/lapis/contexts.json` by default. A Server context remembers the path to the protected token file. The token stays in that file. To rotate it, replace the file’s contents. You can also override the saved credential for one command with `--token-file` or `--token-stdin`.
+
+For command flags, run `lapis --help` or `lapis note read --help`. See the [release CLI reference](https://github.com/lapismd/lapis-server/blob/065c5a4ac90a39ba9c4a95603fc2a5cbb4041ae6/crates/lapis-cli/README.md) for credential options, JSON output, Tasks commands, and the MCP stdio bridge.
