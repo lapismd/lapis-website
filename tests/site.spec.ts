@@ -16,6 +16,32 @@ test("API source links use the reviewed public commit", async ({ page }) => {
 });
 import AxeBuilder from "@axe-core/playwright";
 
+test("documentation headings have space above and below them", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1099, height: 989 });
+  for (const [route, id] of [
+    ["/help/plugins/notebook/execution-and-stale-cells/", "auto-run-on-edit"],
+    ["/developers/publishing/install-community-plugins/", "release-formats"],
+  ]) {
+    await page.goto(route);
+    const heading = page.locator(`#${id}`);
+    await expect(heading).toBeVisible();
+    const gaps = await heading.evaluate((node) => {
+      const block = node.closest(".sl-heading-wrapper") ?? node;
+      const bounds = block.getBoundingClientRect();
+      const previous = block.previousElementSibling!.getBoundingClientRect();
+      const next = block.nextElementSibling!.getBoundingClientRect();
+      return {
+        above: bounds.top - previous.bottom,
+        below: next.top - bounds.bottom,
+      };
+    });
+    expect(gaps.above, route).toBeGreaterThanOrEqual(24);
+    expect(gaps.below, route).toBeGreaterThanOrEqual(12);
+  }
+});
+
 test("selected sidebar text remains readable in both themes", async ({
   page,
 }) => {
