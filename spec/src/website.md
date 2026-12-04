@@ -31,7 +31,8 @@ where they fit and give the hovered and current nodes priority.
 Developer navigation groups MUST start collapsed unless they contain the
 current page.
 Documentation MUST place the desktop brand, search and theme controls above
-the sidebar navigation, with a compact top bar on mobile. The documentation
+the sidebar navigation, with enough space for the wordmark beside the theme
+switch at the full documentation breakpoint and a compact top bar on mobile. The documentation
 sidebar and article MUST share a background.
 Documentation scrollbars MUST use transparent tracks and visible,
 theme-appropriate thumbs.
@@ -65,7 +66,7 @@ The CLI page MUST show syntax-highlighted, copyable shell examples and name
 the installed executable and command link paths in macOS and Linux tabs.
 Installation steps MUST be presented as an ordered timeline. Documentation terminal frames
 MUST connect the header to the code, place the copy action at the right of
-the header, and wrap long shell commands in the viewport.
+the header. Documentation code blocks MUST wrap long lines within the viewport.
 The Create a vault guide MUST frame the launcher controls without its empty
 lower area, using both reviewed theme variants.
 

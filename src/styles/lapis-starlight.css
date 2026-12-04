@@ -770,7 +770,7 @@ main h1#_top {
   }
 
   :root[data-has-sidebar][data-has-toc] {
-    --sl-sidebar-width: clamp(14rem, 22vw, 18.75rem);
+    --sl-sidebar-width: clamp(16rem, 22vw, 18.75rem);
     --sl-content-pad-x: clamp(1.375rem, 3vw, 2.75rem);
     --lapis-article-width: min(
       var(--sl-content-width),

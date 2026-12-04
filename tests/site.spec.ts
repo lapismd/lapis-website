@@ -717,6 +717,20 @@ for (const path of [
   });
 }
 
+test("developer code examples wrap within a phone viewport", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 850 });
+  await page.goto("/developers/getting-started/first-plugin/");
+  const code = page.locator(".expressive-code pre[data-language=ts]");
+  await expect(code).toBeVisible();
+  expect(
+    await code.evaluate(
+      (element) => element.scrollWidth <= element.clientWidth + 1,
+    ),
+  ).toBe(true);
+});
+
 test("documentation links underline only on hover", async ({ page }) => {
   await page.goto("/help/help-and-support/attributions/");
   const link = page.getByRole("link", {

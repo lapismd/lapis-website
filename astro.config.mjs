@@ -257,6 +257,7 @@ export default defineConfig({
       customCss: ["./src/styles/lapis-starlight.css"],
       expressiveCode: {
         themes: ["github-light", "github-dark-dimmed"],
+        defaultProps: { wrap: true },
         styleOverrides: {
           borderRadius: "8px",
           frames: {
