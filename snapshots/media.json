@@ -320,9 +320,10 @@
       "deviceScaleFactor": 2,
       "themeSource": {
         "repository": "https://github.com/lapismd/design-core",
-        "revision": "8f89fc79d7c9426ee9086aa9153d985b37ce6cd8",
+        "revision": "fea29159366a0b218a1645ae2bc8ba148b982c4c",
         "path": "src/shared/chat/markdown-composer/markdown-composer.css",
-        "sha256": "94413b484efc2b084aeed7144beafe87162a11c4eedfed809d332adf33f8eb56"
+        "sha256": "94413b484efc2b084aeed7144beafe87162a11c4eedfed809d332adf33f8eb56",
+        "captureRevision": "8f89fc79d7c9426ee9086aa9153d985b37ce6cd8"
       },
       "revision": "6b8479ce947fc0eb12fc62edac68ad662fbdd8ad",
       "repository": "https://github.com/lapismd/lapis-desktop",
@@ -343,9 +344,10 @@
       "deviceScaleFactor": 2,
       "themeSource": {
         "repository": "https://github.com/lapismd/design-core",
-        "revision": "8f89fc79d7c9426ee9086aa9153d985b37ce6cd8",
+        "revision": "fea29159366a0b218a1645ae2bc8ba148b982c4c",
         "path": "src/shared/chat/markdown-composer/markdown-composer.css",
-        "sha256": "94413b484efc2b084aeed7144beafe87162a11c4eedfed809d332adf33f8eb56"
+        "sha256": "94413b484efc2b084aeed7144beafe87162a11c4eedfed809d332adf33f8eb56",
+        "captureRevision": "8f89fc79d7c9426ee9086aa9153d985b37ce6cd8"
       },
       "revision": "6b8479ce947fc0eb12fc62edac68ad662fbdd8ad",
       "repository": "https://github.com/lapismd/lapis-desktop",
@@ -470,7 +472,13 @@
       "repository": "https://github.com/lapismd/lapis-plugin-docs",
       "packageName": "@lapis-notes/lapis-plugin-docs",
       "version": "0.3.0",
-      "sourcePath": "docs-reading-fixed.dark.webp"
+      "sourcePath": "docs-reading-fixed.dark.webp",
+      "themeSource": {
+        "repository": "https://github.com/lapismd/lapis-plugin-docs",
+        "revision": "6580a18ab31fc651f79d94e0acbf620b6f013952",
+        "path": "src/lib/docs/docs.tokens.css",
+        "sha256": "6c9af709ae0ae9a176983e8e5457050dad7e2dee866cb153a17505dcfc283403"
+      }
     },
     {
       "path": "media/docs-reading-fixed.light.webp",
@@ -487,7 +495,13 @@
       "repository": "https://github.com/lapismd/lapis-plugin-docs",
       "packageName": "@lapis-notes/lapis-plugin-docs",
       "version": "0.3.0",
-      "sourcePath": "docs-reading-fixed.light.webp"
+      "sourcePath": "docs-reading-fixed.light.webp",
+      "themeSource": {
+        "repository": "https://github.com/lapismd/lapis-plugin-docs",
+        "revision": "6580a18ab31fc651f79d94e0acbf620b6f013952",
+        "path": "src/lib/docs/docs.tokens.css",
+        "sha256": "6c9af709ae0ae9a176983e8e5457050dad7e2dee866cb153a17505dcfc283403"
+      }
     },
     {
       "path": "media/docx-embed.dark.webp",
