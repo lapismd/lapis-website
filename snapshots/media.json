@@ -175,35 +175,35 @@
       "path": "media/canvas-banner.dark.webp",
       "sourcePath": "packages/canvas/registry-assets/banner.dark.webp",
       "storyId": "plugins-canvas-registry-screenshots--overview",
-      "alt": "Lapis Canvas showing the feature board with a text note, two file notes, a link, a group, and three labeled connectors, both sidebars closed.",
+      "alt": "Lapis Canvas showing a coastal research board with grouped notes, an original field sketch, a checklist, a web reference, and labeled connections beside Explorer.",
       "theme": "dark",
-      "revision": "b6e43b7492fc733f2e7106f16c1d8c4ec3867915",
+      "revision": "39e157d0138f5e317c9c173102326b39f7c1624a",
       "packageName": "@lapis-notes/canvas",
-      "version": "0.2.0",
+      "version": "0.4.6",
       "repository": "https://github.com/lapismd/lapis-plugins",
       "viewport": {
         "width": 1200,
         "height": 800
       },
       "deviceScaleFactor": 2,
-      "sha256": "9c3845cc4d1910847b1870fb5360d2c8966f8d3f35af4923cd6a6fdca0151851"
+      "sha256": "7e9c174573c6914f7973f09bef730f04dcff4820530cc76922a8c0ac58134ed3"
     },
     {
       "path": "media/canvas-banner.light.webp",
       "sourcePath": "packages/canvas/registry-assets/banner.light.webp",
       "storyId": "plugins-canvas-registry-screenshots--overview",
-      "alt": "Lapis Canvas showing the feature board with a text note, two file notes, a link, a group, and three labeled connectors, both sidebars closed.",
+      "alt": "Lapis Canvas showing a coastal research board with grouped notes, an original field sketch, a checklist, a web reference, and labeled connections beside Explorer.",
       "theme": "light",
-      "revision": "b6e43b7492fc733f2e7106f16c1d8c4ec3867915",
+      "revision": "39e157d0138f5e317c9c173102326b39f7c1624a",
       "packageName": "@lapis-notes/canvas",
-      "version": "0.2.0",
+      "version": "0.4.6",
       "repository": "https://github.com/lapismd/lapis-plugins",
       "viewport": {
         "width": 1200,
         "height": 800
       },
       "deviceScaleFactor": 2,
-      "sha256": "dbe003170b5dc10614eec44bd13bc74f5632645a4fe8631c375b6b94cb2d6de9"
+      "sha256": "2b4b52d76f3b40aefaff62d0447c658d0806aaba3c35836d92f438e57cc53221"
     },
     {
       "path": "media/community-banner.dark.webp",
