@@ -21,6 +21,7 @@ test("documentation headings have space above and below them", async ({
 }) => {
   await page.setViewportSize({ width: 1099, height: 989 });
   for (const [route, id] of [
+    ["/help/editing/basic-formatting/", "blockquotes"],
     ["/help/plugins/notebook/execution-and-stale-cells/", "auto-run-on-edit"],
     ["/developers/publishing/install-community-plugins/", "release-formats"],
   ]) {
@@ -37,8 +38,19 @@ test("documentation headings have space above and below them", async ({
         below: next.top - bounds.bottom,
       };
     });
-    expect(gaps.above, route).toBeGreaterThanOrEqual(24);
-    expect(gaps.below, route).toBeGreaterThanOrEqual(12);
+    expect(gaps.above, route).toBeGreaterThanOrEqual(56);
+    expect(gaps.below, route).toBeGreaterThanOrEqual(20);
+
+    const titleGaps = await page.locator("main h1").evaluate((node) => {
+      const title = node.getBoundingClientRect();
+      const panel = node.closest(".content-panel")!.getBoundingClientRect();
+      return {
+        above: title.top - panel.top,
+        below: panel.bottom - title.bottom,
+      };
+    });
+    expect(titleGaps.above, route).toBeGreaterThanOrEqual(48);
+    expect(titleGaps.below, route).toBeGreaterThanOrEqual(32);
   }
 });
 

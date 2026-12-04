@@ -609,6 +609,30 @@ a {
   padding-top: 8px;
 }
 
+main .content-panel:has(> .sl-container > h1#_top) {
+  padding-block: clamp(2.25rem, 5vw, 3.5rem) clamp(1.75rem, 4vw, 2.25rem);
+}
+
+main h1#_top {
+  margin-block: 0;
+}
+
+.sl-markdown-content > :is(.sl-heading-wrapper.level-h2, h2) {
+  margin-block-end: clamp(1.125rem, 2.2vw, 1.5rem);
+}
+
+.sl-markdown-content
+  > :not(.sl-heading-wrapper, h1, h2, h3, h4, h5, h6)
+  + :is(.sl-heading-wrapper.level-h2, h2) {
+  margin-block-start: clamp(2.75rem, 5.5vw, 4rem);
+}
+
+.sl-markdown-content
+  > :is(.sl-heading-wrapper.level-h2, h2)
+  + :is(.sl-heading-wrapper.level-h3, h3) {
+  margin-block-start: 0;
+}
+
 .sl-markdown-content :is(h1, h2, h3, h4) {
   letter-spacing: 0;
 }
