@@ -4,17 +4,8 @@ description: The plugin manifest format and required fields.
 ---
 
 Each community plugin lives in its own folder and declares metadata in `manifest.json`.
-
-```json
-{
-  "id": "example-plugin",
-  "name": "Example Plugin",
-  "version": "0.1.0",
-  "minAppVersion": "0.1.0",
-  "author": "Example author",
-  "description": "A small example plugin."
-}
-```
+The [first plugin walkthrough](/developers/getting-started/first-plugin/#1-create-the-project)
+includes a complete manifest with an ESM workspace entry.
 
 ## Recommended fields
 
@@ -39,3 +30,15 @@ declare a `lapis.runtime.entries.workspace` object with a `path`, `format`, and
 the exact host-shared dependencies used by the bundle. Use the owning package's
 build tooling to generate this metadata rather than copying another bundle's
 module list.
+
+## Capabilities and operations
+
+Use `requiredCapabilities` for a feature the plugin cannot operate without.
+Use `optionalCapabilities` if the plugin can keep its local features available
+without the grant. For example, a local editor extension with an optional
+provider token can request `"plugin:secrets"` and check that grant when the
+provider action runs.
+
+Declare versioned operations contributed by the host under
+`lapis.contributes.operations`. See the [operation catalog guide](/developers/host-services/operations/)
+for discovery, invocation and status handling.

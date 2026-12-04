@@ -25,3 +25,21 @@ Use semantic variables such as `--background-primary`, `--background-primary-alt
 - Component-local CSS for repeated plugin semantics that should be part of the plugin stylesheet.
 
 Community plugins should follow the same spirit: local selectors, scoped styles, and no assumptions about undocumented workspace DOM.
+
+## Scope your view styles
+
+Keep the wrapper class specific to your plugin, then load `styles.css` with the plugin payload. For example, a view can add `example-summary` to its content element when opened:
+
+```css
+.example-summary {
+  color: var(--text-normal);
+  background: var(--background-primary);
+  padding: 1rem;
+}
+
+.example-summary .summary-detail {
+  color: var(--text-muted);
+}
+```
+
+Check the view in both themes and in a narrow sidebar. When modifying the [workspace view example](/developers/api/workspace-views/), apply the wrapper in `onOpen()` and remove it in `onClose()`.

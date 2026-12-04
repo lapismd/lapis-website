@@ -11,7 +11,7 @@ The current Desktop preview is Tauri. A browser session and a Desktop session ca
 
 Check the app’s capabilities before calling a native service, and explain which feature is unavailable if the service is missing. Use the public plugin API for code that needs to work across Desktop and web. If a native operation returns an unknown outcome, check whether it took effect before retrying.
 
-See [Rust host services](/developers/host-services/rust/) for service discovery and the differences between Desktop, hosted web, and standalone web.
+See [Host services overview](/developers/host-services/rust/) for service discovery and the differences between Desktop, hosted web, and standalone web.
 
 ## App ownership
 

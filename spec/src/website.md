@@ -87,7 +87,13 @@ Help MUST group official plugin guides under an expandable First-party plugins
 section and link to Docker deployment instructions from Help and Downloads.
 The Docker guide MUST describe setup, credentials, persistent storage, HTTPS,
 and upgrades. Developer docs MUST describe Rust service availability by host
-and how plugins discover admitted operations.
+and how plugins discover admitted operations. The service directory MUST link to
+individual guides that describe entry points, request and response contracts,
+permissions, availability, cleanup, and failure handling where applicable.
+Core API guides MUST pair common tasks with TypeScript examples checked against
+a named published API version. The first-plugin guide MUST provide a complete
+local build and test walkthrough. Generated reference versions MUST remain
+distinct from versions used to verify authored examples.
 
 The authored plugin inventory MUST cover every plugin in the reviewed public
 catalog and source manifests. Public guides MUST have an overview link,

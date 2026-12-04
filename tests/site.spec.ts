@@ -146,7 +146,7 @@ test("Help groups official plugins and links to Docker setup", async ({
   ).toBeVisible();
 });
 
-test("Developer docs link to Rust host services", async ({ page }) => {
+test("Developer docs expose individual host services", async ({ page }) => {
   await page.goto("/developers/");
   const desktopContents = page.locator(".right-sidebar-panel");
   const mobileContents = page.locator("mobile-starlight-toc summary");
@@ -167,13 +167,46 @@ test("Developer docs link to Rust host services", async ({ page }) => {
     .click();
   await page
     .locator(".sidebar-content")
-    .getByRole("link", { name: "Rust host services" })
+    .getByRole("link", { name: "Host services overview" })
     .click();
   await expect(
-    page.getByRole("heading", { name: "Rust host services", level: 1 }),
+    page.getByRole("heading", { name: "Host services overview", level: 1 }),
   ).toBeVisible();
   await expect(
-    page.getByRole("heading", { name: "Discover native operations" }),
+    page.getByRole("heading", { name: "Choose an API" }),
+  ).toBeVisible();
+  const navigation = page.locator(".sidebar-content");
+  for (const guide of [
+    "Vault and file editing",
+    "Metadata and search",
+    "Native Tasks",
+    "History index",
+    "Operation catalog",
+    "Plugin service calls",
+    "Beancount native service",
+    "Plugin secrets",
+    "Sync capabilities",
+    "Background jobs",
+    "AI tools",
+    "Terminal",
+  ]) {
+    await expect(
+      navigation.getByRole("link", { name: guide, exact: true }),
+    ).toBeVisible();
+  }
+  await navigation
+    .getByRole("link", { name: "Operation catalog", exact: true })
+    .click();
+  await expect(
+    page.locator(".sl-markdown-content pre").filter({
+      hasText: "resolveOperationContributions",
+    }),
+  ).toBeVisible();
+  await page.goto("/developers/getting-started/first-plugin/");
+  await expect(
+    page.locator(".sl-markdown-content pre").filter({
+      hasText: "CountMarkdownNotesPlugin",
+    }),
   ).toBeVisible();
 });
 
@@ -538,7 +571,7 @@ for (const theme of ["light", "dark"]) {
     await setTheme(page, theme);
     const code = page
       .locator("p > code")
-      .filter({ hasText: "Plugin.addCommand()" })
+      .filter({ hasText: "sharedDependencies" })
       .first();
     await expect(code).toBeVisible();
     const colours = await code.evaluate((element) => ({

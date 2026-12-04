@@ -9,17 +9,25 @@ Editor APIs let plugins work with the active Markdown document while keeping the
 
 Use an editor-specific command when the action needs the active editor. The command should no-op or explain the problem when the active view is not an editable Markdown note.
 
-```js
-this.addCommand({
-  id: "insert-today",
-  name: "Insert today's date",
-  editorCallback: (editor) => {
-    editor.replaceRange(
-      new Date().toISOString().slice(0, 10),
-      editor.getCursor(),
-    );
-  },
-});
+```ts
+import { Plugin } from "@lapis-notes/api";
+
+export default class EmphasizeSelection extends Plugin {
+  async onload() {
+    this.addCommand({
+      id: "emphasize-selection",
+      name: "Emphasize selected text",
+      editorCallback: (editor) => {
+        const selected = editor.getSelection();
+        if (!selected) {
+          this.app.notifications.notify("Select text in the editor first.");
+          return;
+        }
+        editor.replaceSelection(`*${selected}*`);
+      },
+    });
+  }
+}
 ```
 
 ## Common operations

@@ -200,9 +200,7 @@ const developersSidebar = [
   {
     label: "Host services",
     collapsed: true,
-    items: [
-      { label: "Rust host services", link: "/developers/host-services/rust/" },
-    ],
+    items: [{ autogenerate: { directory: "developers/host-services" } }],
   },
   {
     label: "API",
