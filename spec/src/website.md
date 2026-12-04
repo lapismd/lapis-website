@@ -21,17 +21,24 @@ and below, with adjacent headings grouped more closely. Space alone MUST
 separate article sections.
 Documentation MUST show the graph and contents beside the article when the
 viewport has room, and keep the compact contents menu on narrower screens.
-The graph MUST reserve its layout while loading and initially fit all nodes
-around the current page where space permits. It MUST show legible labels
+The article and right rail MUST start at the same compact top inset.
+The graph MUST reserve its layout while loading and initially fit and center
+the entire cluster before revealing it. The reveal MUST honor reduced motion.
+The graph MUST show legible labels
 where they fit and give the hovered and current nodes priority.
 Developer navigation groups MUST start collapsed unless they contain the
 current page.
 Documentation MUST place the desktop brand, search and theme controls above
 the sidebar navigation, with a compact top bar on mobile. The documentation
 sidebar and article MUST share a background.
+Documentation scrollbars MUST use transparent tracks and visible,
+theme-appropriate thumbs.
+Previous and Next links MUST use compact text and padding with at least a
+44-pixel tap target.
 
-The marketing header and site footer MUST use the registry-style Lapis Notes
-wordmark. The accent starts on “Notes” and moves to “Lapis” on hover and
+The marketing header, site footer and documentation sidebar MUST use the
+registry-style Lapis Notes wordmark. The accent starts on “Notes” and moves
+to “Lapis” on hover and
 keyboard focus. In that state, “Notes” is white in dark mode and uses the dark
 foreground in light mode.
 

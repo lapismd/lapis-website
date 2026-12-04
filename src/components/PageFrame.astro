@@ -88,8 +88,9 @@ const isDocsHome =
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.5rem 0.75rem;
-      margin-block: 0.25rem 1rem;
+      gap: 0.25rem;
+      margin-block: auto 0.75rem;
+      padding-block-start: 0.5rem;
       font-size: var(--sl-text-xs);
     }
 
@@ -132,5 +133,25 @@ const isDocsHome =
         background-color: var(--lapis-canvas);
       }
     }
+  }
+
+  .sidebar-links :global(a) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2rem;
+    min-height: 2rem;
+    margin: 0;
+    padding: 0 0.5rem;
+    border-radius: 0.5rem;
+    background: var(--lapis-surface-1);
+    color: var(--lapis-ink-muted);
+    text-decoration: none;
+    line-height: 1;
+  }
+
+  .sidebar-links :global(a:is(:hover, :focus-visible)) {
+    background: var(--lapis-surface-2);
+    color: var(--lapis-ink);
   }
 </style>

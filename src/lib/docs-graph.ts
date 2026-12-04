@@ -12,8 +12,15 @@ type GraphNode = {
   fullRadius: number;
   label?: Label;
 };
+type ZoomTransform = {
+  x: number;
+  y: number;
+  k: number;
+  translate(x: number, y: number): ZoomTransform;
+};
 type DocsGraph = HTMLElement & {
   renderer?: {
+    resetZoom(transform: ZoomTransform): void;
     app: {
       stage: { x: number; y: number; scale: { x: number } };
       ticker: {
@@ -28,7 +35,11 @@ type DocsGraph = HTMLElement & {
     currentlyHovered: string;
     userZoomed: boolean;
     scale: number;
+    zoomTransform: ZoomTransform;
+    simulation: { tick(iterations: number): { stop(): void } };
+    requestRender: boolean;
     resetZoom(immediate: boolean): void;
+    updateTransform(immediate: boolean): void;
   };
 };
 
@@ -40,7 +51,9 @@ function overlaps(a: Box, b: Box) {
 
 export function frameDocsGraph(graph: DocsGraph, container: HTMLElement) {
   const app = graph.renderer?.app;
-  if (!app) return;
+  const canvas = container.querySelector("canvas");
+  if (!app || !canvas) return;
+  let layoutPrepared = false;
 
   function update() {
     if (!graph.isConnected) {
@@ -53,26 +66,31 @@ export function frameDocsGraph(graph: DocsGraph, container: HTMLElement) {
     const height = container.clientHeight;
     if (!simulator || !nodes?.length || !width || !height) return;
 
+    if (!layoutPrepared) {
+      // Settle the initial layout offscreen. Dragging can restart the simulation.
+      simulator.simulation.tick(180).stop();
+      simulator.requestRender = true;
+      layoutPrepared = true;
+    } else if (!canvas!.hasAttribute("data-graph-ready")) {
+      canvas!.setAttribute("data-graph-ready", "");
+    }
+
     const current = simulator.currentNode;
     if (!simulator.userZoomed) {
-      const centerX = current?.x ?? 0;
-      const centerY = current?.y ?? 0;
-      let xExtent = 1;
-      let yExtent = 1;
+      let left = Infinity;
+      let right = -Infinity;
+      let top = Infinity;
+      let bottom = -Infinity;
       for (const node of nodes) {
-        xExtent = Math.max(
-          xExtent,
-          Math.abs(node.x - centerX) + node.fullRadius,
-        );
-        yExtent = Math.max(
-          yExtent,
-          Math.abs(node.y - centerY) + node.fullRadius,
-        );
+        left = Math.min(left, node.x - node.fullRadius);
+        right = Math.max(right, node.x + node.fullRadius);
+        top = Math.min(top, node.y - node.fullRadius);
+        bottom = Math.max(bottom, node.y + node.fullRadius);
       }
       const padding = 24;
       const fit = Math.min(
-        Math.max(1, width / 2 - padding) / xExtent,
-        Math.max(1, height / 2 - padding) / yExtent,
+        Math.max(1, width - 2 * padding) / Math.max(1, right - left),
+        Math.max(1, height - 2 * padding) / Math.max(1, bottom - top),
       );
       const limit = container.classList.contains("slsg-is-fullscreen")
         ? 1.5
@@ -82,9 +100,25 @@ export function frameDocsGraph(graph: DocsGraph, container: HTMLElement) {
         0.02,
         Math.floor(Math.min(limit, Math.sqrt(fit)) * 50) / 50,
       );
-      if (scale !== simulator.scale) {
+      const scaleChanged = scale !== simulator.scale;
+      if (scaleChanged) {
         simulator.scale = scale;
         simulator.resetZoom(true);
+      }
+      // Offset the native current-node anchor by the cluster's midpoint.
+      const zoom = scale * scale;
+      const offsetX = ((current?.x ?? 0) - (left + right) / 2) * zoom;
+      const offsetY = ((current?.y ?? 0) - (top + bottom) / 2) * zoom;
+      const transform = simulator.zoomTransform;
+      const deltaX = offsetX - transform.x;
+      const deltaY = offsetY - transform.y;
+      if (scaleChanged || Math.abs(deltaX) > 0.5 || Math.abs(deltaY) > 0.5) {
+        simulator.zoomTransform = transform.translate(
+          deltaX / transform.k,
+          deltaY / transform.k,
+        );
+        graph.renderer?.resetZoom(simulator.zoomTransform);
+        simulator.updateTransform(true);
       }
     }
 

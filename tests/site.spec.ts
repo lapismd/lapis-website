@@ -49,8 +49,38 @@ test("documentation headings have space above and below them", async ({
         below: panel.bottom - title.bottom,
       };
     });
-    expect(titleGaps.above, route).toBeGreaterThanOrEqual(48);
+    expect(titleGaps.above, route).toBeGreaterThanOrEqual(30);
+    expect(titleGaps.above, route).toBeLessThanOrEqual(36);
+    const railTopPadding = await page
+      .locator(".right-sidebar-panel")
+      .evaluate((node) => parseFloat(getComputedStyle(node).paddingTop));
+    expect(railTopPadding, route).toBeCloseTo(titleGaps.above, 0);
     expect(titleGaps.below, route).toBeGreaterThanOrEqual(32);
+  }
+});
+
+test("documentation pagination stays compact and readable", async ({
+  page,
+}) => {
+  for (const width of [1208, 375]) {
+    await page.setViewportSize({ width, height: 989 });
+    for (const route of [
+      "/help/import/import-from-obsidian/",
+      "/developers/host-services/rust/",
+    ]) {
+      await page.goto(route);
+      const links = page.locator(".pagination-links a");
+      await expect(links).toHaveCount(2);
+      for (const link of await links.all()) {
+        await expect(link).toHaveCSS("padding-top", "8px");
+        await expect(link).toHaveCSS("font-size", "12px");
+        await expect(link.locator(".link-title")).toHaveCSS(
+          "font-size",
+          "15px",
+        );
+        expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+      }
+    }
   }
 });
 
@@ -147,6 +177,54 @@ test("Developer docs link to Rust host services", async ({ page }) => {
   ).toBeVisible();
 });
 
+test("Help and Developer mastheads use the main site wordmark", async ({
+  page,
+}) => {
+  for (const [route, theme] of [
+    ["/help/", "light"],
+    ["/developers/", "dark"],
+  ] as const) {
+    await page.setViewportSize({ width: 1088, height: 989 });
+    await page.goto(route);
+    await setTheme(page, theme);
+    const header = page.getByRole("banner");
+    const brand = header.getByRole("link", {
+      name: "Lapis Notes",
+      exact: true,
+    });
+    const product = brand.getByText("Lapis", { exact: true });
+    const accent = brand.getByText("Notes", { exact: true });
+    const purple =
+      theme === "dark" ? "rgb(167, 139, 250)" : "rgb(120, 82, 238)";
+    const activeInk =
+      theme === "dark" ? "rgb(255, 255, 255)" : "rgb(34, 34, 34)";
+    await expect(brand).toHaveAttribute("href", "/");
+    await expect(brand.locator("img")).toHaveCSS("width", "24px");
+    await expect(accent).toHaveCSS("color", purple);
+    const desktopLabel = (await accent.boundingBox())!;
+    const themeSwitch = (await header
+      .getByRole("switch", { name: "Dark mode" })
+      .boundingBox())!;
+    expect(desktopLabel.x + desktopLabel.width).toBeLessThan(themeSwitch.x);
+    await brand.hover();
+    await expect(product).toHaveCSS("color", purple);
+    await expect(accent).toHaveCSS("color", activeInk);
+    await page.mouse.move(0, 0);
+    await header.getByRole("button", { name: /Search/ }).focus();
+    await page.keyboard.press("Shift+Tab");
+    await expect(brand).toBeFocused();
+    await expect(accent).toHaveCSS("color", activeInk);
+
+    await page.setViewportSize({ width: 320, height: 850 });
+    await expect(brand).toBeVisible();
+    const label = (await accent.boundingBox())!;
+    const search = (await header
+      .getByRole("button", { name: /Search/ })
+      .boundingBox())!;
+    expect(label.x + label.width).toBeLessThan(search.x);
+  }
+});
+
 test("selected sidebar text remains readable in both themes", async ({
   page,
 }) => {
@@ -201,119 +279,150 @@ for (const width of [375, 768, 1440]) {
     }
   });
 }
-test("docs graph fits all nodes and keeps readable labels after loading", async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 1099, height: 989 });
-  let releaseSitemap!: () => void;
-  const sitemapReady = new Promise<void>((resolve) => {
-    releaseSitemap = resolve;
-  });
-  await page.route("**/sitegraph/sitemap.json", async (route) => {
-    await sitemapReady;
-    await route.continue();
-  });
-  const panel = page.locator(".docs-graph-panel");
-  try {
-    await page.goto("/developers/");
-    await expect(panel).toBeVisible();
-  } finally {
-    releaseSitemap();
-  }
+for (const [route, width] of [
+  ["/help/import/import-from-obsidian/", 1208],
+  ["/developers/", 1099],
+] as const) {
+  test(`docs graph centers its full cluster on ${route}`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 989 });
+    const reducedMotion = route.startsWith("/help/");
+    if (reducedMotion) await page.emulateMedia({ reducedMotion: "reduce" });
+    let releaseSitemap!: () => void;
+    const sitemapReady = new Promise<void>((resolve) => {
+      releaseSitemap = resolve;
+    });
+    await page.route("**/sitegraph/sitemap.json", async (route) => {
+      await sitemapReady;
+      await route.continue();
+    });
+    const panel = page.locator(".docs-graph-panel");
+    try {
+      await page.goto(route);
+      await expect(panel).toBeVisible();
+      await expect(panel.locator("canvas")).toHaveCSS("opacity", "0");
+    } finally {
+      releaseSitemap();
+    }
 
-  const graph = panel.locator("graph-component");
-  const readGraph = () =>
-    graph.evaluate((element) => {
-      type GraphNode = {
-        id: string;
-        x: number;
-        y: number;
-        fullRadius: number;
-        label: {
-          alpha: number;
+    const graph = panel.locator("graph-component");
+    await expect(graph.locator("canvas")).toHaveCSS("opacity", "1");
+    await expect(graph.locator("canvas")).toHaveCSS(
+      "transition-duration",
+      reducedMotion ? "0s" : "0.18s",
+    );
+    const readGraph = () =>
+      graph.evaluate((element) => {
+        type GraphNode = {
+          id: string;
           x: number;
           y: number;
-          width: number;
-          height: number;
+          fullRadius: number;
+          label: {
+            alpha: number;
+            x: number;
+            y: number;
+            width: number;
+            height: number;
+          };
         };
-      };
-      const { renderer, simulator } = element as HTMLElement & {
-        renderer?: {
-          app: { stage: { scale: { x: number }; x: number; y: number } };
-          canvas: HTMLCanvasElement;
+        const { renderer, simulator } = element as HTMLElement & {
+          renderer?: {
+            app: { stage: { scale: { x: number }; x: number; y: number } };
+            canvas: HTMLCanvasElement;
+          };
+          simulator?: {
+            currentNode?: GraphNode;
+            nodes: GraphNode[];
+            currentlyHovered: string;
+            simulation: { alpha(): number };
+          };
         };
-        simulator?: {
-          currentNode?: GraphNode;
-          nodes: GraphNode[];
-          currentlyHovered: string;
-        };
-      };
-      if (!renderer?.canvas || !simulator?.currentNode) return null;
-      const bounds = renderer.canvas.getBoundingClientRect();
-      const { stage } = renderer.app;
-      const current = simulator.currentNode;
-      const zoom = stage.scale.x;
-      const screenX = (x: number) => stage.x + x * zoom;
-      const screenY = (y: number) => stage.y + y * zoom;
-      const x = screenX(current.x);
-      const y = screenY(current.y);
-      const allNodesFit = simulator.nodes.every((node) => {
-        const radius = node.fullRadius * zoom;
-        return (
-          screenX(node.x) - radius >= 0 &&
-          screenX(node.x) + radius <= bounds.width &&
-          screenY(node.y) - radius >= 0 &&
-          screenY(node.y) + radius <= bounds.height
+        if (!renderer?.canvas || !simulator?.currentNode) return null;
+        const bounds = renderer.canvas.getBoundingClientRect();
+        const { stage } = renderer.app;
+        const current = simulator.currentNode;
+        const zoom = stage.scale.x;
+        const screenX = (x: number) => stage.x + x * zoom;
+        const screenY = (y: number) => stage.y + y * zoom;
+        const x = screenX(current.x);
+        const y = screenY(current.y);
+        const circles = simulator.nodes.map((node) => {
+          const radius = node.fullRadius * zoom;
+          return {
+            left: screenX(node.x) - radius,
+            right: screenX(node.x) + radius,
+            top: screenY(node.y) - radius,
+            bottom: screenY(node.y) + radius,
+          };
+        });
+        const left = Math.min(...circles.map((circle) => circle.left));
+        const right = Math.max(...circles.map((circle) => circle.right));
+        const top = Math.min(...circles.map((circle) => circle.top));
+        const bottom = Math.max(...circles.map((circle) => circle.bottom));
+        const allNodesFit =
+          left >= 0 &&
+          right <= bounds.width &&
+          top >= 0 &&
+          bottom <= bounds.height;
+        const labels = simulator.nodes
+          .filter(({ label }) => label.alpha > 0.95)
+          .map(({ label }) => ({
+            x: screenX(label.x),
+            y: screenY(label.y),
+            width: label.width * zoom,
+            height: label.height * zoom,
+          }));
+        const labelsOverlap = labels.some((a, index) =>
+          labels
+            .slice(index + 1)
+            .some(
+              (b) =>
+                Math.abs(a.x - b.x) * 2 < a.width + b.width &&
+                Math.abs(a.y - b.y) * 2 < a.height + b.height,
+            ),
         );
-      });
-      const labels = simulator.nodes
-        .filter(({ label }) => label.alpha > 0.95)
-        .map(({ label }) => ({
-          x: screenX(label.x),
-          y: screenY(label.y),
-          width: label.width * zoom,
-          height: label.height * zoom,
-        }));
-      const labelsOverlap = labels.some((a, index) =>
-        labels
-          .slice(index + 1)
-          .some(
-            (b) =>
-              Math.abs(a.x - b.x) * 2 < a.width + b.width &&
-              Math.abs(a.y - b.y) * 2 < a.height + b.height,
+        return {
+          fromCenter: Math.hypot(
+            (left + right - bounds.width) / 2,
+            (top + bottom - bounds.height) / 2,
           ),
-      );
-      return {
-        fromCenter: Math.hypot(x - bounds.width / 2, y - bounds.height / 2),
-        x: bounds.left + x,
-        y: bounds.top + y,
-        allNodesFit,
-        labelsOverlap,
-        labelCount: labels.length,
-        currentLabelInFooter:
-          current.label.alpha > 0.95 &&
-          screenY(current.label.y) + (current.label.height * zoom) / 2 >
-            bounds.height - 8,
-        hoveredCurrent: simulator.currentlyHovered === current.id,
-      };
+          x: bounds.left + x,
+          y: bounds.top + y,
+          allNodesFit,
+          labelsOverlap,
+          labelCount: labels.length,
+          simulationAlpha: simulator.simulation.alpha(),
+          currentLabelInFooter:
+            current.label.alpha > 0.95 &&
+            screenY(current.label.y) + (current.label.height * zoom) / 2 >
+              bounds.height - 8,
+          hoveredCurrent: simulator.currentlyHovered === current.id,
+        };
+      });
+    await expect
+      .poll(async () => (await readGraph())?.fromCenter)
+      .toBeLessThan(5);
+    await expect.poll(readGraph).toMatchObject({
+      allNodesFit: true,
+      labelsOverlap: false,
+      currentLabelInFooter: false,
     });
-  await expect
-    .poll(async () => (await readGraph())?.fromCenter)
-    .toBeLessThan(5);
-  await expect.poll(readGraph).toMatchObject({
-    allNodesFit: true,
-    labelsOverlap: false,
-    currentLabelInFooter: false,
+    const center = (await readGraph())!;
+    expect(center.labelCount).toBeGreaterThan(1);
+    await expect
+      .poll(async () => (await readGraph())?.simulationAlpha, {
+        timeout: 10000,
+      })
+      .toBeLessThan(0.025);
+    const currentNode = (await readGraph())!;
+    await page.mouse.move(currentNode.x, currentNode.y);
+    await expect.poll(readGraph).toMatchObject({
+      hoveredCurrent: true,
+      currentLabelInFooter: false,
+      labelsOverlap: false,
+    });
   });
-  const center = (await readGraph())!;
-  expect(center.labelCount).toBeGreaterThan(1);
-  await page.mouse.move(center.x, center.y);
-  await expect.poll(readGraph).toMatchObject({
-    hoveredCurrent: true,
-    currentLabelInFooter: false,
-    labelsOverlap: false,
-  });
-});
+}
 
 test("default docs theme, search and graph interactions", async ({ page }) => {
   await page.setViewportSize({ width: 1600, height: 1000 });
@@ -416,12 +525,28 @@ for (const theme of ["light", "dark"]) {
         "background-color",
         canvas,
       );
+      const scrollbar =
+        theme === "dark"
+          ? "rgb(99, 99, 99) rgba(0, 0, 0, 0)"
+          : "rgb(145, 145, 145) rgba(0, 0, 0, 0)";
+      for (const region of ["html", ".sidebar-pane", ".right-sidebar"]) {
+        await expect(page.locator(region)).toHaveCSS(
+          "scrollbar-color",
+          scrollbar,
+        );
+      }
       await expect(
         page.locator(".sl-heading-wrapper.level-h2").first(),
       ).toHaveCSS("border-bottom-width", "0px");
       await expect(
         header.getByRole("button", { name: /Search/ }),
       ).toBeVisible();
+      const utilities = page.getByRole("group", { name: "Site links" });
+      for (const name of ["License", "Terms", "Privacy", "GitHub"]) {
+        const utility = utilities.getByRole("link", { name, exact: true });
+        await expect(utility).toBeVisible();
+        await expect(utility).toHaveCSS("text-decoration-line", "none");
+      }
     }
     await page.screenshot({ path: `.local/review/developers-${theme}.png` });
     await page.goto("/");

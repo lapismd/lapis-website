@@ -6,6 +6,7 @@ import Search from "@astrojs/starlight/components/Search.astro";
 import SiteTitle from "@astrojs/starlight/components/SiteTitle.astro";
 import SocialIcons from "@astrojs/starlight/components/SocialIcons.astro";
 import ThemeSelect from "./LapisThemeSwitch.astro";
+import SiteBrand from "./SiteBrand.astro";
 import { isSiteNavActive } from "../lib/site-nav";
 
 const shouldRenderSearch =
@@ -24,7 +25,7 @@ const legalNav = [
 
 <div class:list={["header", hasSidebar && "docs-masthead"]}>
   <div class="title-wrapper sl-flex">
-    <SiteTitle />
+    {hasSidebar ? <SiteBrand /> : <SiteTitle />}
   </div>
   <div class="search-wrapper sl-flex print:hidden">
     {shouldRenderSearch && <Search />}
@@ -74,6 +75,10 @@ const legalNav = [
       padding: 0.25rem;
       margin: -0.25rem;
       min-width: 0;
+    }
+
+    .docs-masthead .title-wrapper {
+      overflow: visible;
     }
 
     .right-group,
@@ -132,15 +137,6 @@ const legalNav = [
       .docs-masthead .right-group {
         grid-area: 1 / 2;
         gap: 0.25rem;
-      }
-
-      .docs-masthead :global(.site-title) {
-        gap: 0.5rem;
-        font-size: 1.125rem;
-      }
-
-      .docs-masthead :global(.site-title img) {
-        height: 1.5rem;
       }
     }
   }
