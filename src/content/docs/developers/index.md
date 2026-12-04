@@ -7,15 +7,14 @@ Build plugins that add commands, settings, views, and editor features to Lapis. 
 
 ## Start here
 
-1. Read [What is a Lapis plugin?](/developers/introduction/what-is-a-lapis-plugin/).
-2. Review the [runtime overview](/developers/introduction/runtime-overview/).
-3. Create a [manifest](/developers/getting-started/manifest/).
-4. Build a [first plugin](/developers/getting-started/first-plugin/).
-5. Use the [development workflow](/developers/getting-started/development-workflow/) in a test vault.
+1. [Build and install the first plugin](/developers/getting-started/first-plugin/) in a disposable vault.
+2. Use the [manifest reference](/developers/getting-started/manifest/) and [runtime overview](/developers/introduction/runtime-overview/) to choose the entry and host modules.
+3. Follow the [plugin lifecycle](/developers/getting-started/plugin-lifecycle/) for registrations, subscriptions and teardown.
+4. Use the [plugin implementation checklist](/developers/getting-started/plugin-checklist/) to turn a feature request into a tested plugin.
 
 ## Host services
 
-Use the [Rust host services guide](/developers/host-services/rust/) to check what Desktop, Server, and standalone web can provide to a plugin.
+Open the [host service directory](/developers/host-services/rust/) to choose an API, check availability and follow a TypeScript example. It covers portable vault and search APIs, native Tasks and History, operation discovery, native service calls, credentials, sync, background jobs, AI tools and terminal integration.
 
 ## Core API topics
 
@@ -32,7 +31,11 @@ Use the [Rust host services guide](/developers/host-services/rust/) to check wha
 
 ## TypeScript API reference
 
-Look up types, method signatures, and parameters in the [TypeScript API reference](/developers/api-reference/).
+The [generated TypeScript reference](/developers/api-reference/) covers the
+reviewed `@lapis-notes/api@0.2.4` snapshot. The authored starter and service examples
+use the published [`@lapis-notes/api@0.6.22` declarations](https://www.npmjs.com/package/@lapis-notes/api/v/0.6.22).
+Use the declarations shipped with the package version you build against for
+current signatures and exported module paths.
 
 ## Language & editor extensions
 

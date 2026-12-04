@@ -1,0 +1,80 @@
+---
+title: Advanced formatting
+description: Grid tables, extended task markers, directives, raw HTML, folding, image sizing, and other Markdown extensions in Lapis.
+---
+
+import MarkdownExample from "../../../../components/MarkdownExample.astro";
+
+This page covers formatting beyond standard GFM that Lapis adds for richer
+notes. For headings, lists, emphasis, and other basics, start with
+[Basic formatting](/help/editing/basic-formatting/).
+
+## Grid tables
+
+Use grid-table syntax with `+` border lines for multiline or spanning cells:
+
+<MarkdownExample name="grid-table" />
+
+Grid tables support multi-line cells, nested formatting, and code blocks inside
+cells. The markdown editor provides the same row and column editing tools as
+pipe tables.
+
+See [Tables and checklists](/help/editing/tables-and-checklists/) for pipe-table
+syntax and MultiMarkdown colspan/rowspan options.
+
+## Extended task markers
+
+See the full [checklist state gallery](/help/editing/tables-and-checklists/#extended-task-markers)
+for every built-in marker and its Reading view appearance.
+
+<span id="directive-callouts"></span>
+
+## Directives
+
+Directives use one colon for inline text, two for a standalone leaf, and three
+for a container. A directive carries a name and can carry attributes such as
+`{title="Decision context"}`. Its body can contain Markdown.
+
+<MarkdownExample name="directives" />
+
+An extension can give a directive a custom display. To get a styled callout
+with a title and icon, use the [blockquote syntax](/help/editing/callouts/).
+
+## Raw HTML
+
+Lapis passes raw HTML through the preview pipeline when notes contain inline or
+block HTML tags. This is useful for `<br>` line breaks, `<kbd>` keyboard hints,
+or `<span>` styling.
+
+<MarkdownExample name="html" />
+
+Other Markdown tools may strip HTML or display it differently.
+
+## Section folding
+
+The markdown editor supports folding headings, list sections, and code blocks in
+source and live preview. Click the fold gutter indicator next to a foldable
+region to collapse it while editing.
+
+Folding is an editor convenience. It does not change the saved file content.
+
+## Image sizing in embeds
+
+When embedding a vault image, add width or width-by-height after the pipe:
+
+<MarkdownExample name="embeds" feature="vault" />
+
+If you provide only the width, the height scales to preserve the aspect ratio. The preview uses a sample note and image.
+
+## Doodle dividers
+
+See [Doodle dividers](/help/editing/basic-formatting/#doodle-dividers) for the
+setting, the seed syntax, and all eight built-in styles.
+
+## Related pages
+
+- [Basic formatting](/help/editing/basic-formatting/)
+- [Tables and checklists](/help/editing/tables-and-checklists/)
+- [Callouts](/help/editing/callouts/)
+- [Links, embeds, and tags](/help/editing/links-embeds-and-tags/)
+- [Obsidian compatibility](/help/editing/obsidian-compatibility/)

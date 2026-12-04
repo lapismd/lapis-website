@@ -32,7 +32,7 @@ settings when no local catalog exists yet.
 
 | Obsidian behavior                      | In Lapis                                                                                                                       |
 | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| Standard Markdown links `[text](path)` | Works; Lapis additionally supports path destinations with spaces, such as `[Label](My Note.md)`                                |
+| Standard Markdown links `[text](path)` | Wrap a destination with spaces in angle brackets, such as `[Label](<My Note.md>)`, or encode spaces as `%20`                   |
 | Section embeds `![[note#Heading]]`     | Resolves by matching the heading text in the target note                                                                       |
 | Block references `[[note#^blockId]]`   | Autocomplete suggests block IDs, but embed resolution currently matches headings only, not block IDs                           |
 | Extended task markers `- [?]`          | Supported via Lapis checklist extension                                                                                        |

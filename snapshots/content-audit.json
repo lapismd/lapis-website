@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "reviewedOn": "2026-11-01",
-  "scope": "All 98 authored help/developer pages reviewed against source contracts, imported APIs and capture evidence. Original 79-page review retained with November 13 follow-up for new and revised guides. This is documentation review, not new native platform qualification. December 2 follow-up covers the released CLI. December 2 copy audit replaces maintainer language with reader-facing instructions.",
+  "scope": "All 98 authored help/developer pages reviewed against source contracts, imported APIs and capture evidence. Original 79-page review retained with November 13 follow-up for new and revised guides. This is documentation review, not new native platform qualification. December 2 follow-up covers the released CLI. December 2 copy audit replaces maintainer language with reader-facing instructions. December 4 follow-up verifies authored Markdown examples against the published Mira renderer and Lapis Markdown reference. December 4 follow-up expands callout examples and checks first-party guide screenshots. December 4 developer documentation follow-up verifies TypeScript examples against published declarations and checks native behavior against host source.",
   "sources": {
     "notes": {
       "repository": "https://github.com/lapismd/lapis-notes",
@@ -103,22 +103,64 @@
         "crates/lapis-server/Dockerfile",
         "crates/lapis-server/src/main.rs"
       ]
+    },
+    "mira-preview": {
+      "repository": "https://github.com/lapismd/mira-mde",
+      "version": "0.2.0",
+      "note": "Published @lapismd/mira preview and @lapismd/mira-plugin-mermaid 0.0.5, exercised by the built Help examples."
+    },
+    "markdown-reference": {
+      "repository": "https://github.com/lapismd/lapis-plugins",
+      "revision": "39e157d0138f5e317c9c173102326b39f7c1624a",
+      "paths": [
+        "packages/markdown/src/lib/mira/config.ts",
+        "packages/markdown/skills/lapis-markdown/references"
+      ]
+    },
+    "developerApiRelease": {
+      "repository": "https://github.com/lapismd/lapis-notes",
+      "package": "@lapis-notes/api",
+      "version": "0.6.22",
+      "integrity": "sha512-0sdeqX4urPIqycjZBTNzaldpZtGWOIm9O35CLFIu7jCt31uhYjZtH7QiPGpD0FHQqUWFOGj5DWjFgaLx+Fsbdg=="
+    },
+    "terminalApiRelease": {
+      "repository": "https://github.com/lapismd/lapis-plugin-terminal",
+      "package": "@lapis-notes/lapis-plugin-terminal",
+      "version": "0.1.1",
+      "integrity": "sha512-B7J2flpC+LJtWiSr959f5LfFOV7yTpQbbPMsFXcWUj6NKcZCG4u4AlSHfMBpv6E+lP64oVcHOBRbaH6Zimiyqg=="
+    },
+    "nativeServiceReference": {
+      "repository": "https://github.com/lapismd/lapis-server",
+      "revision": "c38457cfc94e0a349a80db682331814acffc26ae",
+      "paths": [
+        "docs/plugin-services.md",
+        "spec/src/current/background-jobs.md",
+        "spec/src/current/plugin-services.md",
+        "crates/lapis-app-core/tests/service_background_jobs.rs"
+      ]
+    },
+    "beancountServiceClient": {
+      "repository": "https://github.com/lapismd/lapis-plugin-beancount",
+      "revision": "6ee15de3db0f2c6c393de82a27fb6c46327b2a64",
+      "paths": ["src/lib/bank-service.ts"]
     }
   },
   "files": [
     {
       "path": "src/content/docs/developers/api/app-model.md",
       "route": "/developers/api/app-model/",
-      "sources": ["notes", "plugins"],
-      "review": "Check public API/manifest guidance, owned App, runtime admission and registration cleanup.",
-      "sha256": "84a1418c029b85c82f4e71503a54b1e39c76f0997f3f983c1cd2e8b91f231513"
+      "sources": ["notes", "plugins", "developerApiRelease"],
+      "review": "Reviewed public API entry points, example types, host availability, and plugin lifecycle where applicable.",
+      "sha256": "4cceacb4a9127972f72b9f8be9fe79fc83aa837f72ce4af0ecebe8b0ba1c4057",
+      "followUpReviewedOn": "2026-12-04"
     },
     {
       "path": "src/content/docs/developers/api/commands.md",
       "route": "/developers/api/commands/",
-      "sources": ["notes", "plugins"],
-      "review": "Check public API/manifest guidance, owned App, runtime admission and registration cleanup.",
-      "sha256": "4fa2361ff5b64e43bcb4abe5136ce8fe318b9f37ec97580caef520f7324542bd"
+      "sources": ["notes", "plugins", "developerApiRelease"],
+      "review": "Reviewed public API entry points, example types, host availability, and plugin lifecycle where applicable.",
+      "sha256": "c9ee2e2ed31061597c85fdb64601b3db3936539fe1dabaf5934d24d8bc241085",
+      "followUpReviewedOn": "2026-12-04"
     },
     {
       "path": "src/content/docs/developers/api/configuration-option-sources.md",
@@ -131,72 +173,90 @@
     {
       "path": "src/content/docs/developers/api/editor.md",
       "route": "/developers/api/editor/",
-      "sources": ["notes", "plugins"],
-      "review": "Check public API/manifest guidance, owned App, runtime admission and registration cleanup.",
-      "sha256": "f6967a90ca810c6c3c3fdd163d01caaa6f30f01e59c479acf912819fc19c5a42"
+      "sources": ["notes", "plugins", "developerApiRelease"],
+      "review": "Reviewed public API entry points, example types, host availability, and plugin lifecycle where applicable.",
+      "sha256": "b92792d65230af4f24db0daabd1253bcb710293b3d2baa74c7fb677ea24a67ef",
+      "followUpReviewedOn": "2026-12-04"
     },
     {
       "path": "src/content/docs/developers/api/events.md",
       "route": "/developers/api/events/",
-      "sources": ["notes", "plugins"],
-      "review": "Check public API/manifest guidance, owned App, runtime admission and registration cleanup.",
-      "sha256": "69c73c899dd62bc955739fb40044120d10fd5ea88c16680ecd16fbf021505dde"
+      "sources": ["notes", "plugins", "developerApiRelease"],
+      "review": "Reviewed public API entry points, example types, host availability, and plugin lifecycle where applicable.",
+      "sha256": "432babb845f6c8dc5bd07c9a79d75cd0321bfa43b85b273a43b0e717ffff81a8",
+      "followUpReviewedOn": "2026-12-04"
     },
     {
       "path": "src/content/docs/developers/api/metadata-cache.md",
       "route": "/developers/api/metadata-cache/",
-      "sources": ["notes", "plugins"],
-      "review": "Check public API/manifest guidance, owned App, runtime admission and registration cleanup.",
-      "sha256": "ef9da9242cad9c6bee76ba9ab2249ec158a5fa27439b6e1e5d4858c94b4b16ab"
+      "sources": ["notes", "plugins", "developerApiRelease"],
+      "review": "Reviewed public API entry points, example types, host availability, and plugin lifecycle where applicable.",
+      "sha256": "9fe98728e4c01d902faef772cfb4bb65ae6278d81fc550f20026bcf71f71ee30",
+      "followUpReviewedOn": "2026-12-04"
     },
     {
       "path": "src/content/docs/developers/api/notices-and-progress.md",
       "route": "/developers/api/notices-and-progress/",
-      "sources": ["notes", "plugins"],
-      "review": "Check public API/manifest guidance, owned App, runtime admission and registration cleanup.",
-      "sha256": "ded80183b896a0d719a2105c831bc659b79049fd16b6179ae5c31be746987a06"
+      "sources": ["notes", "plugins", "developerApiRelease"],
+      "review": "Reviewed public API entry points, example types, host availability, and plugin lifecycle where applicable.",
+      "sha256": "95ca769dc76ea00360fa941167f38c0f5e496f881e265b2483df2177b436e1a8",
+      "followUpReviewedOn": "2026-12-04"
     },
     {
       "path": "src/content/docs/developers/api/settings.md",
       "route": "/developers/api/settings/",
-      "sources": ["notes", "plugins"],
-      "review": "Check public API/manifest guidance, owned App, runtime admission and registration cleanup.",
-      "sha256": "798e6eb15f632d13cf825ee81d0de092bc7309ad5b52b9b11626ec80f4984788"
+      "sources": ["notes", "plugins", "developerApiRelease"],
+      "review": "Reviewed public API entry points, example types, host availability, and plugin lifecycle where applicable.",
+      "sha256": "96501e3b3d4bfca5bc3cb0faaa471f4b8f857650c435fc8890f5e183381c6ccb",
+      "followUpReviewedOn": "2026-12-04"
     },
     {
       "path": "src/content/docs/developers/api/vault.md",
       "route": "/developers/api/vault/",
-      "sources": ["notes", "plugins"],
-      "review": "Check public API/manifest guidance, owned App, runtime admission and registration cleanup.",
-      "sha256": "a690d3e9ea357c9878b0e72b0e004e6ce6202c8fb34dd10a9cbbd94a08e3197c"
+      "sources": ["notes", "plugins", "developerApiRelease"],
+      "review": "Reviewed public API entry points, example types, host availability, and plugin lifecycle where applicable.",
+      "sha256": "1517df2944634e66e9eab4c1eb7cbf2b574b4cc8b568c041c485b5c25ca00161",
+      "followUpReviewedOn": "2026-12-04"
     },
     {
       "path": "src/content/docs/developers/api/workspace-views.md",
       "route": "/developers/api/workspace-views/",
-      "sources": ["notes", "plugins"],
-      "review": "Check public API/manifest guidance, owned App, runtime admission and registration cleanup.",
-      "sha256": "ac5bf21c7070b7e8f1578f12b16d9ae64a7da7cd5061cf0a85a69b6646113dec"
+      "sources": ["notes", "plugins", "developerApiRelease"],
+      "review": "Reviewed public API entry points, example types, host availability, and plugin lifecycle where applicable.",
+      "sha256": "c954a5fa7dcf54fe87bab131de7a18ff219ecbf9eb09332e67a0cb485a08000c",
+      "followUpReviewedOn": "2026-12-04"
     },
     {
       "path": "src/content/docs/developers/getting-started/development-workflow.md",
       "route": "/developers/getting-started/development-workflow/",
-      "sources": ["notes", "plugins"],
-      "review": "Check public API/manifest guidance, owned App, runtime admission and registration cleanup.",
-      "sha256": "fb1c7fe67f8a59027309416d5eecb1d74fced1cf4f37732ede80152a8e4e5200"
+      "sources": ["notes", "plugins", "developerApiRelease"],
+      "review": "Reviewed public API entry points, example types, host availability, and plugin lifecycle where applicable.",
+      "sha256": "6047f1ce81ac69c98dfc02df69db705d95f4ba5b059641242c3c9382ce3b6842",
+      "followUpReviewedOn": "2026-12-04"
     },
     {
       "path": "src/content/docs/developers/getting-started/first-plugin.md",
       "route": "/developers/getting-started/first-plugin/",
-      "sources": ["notes", "plugins"],
-      "review": "Check public API/manifest guidance, owned App, runtime admission and registration cleanup.",
-      "sha256": "547aa28240c1b021a50b495c60c89c0dfd8b00b7d2705f1f492a3098a01b3c2d"
+      "sources": ["notes", "plugins", "developerApiRelease"],
+      "review": "Reviewed public API entry points, example types, host availability, and plugin lifecycle where applicable.",
+      "sha256": "b1f093bfe4ad268e67eb3a08775cf50bab7aff485fdfbc265f232ae2dd32d08c",
+      "followUpReviewedOn": "2026-12-04"
     },
     {
       "path": "src/content/docs/developers/getting-started/manifest.md",
       "route": "/developers/getting-started/manifest/",
-      "sources": ["notes", "plugins"],
-      "review": "Check public API/manifest guidance, owned App, runtime admission and registration cleanup.",
-      "sha256": "48d6d674874516b2536ac04ee0286af74c570e34b8a4a3996555dc0e57581f08"
+      "sources": ["notes", "plugins", "developerApiRelease"],
+      "review": "Reviewed public API entry points, example types, host availability, and plugin lifecycle where applicable.",
+      "sha256": "b3eaefb25dc2e961f2d3ca574abbc0b959f293e74f6df60ab1d60c76b594d238",
+      "followUpReviewedOn": "2026-12-04"
+    },
+    {
+      "path": "src/content/docs/developers/getting-started/plugin-checklist.md",
+      "route": "/developers/getting-started/plugin-checklist/",
+      "sources": ["developerApiRelease"],
+      "review": "Reviewed public API entry points, example types, host availability, and plugin lifecycle where applicable.",
+      "sha256": "e3304925a37b70814582d16cf6215ebec6f51de77cbe9ab5e87920d24d1b938c",
+      "followUpReviewedOn": "2026-12-04"
     },
     {
       "path": "src/content/docs/developers/getting-started/plugin-lifecycle.md",
@@ -206,28 +266,137 @@
       "sha256": "1e333018c3c3a4f65849b7e01cff70841d9de0d9d4371e3485adb4de1591805a"
     },
     {
+      "path": "src/content/docs/developers/host-services/ai-tools.md",
+      "route": "/developers/host-services/ai-tools/",
+      "sources": ["developerApiRelease", "nativeServiceReference"],
+      "review": "Reviewed public API entry points, example types, host availability, and plugin lifecycle where applicable.",
+      "sha256": "54794718955a0a66e8551f275cce39cc795f6ed2ab05ee4116f9413ce5629a7f",
+      "followUpReviewedOn": "2026-12-04"
+    },
+    {
+      "path": "src/content/docs/developers/host-services/background-jobs.md",
+      "route": "/developers/host-services/background-jobs/",
+      "sources": ["developerApiRelease", "nativeServiceReference"],
+      "review": "Reviewed public API entry points, example types, host availability, and plugin lifecycle where applicable.",
+      "sha256": "1b86817fa30e4a43cf2d9a886f9160ef3d8c15788cac806017cca17a545f2f75",
+      "followUpReviewedOn": "2026-12-04"
+    },
+    {
+      "path": "src/content/docs/developers/host-services/beancount.md",
+      "route": "/developers/host-services/beancount/",
+      "sources": [
+        "developerApiRelease",
+        "nativeServiceReference",
+        "beancountServiceClient"
+      ],
+      "review": "Reviewed public API entry points, example types, host availability, and plugin lifecycle where applicable.",
+      "sha256": "a94d5b7cf5d3a6e0786e666e13270b088a82253de1570d577a8c0a8f46c293c5",
+      "followUpReviewedOn": "2026-12-04"
+    },
+    {
+      "path": "src/content/docs/developers/host-services/history.md",
+      "route": "/developers/host-services/history/",
+      "sources": ["developerApiRelease", "nativeServiceReference"],
+      "review": "Reviewed public API entry points, example types, host availability, and plugin lifecycle where applicable.",
+      "sha256": "e229968639042a51f934744057775d7f754e06a38182f6aaff3c245dcd4ac075",
+      "followUpReviewedOn": "2026-12-04"
+    },
+    {
+      "path": "src/content/docs/developers/host-services/metadata-and-search.md",
+      "route": "/developers/host-services/metadata-and-search/",
+      "sources": ["developerApiRelease", "nativeServiceReference"],
+      "review": "Reviewed public API entry points, example types, host availability, and plugin lifecycle where applicable.",
+      "sha256": "7f56236a44de3f0b080e9a951f1f951d10784ff6539ffd6344e38ec4df73cf90",
+      "followUpReviewedOn": "2026-12-04"
+    },
+    {
+      "path": "src/content/docs/developers/host-services/operations.md",
+      "route": "/developers/host-services/operations/",
+      "sources": ["developerApiRelease", "nativeServiceReference"],
+      "review": "Reviewed public API entry points, example types, host availability, and plugin lifecycle where applicable.",
+      "sha256": "0a29df36775ad688d00affd3c9c03f555c5d6f7ec045d977aa376177dd300619",
+      "followUpReviewedOn": "2026-12-04"
+    },
+    {
+      "path": "src/content/docs/developers/host-services/plugin-services.md",
+      "route": "/developers/host-services/plugin-services/",
+      "sources": ["developerApiRelease", "nativeServiceReference"],
+      "review": "Reviewed public API entry points, example types, host availability, and plugin lifecycle where applicable.",
+      "sha256": "26c7dd9dcc41dd330d874d167fe97f2faa148b040f80c12fadcdbb8e4d088a2e",
+      "followUpReviewedOn": "2026-12-04"
+    },
+    {
       "path": "src/content/docs/developers/host-services/rust.md",
       "route": "/developers/host-services/rust/",
-      "sources": ["host-services", "server-deploy"],
-      "review": "Reviewed public operation discovery, admitted ports, and host differences.",
-      "sha256": "2f0efa5437b12b752277b10461196cfa1e1e858d5f82b8bd3cc10ea1133c555c",
-      "followUpReviewedOn": "2026-12-03"
+      "sources": [
+        "host-services",
+        "server-deploy",
+        "developerApiRelease",
+        "nativeServiceReference"
+      ],
+      "review": "Reviewed public API entry points, example types, host availability, and plugin lifecycle where applicable.",
+      "sha256": "39ede5ca8dd2b861d106faadcff90bb2ab827a474788059fe0f4ce64d595e367",
+      "followUpReviewedOn": "2026-12-04"
+    },
+    {
+      "path": "src/content/docs/developers/host-services/secrets.md",
+      "route": "/developers/host-services/secrets/",
+      "sources": ["developerApiRelease", "nativeServiceReference"],
+      "review": "Reviewed public API entry points, example types, host availability, and plugin lifecycle where applicable.",
+      "sha256": "7321d3745287c26ee5d3fb01ddc533f9f9c68c198f9e4d8427820f03e1814029",
+      "followUpReviewedOn": "2026-12-04"
+    },
+    {
+      "path": "src/content/docs/developers/host-services/sync.md",
+      "route": "/developers/host-services/sync/",
+      "sources": ["developerApiRelease", "nativeServiceReference"],
+      "review": "Reviewed public API entry points, example types, host availability, and plugin lifecycle where applicable.",
+      "sha256": "3d7b8cde5fc733e6f966b4b75cb799bdabfae54d76e134633f00f9d98bc24fc2",
+      "followUpReviewedOn": "2026-12-04"
+    },
+    {
+      "path": "src/content/docs/developers/host-services/tasks.md",
+      "route": "/developers/host-services/tasks/",
+      "sources": ["developerApiRelease", "nativeServiceReference"],
+      "review": "Reviewed public API entry points, example types, host availability, and plugin lifecycle where applicable.",
+      "sha256": "5f4fca7c6caf36628ccfdc3e549f56d95cfe19c4e2363eda91464b82184dc5ef",
+      "followUpReviewedOn": "2026-12-04"
+    },
+    {
+      "path": "src/content/docs/developers/host-services/terminal.md",
+      "route": "/developers/host-services/terminal/",
+      "sources": [
+        "developerApiRelease",
+        "nativeServiceReference",
+        "terminalApiRelease"
+      ],
+      "review": "Reviewed public API entry points, example types, host availability, and plugin lifecycle where applicable.",
+      "sha256": "b2abd224f32d55d1b4859799f8c154fdaf7d5ec743fb62c29559c12b1474973f",
+      "followUpReviewedOn": "2026-12-04"
+    },
+    {
+      "path": "src/content/docs/developers/host-services/vault.md",
+      "route": "/developers/host-services/vault/",
+      "sources": ["developerApiRelease", "nativeServiceReference"],
+      "review": "Reviewed public API entry points, example types, host availability, and plugin lifecycle where applicable.",
+      "sha256": "a771ec1e66e51fe903a242588586fa37fb77cf3f4b3d066276134d9844724af8",
+      "followUpReviewedOn": "2026-12-04"
     },
     {
       "path": "src/content/docs/developers/index.md",
       "route": "/developers/",
-      "sources": ["host-services", "notes", "plugins"],
-      "review": "Linked the Rust host services guide from Developer Docs.",
-      "sha256": "0e20a76c9cc87ec88b0cf73243effb26626479df8d5d5e2249c04cf2ed6e34bb",
-      "followUpReviewedOn": "2026-12-03"
+      "sources": ["host-services", "notes", "plugins", "developerApiRelease"],
+      "review": "Reviewed public API entry points, example types, host availability, and plugin lifecycle where applicable.",
+      "sha256": "c529c665f77f5b2e27612faae618e09cca8496890a2456c3f6b649e8d65f3296",
+      "followUpReviewedOn": "2026-12-04"
     },
     {
       "path": "src/content/docs/developers/introduction/runtime-overview.md",
       "route": "/developers/introduction/runtime-overview/",
-      "sources": ["host-services", "notes", "plugins"],
-      "review": "Linked host service discovery from the runtime overview.",
-      "sha256": "df9b311b99929d1c98a907b46fc42f8b8fbd3d421f7572dfa43c82150c9987e3",
-      "followUpReviewedOn": "2026-12-03"
+      "sources": ["host-services", "notes", "plugins", "developerApiRelease"],
+      "review": "Reviewed public API entry points, example types, host availability, and plugin lifecycle where applicable.",
+      "sha256": "92003b837e717d34ccc6bf94e52cc28544be1430d128b168fe92d21525028268",
+      "followUpReviewedOn": "2026-12-04"
     },
     {
       "path": "src/content/docs/developers/introduction/what-is-a-lapis-plugin.md",
@@ -282,38 +451,42 @@
     {
       "path": "src/content/docs/developers/language-extensions/vscode-to-lapis.md",
       "route": "/developers/language-extensions/vscode-to-lapis/",
-      "sources": ["notes", "plugins"],
-      "review": "Check public API/manifest guidance, owned App, runtime admission and registration cleanup.",
-      "sha256": "efb8a5f53486093b1f4cef7dedaf4e983e670b92c2260a4d09760f411f46cda8"
+      "sources": ["notes", "plugins", "developerApiRelease"],
+      "review": "Reviewed public API entry points, example types, host availability, and plugin lifecycle where applicable.",
+      "sha256": "84217b3d546ed0e4684579180f81239dba1d5f9fa006b457482aacd00b220b53",
+      "followUpReviewedOn": "2026-12-04"
     },
     {
       "path": "src/content/docs/developers/publishing/install-community-plugins.md",
       "route": "/developers/publishing/install-community-plugins/",
-      "sources": ["notes", "plugins", "registry"],
-      "review": "Explains archive contents and compatibility for plugin authors, with the official publication process linked to the registry.",
-      "sha256": "89aac3d842001161ee021daf80066c77b33c6a87f25fd3777cae1877f9f63557",
-      "followUpReviewedOn": "2026-12-02"
+      "sources": ["notes", "plugins", "registry", "developerApiRelease"],
+      "review": "Reviewed public API entry points, example types, host availability, and plugin lifecycle where applicable.",
+      "sha256": "c9ebfc49c203eb838f1a0ae7a1a2988daf86dd4dd58a1cda79a60304f6e9c127",
+      "followUpReviewedOn": "2026-12-04"
     },
     {
       "path": "src/content/docs/developers/publishing/release-checklist.md",
       "route": "/developers/publishing/release-checklist/",
-      "sources": ["notes", "plugins"],
-      "review": "Check public API/manifest guidance, owned App, runtime admission and registration cleanup.",
-      "sha256": "51df7a1df3cd2d966c17f14447d7642a846b2e39a79d6a0ee3be133779672a31"
+      "sources": ["notes", "plugins", "developerApiRelease"],
+      "review": "Reviewed public API entry points, example types, host availability, and plugin lifecycle where applicable.",
+      "sha256": "8b5f636cdd68f5ff9cd936c021372206b8bf7beb492ba305e7415d3ca340a5cd",
+      "followUpReviewedOn": "2026-12-04"
     },
     {
       "path": "src/content/docs/developers/publishing/trust-safe-mode.md",
       "route": "/developers/publishing/trust-safe-mode/",
-      "sources": ["notes", "plugins"],
-      "review": "Check public API/manifest guidance, owned App, runtime admission and registration cleanup.",
-      "sha256": "ed53869ac41e78bc8000c4e8cfe3e1f14cdc9ed6f23a5ac3f307acf5f8103718"
+      "sources": ["notes", "plugins", "developerApiRelease"],
+      "review": "Reviewed public API entry points, example types, host availability, and plugin lifecycle where applicable.",
+      "sha256": "2a138a2603c527ae57f90c50bebfa1d2aae2d7f9a808be5629786951dcb67657",
+      "followUpReviewedOn": "2026-12-04"
     },
     {
       "path": "src/content/docs/developers/ui-and-css/plugin-css-contract.md",
       "route": "/developers/ui-and-css/plugin-css-contract/",
-      "sources": ["notes", "plugins"],
-      "review": "Check public API/manifest guidance, owned App, runtime admission and registration cleanup.",
-      "sha256": "23c71513babad723f4921c6002264be673dd4d2193541d966cbdfce676515ebc"
+      "sources": ["notes", "plugins", "developerApiRelease"],
+      "review": "Reviewed public API entry points, example types, host availability, and plugin lifecycle where applicable.",
+      "sha256": "e4dbd6c017193227f64f9706da51d741ae9753c87380d2c4886748021df45a2a",
+      "followUpReviewedOn": "2026-12-04"
     },
     {
       "path": "src/content/docs/help/desktop-and-web/desktop-app.md",
@@ -339,67 +512,130 @@
       "followUpReviewedOn": "2026-12-02"
     },
     {
-      "path": "src/content/docs/help/editing/advanced-formatting.md",
+      "path": "src/content/docs/help/editing/advanced-formatting.mdx",
       "route": "/help/editing/advanced-formatting/",
-      "sources": ["notes", "plugins", "mira"],
-      "review": "Retain portable syntax; distinguish app rendering from static examples and plugin support.",
-      "sha256": "3edf2ba173ecf6c10d9593081d6f5a0380515cceef6bfaf0b570a15c9d19101e"
+      "sources": [
+        "notes",
+        "plugins",
+        "mira",
+        "mira-preview",
+        "markdown-reference"
+      ],
+      "review": "Retain portable syntax; distinguish app rendering from static examples and plugin support. Verified examples against the released preview and qualified settings and vault-dependent behavior.",
+      "sha256": "85ee0cfa34ecc04d63acd8fcd1d9271abe2a70f051e6b20f10689c015881f80f",
+      "followUpReviewedOn": "2026-12-04"
     },
     {
-      "path": "src/content/docs/help/editing/basic-formatting.md",
+      "path": "src/content/docs/help/editing/basic-formatting.mdx",
       "route": "/help/editing/basic-formatting/",
-      "sources": ["notes", "plugins", "mira"],
-      "review": "Retain portable syntax; distinguish app rendering from static examples and plugin support.",
-      "sha256": "0d06cdfd1650472a33ab51d2019e9bb7f42d602842e2c1006d4a686f3da1dd93"
+      "sources": [
+        "notes",
+        "plugins",
+        "mira",
+        "mira-preview",
+        "markdown-reference"
+      ],
+      "review": "Retain portable syntax; distinguish app rendering from static examples and plugin support. Verified examples against the released preview and qualified settings and vault-dependent behavior.",
+      "sha256": "4f44b14383e9bba3430a3d083fe8da8d63ff032de426683ec46e48bf985adeac",
+      "followUpReviewedOn": "2026-12-04"
     },
     {
-      "path": "src/content/docs/help/editing/callouts.md",
+      "path": "src/content/docs/help/editing/callouts.mdx",
       "route": "/help/editing/callouts/",
-      "sources": ["notes", "plugins", "mira"],
-      "review": "Retain portable syntax; distinguish app rendering from static examples and plugin support.",
-      "sha256": "cb2d35411023b981e8ab53bf54f43b9a37678b8d1d84359bc0f06899399e970f"
+      "sources": [
+        "notes",
+        "plugins",
+        "mira",
+        "mira-preview",
+        "markdown-reference"
+      ],
+      "review": "Retain portable syntax; distinguish app rendering from static examples and plugin support. Verified examples against the released preview and qualified settings and vault-dependent behavior. Checked folding, nesting, inline content and custom types against the published Mira preview and compared the Obsidian help guide.",
+      "sha256": "5e69c42d63ec39d1ac6f28f19d19700b0eb8b482c752e6e455ffd94490cc2013",
+      "followUpReviewedOn": "2026-12-04"
     },
     {
-      "path": "src/content/docs/help/editing/code-blocks.md",
+      "path": "src/content/docs/help/editing/code-blocks.mdx",
       "route": "/help/editing/code-blocks/",
-      "sources": ["notes", "plugins", "mira"],
-      "review": "Retain portable syntax; distinguish app rendering from static examples and plugin support.",
-      "sha256": "a5ce3aaeb01e90eb544aac6f8d4f1fafbc28fb4c63c11ce1c35cee3dbdc6fcd2"
+      "sources": [
+        "notes",
+        "plugins",
+        "mira",
+        "mira-preview",
+        "markdown-reference"
+      ],
+      "review": "Retain portable syntax; distinguish app rendering from static examples and plugin support. Verified examples against the released preview and qualified settings and vault-dependent behavior.",
+      "sha256": "a65dcd6c7be373c89f900518475eabb1ca1ed9d335b53ca2c992413513172a30",
+      "followUpReviewedOn": "2026-12-04"
     },
     {
-      "path": "src/content/docs/help/editing/frontmatter-and-properties.md",
+      "path": "src/content/docs/help/editing/frontmatter-and-properties.mdx",
       "route": "/help/editing/frontmatter-and-properties/",
-      "sources": ["notes", "plugins", "mira"],
-      "review": "Retain portable syntax; distinguish app rendering from static examples and plugin support.",
-      "sha256": "ca7af9085ab134119c5be1a7348d3d0070348c7d84126cb30a2dc2a1de53b0b6"
+      "sources": [
+        "notes",
+        "plugins",
+        "mira",
+        "mira-preview",
+        "markdown-reference"
+      ],
+      "review": "Retain portable syntax; distinguish app rendering from static examples and plugin support. Verified examples against the released preview and qualified settings and vault-dependent behavior.",
+      "sha256": "9fb9263ef2030700b324aa57dcf983ede59aa9d234230040fe0a770248201ad1",
+      "followUpReviewedOn": "2026-12-04"
     },
     {
-      "path": "src/content/docs/help/editing/links-embeds-and-tags.md",
+      "path": "src/content/docs/help/editing/links-embeds-and-tags.mdx",
       "route": "/help/editing/links-embeds-and-tags/",
-      "sources": ["notes", "plugins", "mira"],
-      "review": "Retain portable syntax; distinguish app rendering from static examples and plugin support.",
-      "sha256": "baa2dc5a532918ab15dd6cf9c8e9052ca38a6f8d7fa968097a5acb2af1618b52"
+      "sources": [
+        "notes",
+        "plugins",
+        "mira",
+        "mira-preview",
+        "markdown-reference"
+      ],
+      "review": "Retain portable syntax; distinguish app rendering from static examples and plugin support. Verified examples against the released preview and qualified settings and vault-dependent behavior.",
+      "sha256": "90e9ab27a484442f7faf15f2223bbe57ebb5c5db092b75987ab077e824d1d79a",
+      "followUpReviewedOn": "2026-12-04"
     },
     {
-      "path": "src/content/docs/help/editing/markdown-basics.md",
+      "path": "src/content/docs/help/editing/markdown-basics.mdx",
       "route": "/help/editing/markdown-basics/",
-      "sources": ["notes", "plugins", "mira"],
-      "review": "Retain portable syntax; distinguish app rendering from static examples and plugin support.",
-      "sha256": "9a5ca06fc9743a33b0c679a8d3a0e1dfcf4eb6b755f56a6303a3beab17482ab0"
+      "sources": [
+        "notes",
+        "plugins",
+        "mira",
+        "mira-preview",
+        "markdown-reference"
+      ],
+      "review": "Retain portable syntax; distinguish app rendering from static examples and plugin support. Verified examples against the released preview and qualified settings and vault-dependent behavior.",
+      "sha256": "6f42eee7ba36e39956680909c9b16834b0a27fe5985dc662c7e3851bef8ad641",
+      "followUpReviewedOn": "2026-12-04"
     },
     {
       "path": "src/content/docs/help/editing/obsidian-compatibility.md",
       "route": "/help/editing/obsidian-compatibility/",
-      "sources": ["notes", "plugins", "mira"],
-      "review": "Retain portable syntax; distinguish app rendering from static examples and plugin support.",
-      "sha256": "5111176f6387583081c0a8b6f9d07005b8339f510c967c987affbd1c3f645582"
+      "sources": [
+        "notes",
+        "plugins",
+        "mira",
+        "mira-preview",
+        "markdown-reference"
+      ],
+      "review": "Retain portable syntax; distinguish app rendering from static examples and plugin support. Corrected space-containing path syntax against the released preview.",
+      "sha256": "a2248913c3eefe3c581d85a580d7857886ce49478601e0c376a26d7c9aae6228",
+      "followUpReviewedOn": "2026-12-04"
     },
     {
-      "path": "src/content/docs/help/editing/tables-and-checklists.md",
+      "path": "src/content/docs/help/editing/tables-and-checklists.mdx",
       "route": "/help/editing/tables-and-checklists/",
-      "sources": ["notes", "plugins", "mira"],
-      "review": "Retain portable syntax; distinguish app rendering from static examples and plugin support.",
-      "sha256": "cced02e5ae3836e53b15d86f1533ca5109ecdc04d09931315a203e0c2ff7a8f8"
+      "sources": [
+        "notes",
+        "plugins",
+        "mira",
+        "mira-preview",
+        "markdown-reference"
+      ],
+      "review": "Retain portable syntax; distinguish app rendering from static examples and plugin support. Verified examples against the released preview and qualified settings and vault-dependent behavior.",
+      "sha256": "6a945eedc6a72077a165b58acf8d480629aaa5bfd3372cbb5a692e1bf44f2132",
+      "followUpReviewedOn": "2026-12-04"
     },
     {
       "path": "src/content/docs/help/getting-started/cli.md",
@@ -516,9 +752,9 @@
       "path": "src/content/docs/help/plugins/bases.md",
       "route": "/help/plugins/bases/",
       "sources": ["plugin-inventory"],
-      "review": "Reviewed plugin behavior, host availability, source/catalog distinction and source-owned media against the November 13 inventory. Edited for reader-facing guidance.",
-      "sha256": "586705ecfe2daa1c65d50a48f92a64c695d75541e1f3131c32196a2fe7a57000",
-      "followUpReviewedOn": "2026-12-02"
+      "review": "Reviewed plugin behavior, host availability, source/catalog distinction and source-owned media against the November 13 inventory. Edited for reader-facing guidance. The guide screenshot is supplied by the reviewed media inventory.",
+      "sha256": "dca2f659bc25639d5e04c542bcbe1816c7e1c53d3229febd30f8941af3ca687e",
+      "followUpReviewedOn": "2026-12-04"
     },
     {
       "path": "src/content/docs/help/plugins/beancount.md",
@@ -540,9 +776,9 @@
       "path": "src/content/docs/help/plugins/canvas.md",
       "route": "/help/plugins/canvas/",
       "sources": ["notes", "plugins", "desktop"],
-      "review": "Distinguish installed host profile from optional plugins; use source-owned captures. Edited for reader-facing guidance.",
-      "sha256": "6908e2df2616faa2964f6e17597e4a3f011a18ff4e93ea7582751483bde72718",
-      "followUpReviewedOn": "2026-12-02"
+      "review": "Distinguish installed host profile from optional plugins; use source-owned captures. Edited for reader-facing guidance. The guide screenshot is supplied by the reviewed media inventory.",
+      "sha256": "b34687938f85ef1f8d39ad9cc671998d87ab8db51fd1ac8927366acf6b586a34",
+      "followUpReviewedOn": "2026-12-04"
     },
     {
       "path": "src/content/docs/help/plugins/community-plugins.md",
@@ -553,20 +789,12 @@
       "followUpReviewedOn": "2026-12-02"
     },
     {
-      "path": "src/content/docs/help/plugins/community-status.md",
-      "route": "/help/plugins/community-status/",
-      "sources": ["plugin-inventory"],
-      "review": "Reviewed plugin behavior, host availability, source/catalog distinction and source-owned media against the November 13 inventory. Edited for reader-facing guidance.",
-      "sha256": "e72737b71af2d2d0d0a42d66174fa1fd62717183427039882fd5eb30cd0b863f",
-      "followUpReviewedOn": "2026-12-02"
-    },
-    {
       "path": "src/content/docs/help/plugins/core-plugins-overview.md",
       "route": "/help/plugins/core-plugins-overview/",
       "sources": ["plugin-inventory"],
       "review": "Matched the published catalog versions and Beancount listing to the reviewed registry snapshot. Kept retired AI separate.",
-      "sha256": "e966ec7b125830020d7f10f7492002a7b6bbac503b68911e1c0a22371f065b45",
-      "followUpReviewedOn": "2026-12-03"
+      "sha256": "b7fd2eddc22d6843977fe94ea4d0d2d1ec7b60ce6c3e802516e0aa10e5035145",
+      "followUpReviewedOn": "2026-12-04"
     },
     {
       "path": "src/content/docs/help/plugins/csv.md",
@@ -574,14 +802,6 @@
       "sources": ["plugin-inventory"],
       "review": "Reviewed plugin behavior, host availability, source/catalog distinction and source-owned media against the November 13 inventory. Edited for reader-facing guidance.",
       "sha256": "23a1105948677554fb21597b910d3b0bc2f30966f886a3f87ea618a5d4a4d058",
-      "followUpReviewedOn": "2026-12-02"
-    },
-    {
-      "path": "src/content/docs/help/plugins/cv-roles.md",
-      "route": "/help/plugins/cv-roles/",
-      "sources": ["plugin-inventory"],
-      "review": "Reviewed plugin behavior, host availability, source/catalog distinction and source-owned media against the November 13 inventory. Edited for reader-facing guidance.",
-      "sha256": "eb7f4c05c49076707c31da639b5334da9365518b6aa89a79733b9bb5ae9e692f",
       "followUpReviewedOn": "2026-12-02"
     },
     {
@@ -612,24 +832,17 @@
       "path": "src/content/docs/help/plugins/graph-view.md",
       "route": "/help/plugins/graph-view/",
       "sources": ["notes", "plugins", "desktop"],
-      "review": "Distinguish installed host profile from optional plugins; use source-owned captures.",
-      "sha256": "4fb82ad4b1d950eec2c8ac35ee661374dda1d4dbffdc8dfacb1ffbdae315ac54"
+      "review": "Distinguish installed host profile from optional plugins; use source-owned captures. The guide screenshot is supplied by the reviewed media inventory.",
+      "sha256": "0e0123cf3f35aadf5a1b8b0c08e112e111a2328a15029fd298a93357f9e38ca1",
+      "followUpReviewedOn": "2026-12-04"
     },
     {
       "path": "src/content/docs/help/plugins/history.md",
       "route": "/help/plugins/history/",
       "sources": ["plugin-inventory"],
       "review": "Reviewed plugin behavior, host availability, source/catalog distinction and source-owned media against the November 13 inventory. Edited for reader-facing guidance.",
-      "sha256": "fbc32d10270fe7e8a9f20151c75f7500131e3f2b133736c1fc1dc0bf804b3d6e",
-      "followUpReviewedOn": "2026-12-02"
-    },
-    {
-      "path": "src/content/docs/help/plugins/legacy-sync.md",
-      "route": "/help/plugins/legacy-sync/",
-      "sources": ["plugin-inventory"],
-      "review": "Reviewed plugin behavior, host availability, source/catalog distinction and source-owned media against the November 13 inventory. Edited for reader-facing guidance.",
-      "sha256": "3edd56c818df3ecf43b16befbb299060099c3e8b6f502ee608c8ed4453baea63",
-      "followUpReviewedOn": "2026-12-02"
+      "sha256": "0453065914da99796d294ebf5e81950f66f35886762b7116e8321f506aac0f9c",
+      "followUpReviewedOn": "2026-12-04"
     },
     {
       "path": "src/content/docs/help/plugins/markdown-lint.md",
@@ -648,19 +861,12 @@
       "followUpReviewedOn": "2026-12-02"
     },
     {
-      "path": "src/content/docs/help/plugins/nostr-sync.md",
-      "route": "/help/plugins/nostr-sync/",
-      "sources": ["plugin-inventory"],
-      "review": "Reviewed plugin behavior, host availability, source/catalog distinction and source-owned media against the November 13 inventory. Edited for reader-facing guidance.",
-      "sha256": "5c850b28979bfb4dbc8451246fbd57e3726a98f5362ccda99abc1f8514fbbe4e",
-      "followUpReviewedOn": "2026-12-02"
-    },
-    {
       "path": "src/content/docs/help/plugins/notebook.md",
       "route": "/help/plugins/notebook/",
       "sources": ["notebook", "notes"],
-      "review": "Update runtime ID, controls, explicit execution, persistence, WASM and current themed captures.",
-      "sha256": "74e90c6bf9c45c7fe905fdaf408a69b9760a02486dde7042eddfa61bfbf5e079"
+      "review": "Update runtime ID, controls, explicit execution, persistence, WASM and current themed captures. The guide screenshot is supplied by the reviewed media inventory.",
+      "sha256": "2a73f20b530b49d8a2504afe92aefb339a71a2ce7337fdbad40968e683167ed5",
+      "followUpReviewedOn": "2026-12-04"
     },
     {
       "path": "src/content/docs/help/plugins/notebook/cells-and-syntax.md",
@@ -717,9 +923,9 @@
       "path": "src/content/docs/help/plugins/pdf.md",
       "route": "/help/plugins/pdf/",
       "sources": ["notes", "plugins", "desktop"],
-      "review": "Distinguish installed host profile from optional plugins; use source-owned captures. Edited for reader-facing guidance.",
-      "sha256": "74bfee7da415ccb614bc578e33eb8bc257ba092c95a2412547581f6762137fac",
-      "followUpReviewedOn": "2026-12-02"
+      "review": "Distinguish installed host profile from optional plugins; use source-owned captures. Edited for reader-facing guidance. The guide screenshot is supplied by the reviewed media inventory.",
+      "sha256": "474e24b0b9442fe07882ca143a08a1c3d8431f93dddc2281549c9fa93702a605",
+      "followUpReviewedOn": "2026-12-04"
     },
     {
       "path": "src/content/docs/help/plugins/safe-mode.md",
@@ -732,16 +938,17 @@
       "path": "src/content/docs/help/plugins/search.md",
       "route": "/help/plugins/search/",
       "sources": ["notes", "plugins", "desktop"],
-      "review": "Distinguish installed host profile from optional plugins; use source-owned captures.",
-      "sha256": "923039c0bf74b050b8ff3ccd87e36e071c51f7d52ed701014d9e16712039c51a"
+      "review": "Distinguish installed host profile from optional plugins; use source-owned captures. The guide screenshot is supplied by the reviewed media inventory.",
+      "sha256": "7e6e39fc0a4617e8a9bd67d5cbae0f8935e923279a3ddd6ea6a675cdff5974c5",
+      "followUpReviewedOn": "2026-12-04"
     },
     {
       "path": "src/content/docs/help/plugins/slides.md",
       "route": "/help/plugins/slides/",
       "sources": ["notes", "plugins", "desktop"],
-      "review": "Distinguish installed host profile from optional plugins; use source-owned captures. Edited for reader-facing guidance.",
-      "sha256": "9c7673f0350dfb1224c68cb3a49d411bc1045ea519636deef7ba3baac0b177d0",
-      "followUpReviewedOn": "2026-12-02"
+      "review": "Distinguish installed host profile from optional plugins; use source-owned captures. Edited for reader-facing guidance. The guide screenshot is supplied by the reviewed media inventory.",
+      "sha256": "6e45e66c64f76e9198c2a15c5e8adcaa6093b0fdfe41932ae462f96798afae5e",
+      "followUpReviewedOn": "2026-12-04"
     },
     {
       "path": "src/content/docs/help/plugins/source-editor.md",
@@ -893,6 +1100,14 @@
         "src/content/docs/help/plugins/transcripts.md",
         "src/content/docs/help/plugins/word-count.md"
       ]
+    }
+  ],
+  "fixtures": [
+    {
+      "path": "src/examples/markdown.md",
+      "sources": ["mira-preview", "markdown-reference"],
+      "sha256": "24ea3d995beb1f4934812d770b2612c0ea507ab90e3a2d7880869c3ba81eac8f",
+      "followUpReviewedOn": "2026-12-04"
     }
   ]
 }

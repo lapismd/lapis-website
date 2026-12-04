@@ -11,3 +11,6 @@ dist/
 test-results/
 playwright-report/
 snapshots/plugin-sources/
+
+# Preserve exact Markdown fixture syntax, including grid-table geometry.
+src/examples/markdown.md

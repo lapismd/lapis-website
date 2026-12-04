@@ -1,17 +1,13 @@
 ---
-title: Code blocks
+title: Code, math, and diagrams
 description: Use fenced code, math, diagrams, and plugin-aware fenced blocks.
 ---
 
+import MarkdownExample from "../../../../components/MarkdownExample.astro";
+
 Use fenced code blocks when whitespace, syntax, or exact text matters.
 
-````markdown
-```ts
-export function title(text: string) {
-  return text.trim();
-}
-```
-````
+<MarkdownExample name="code" feature="interactive" />
 
 Lapis renders ordinary code fences in notes with syntax highlighting, a language
 label, and a copy button. Some fenced blocks also have special meaning in the
@@ -27,29 +23,24 @@ To include a backtick inside inline code, wrap the fragment in double backticks:
 ## Fenced code blocks
 
 Open and close a block with three or more backticks or tildes. Add an optional
-language identifier after the opening fence for highlighting:
+language identifier after the opening fence for highlighting.
 
-````markdown
-```python
-print("Hello")
-```
-````
+For example, add `python` immediately after the opening fence to highlight Python.
 
 You can also indent a block by four spaces or use `~~~` tildes instead of
 backticks.
 
 ### Nested fences
 
-When documenting code that contains fences, use more backticks on the outer
-block than on any inner block:
+When documenting code that contains fences, use more backticks on the outer block than on any inner block.
 
-`````markdown
-````md
-```js
-console.log("nested");
-```
-````
-`````
+### Highlighted lines and numbering
+
+Add a range such as `{2,4-6}` after the fence language to highlight lines.
+Use `showLineNumbers` to number the lines, or `showLineNumbers=10` to start at 10. Use `nolinenumbers` to hide line numbers and `keepOuterBlankLine` to preserve
+blank lines at the start and end.
+
+<MarkdownExample name="code-lines" feature="interactive" />
 
 ## Reading mode features
 
@@ -63,38 +54,15 @@ In reading mode, code blocks show:
 
 Lapis supports inline and block LaTeX math in notes.
 
-```markdown
-Inline math: $E = mc^2$
+<MarkdownExample name="math" />
 
-Block dollar math:
-
-$$
-\sum_{n=1}^{5} n = 15
-$$
-
-Inline bracket math: \(a^2 + b^2 = c^2\)
-
-Block bracket math:
-
-\[
-\int_0^1 x^2 \, dx
-\]
-```
-
-Both `$...$` / `$$...$$` and `\(...\)` / `\[...\]` forms work in source and
-reading mode.
+Use single dollar signs for inline math and a pair of dollar signs on separate lines for display math.
 
 ## Mermaid diagrams
 
-Use Mermaid fences when a note needs a lightweight diagram.
+Use a `mermaid` fence to draw a diagram. Mermaid is enabled by default and can be turned off in Markdown settings.
 
-````markdown
-```mermaid
-flowchart LR
-  A[Note] --> B[Metadata cache]
-  B --> C[Graph]
-```
-````
+<MarkdownExample name="mermaid" feature="mermaid" />
 
 ## Plugin-aware fences
 

@@ -8,8 +8,6 @@ Markdown surfaces.
 
 Check your app’s plugin settings to see whether PDF is available. [Plugin source](https://github.com/lapismd/lapis-plugins/tree/main/packages/pdf)
 
-<figure class="product-media"><img src="/media/pdf-banner.light.webp" data-product-theme="light" alt="A PDF open in the Lapis PDF view." loading="lazy" width="2400" height="1600" /><img src="/media/pdf-banner.dark.webp" data-product-theme="dark" alt="A PDF open in the Lapis PDF view." loading="lazy" width="2400" height="1600" /></figure>
-
 ## Use PDFs in a vault
 
 1. Add the PDF file to the vault.

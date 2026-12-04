@@ -80,3 +80,24 @@ When multiple providers target the same language and capability, Lapis merges re
 - [CodeMirror extensions](/developers/language-extensions/codemirror-extensions/) — editor extension registration
 
 Native provider declarations describe an API capability, not a promise that the Tauri preview supplies an Electron-compatible service. Check the host and provider version before enabling it.
+
+## Example: declare editor support for a file extension
+
+This is the language portion of a Lapis manifest. Add the rest of the runtime
+entry using the [first plugin](/developers/getting-started/first-plugin/) layout.
+
+```json
+{
+  "lapis": {
+    "manifestVersion": 1,
+    "contributes": {
+      "languages": [{ "id": "recipe", "extensions": [".recipe"] }]
+    }
+  }
+}
+```
+
+A language declaration identifies the file type. Attach syntax support with
+[CodeMirror extensions](/developers/language-extensions/codemirror-extensions/)
+and use [editor views and associations](/developers/language-extensions/editor-views-and-associations/)
+if the file should open in a dedicated view.

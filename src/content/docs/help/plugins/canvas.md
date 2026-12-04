@@ -7,8 +7,6 @@ Canvas opens `.canvas` files as editable JSON Canvas boards for spatial work.
 
 Check your app’s plugin settings to see whether Canvas is available. [Plugin source](https://github.com/lapismd/lapis-plugins/tree/main/packages/canvas)
 
-<figure class="product-media"><img src="/media/canvas-banner.light.webp" data-product-theme="light" alt="A canvas board open in Lapis Notes." loading="lazy" width="2400" height="1600" /><img src="/media/canvas-banner.dark.webp" data-product-theme="dark" alt="A canvas board open in Lapis Notes." loading="lazy" width="2400" height="1600" /></figure>
-
 ## What Canvas is good for
 
 - Mapping a project or research topic visually

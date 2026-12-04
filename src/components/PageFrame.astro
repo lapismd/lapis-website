@@ -1,5 +1,6 @@
 ---
 import MobileMenuToggle from "@astrojs/starlight/components/MobileMenuToggle.astro";
+import SocialIcons from "@astrojs/starlight/components/SocialIcons.astro";
 import SiteFooter from "./SiteFooter.astro";
 
 const { hasSidebar } = Astro.locals.starlightRoute;
@@ -19,6 +20,12 @@ const isDocsHome =
         <div id="starlight__sidebar" class="sidebar-pane">
           <div class="sidebar-content sl-flex">
             <slot name="sidebar" />
+            <div class="sidebar-links" role="group" aria-label="Site links">
+              <a href="/license/">License</a>
+              <a href="/terms/">Terms</a>
+              <a href="/privacy/">Privacy</a>
+              <SocialIcons />
+            </div>
           </div>
         </div>
       </nav>
@@ -77,6 +84,16 @@ const isDocsHome =
       gap: 1rem;
     }
 
+    .sidebar-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.25rem;
+      margin-block: auto 0.75rem;
+      padding-block-start: 0.5rem;
+      font-size: var(--sl-text-xs);
+    }
+
     @media (min-width: 50rem) {
       .sidebar-content::after {
         content: "";
@@ -91,16 +108,59 @@ const isDocsHome =
     }
 
     @media (min-width: 50rem) {
+      :global(:root[data-has-sidebar]) {
+        --lapis-docs-masthead-height: 7rem;
+        scroll-padding-top: calc(1.5rem + var(--sl-mobile-toc-height));
+      }
+
       :global([data-has-sidebar]) .header {
-        padding-inline-end: var(--sl-nav-pad-x);
+        inset-inline-start: var(--lapis-page-gutter, 0rem);
+        width: var(--sl-sidebar-width);
+        height: var(--lapis-docs-masthead-height);
+        padding: 0.75rem var(--sl-sidebar-pad-x);
+        border-block-end: 0;
+        background: var(--lapis-canvas);
+      }
+
+      :global([data-has-sidebar]) .main-frame {
+        padding-block-start: calc(
+          var(--sl-mobile-toc-height) +
+            var(--lapis-docs-compact-toc-inset, 0rem)
+        );
       }
 
       .sidebar-pane {
         --sl-sidebar-visibility: visible;
+        inset-block-start: var(--lapis-docs-masthead-height);
         width: var(--sl-sidebar-width);
-        background-color: var(--sl-color-bg-sidebar);
-        border-inline-end: 1px solid var(--sl-color-hairline-shade);
+        background-color: var(--lapis-canvas);
       }
     }
+
+    @media (50rem <= width < 68rem) {
+      :global(:root[data-has-sidebar][data-has-toc]) {
+        --lapis-docs-compact-toc-inset: 0.625rem;
+      }
+    }
+  }
+
+  .sidebar-links :global(a) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2rem;
+    min-height: 2rem;
+    margin: 0;
+    padding: 0 0.5rem;
+    border-radius: 0.5rem;
+    background: var(--lapis-surface-1);
+    color: var(--lapis-ink-muted);
+    text-decoration: none;
+    line-height: 1;
+  }
+
+  .sidebar-links :global(a:is(:hover, :focus-visible)) {
+    background: var(--lapis-surface-2);
+    color: var(--lapis-ink);
   }
 </style>

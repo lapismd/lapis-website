@@ -1,0 +1,21 @@
+---
+import MarkdownContent from "@astrojs/starlight/components/MarkdownContent.astro";
+import ProductCapture from "./ProductCapture.astro";
+import inventory from "../../snapshots/plugins.json";
+
+const route = Astro.url.pathname.replace(/\/?$/, "/");
+const plugin = inventory.plugins.find(
+  (entry) => !("publishGuide" in entry) && entry.guide === route,
+);
+---
+
+<MarkdownContent>
+  {
+    plugin?.screenshot && (
+      <figure class="product-media" data-plugin-screenshot={plugin.id}>
+        <ProductCapture scene={plugin.screenshot} />
+      </figure>
+    )
+  }
+  <slot />
+</MarkdownContent>

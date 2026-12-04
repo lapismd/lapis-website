@@ -6,8 +6,6 @@ description: Find notes, canvas text, tags, paths, and properties.
 Search is the vault-wide retrieval surface for notes, metadata, and supported
 plugin content.
 
-<figure class="product-media"><img src="/media/search-banner.light.webp" data-product-theme="light" alt="The Search view open in the Lapis left sidebar." loading="lazy" width="2400" height="1600" /><img src="/media/search-banner.dark.webp" data-product-theme="dark" alt="The Search view open in the Lapis left sidebar." loading="lazy" width="2400" height="1600" /></figure>
-
 ## What Search covers
 
 - Markdown note content

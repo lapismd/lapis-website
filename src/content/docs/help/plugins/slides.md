@@ -7,8 +7,6 @@ The Slides plugin presents a Markdown note in a slide-oriented deck view.
 
 Check your app’s plugin settings to see whether Slides is available. [Plugin source](https://github.com/lapismd/lapis-plugins/tree/main/packages/slides)
 
-<figure class="product-media"><img src="/media/slides-banner.light.webp" data-product-theme="light" alt="A slide deck presented in the Slides view." loading="lazy" width="2400" height="1600" /><img src="/media/slides-banner.dark.webp" data-product-theme="dark" alt="A slide deck presented in the Slides view." loading="lazy" width="2400" height="1600" /></figure>
-
 ## Prepare a slide note
 
 Use headings and slide separators to keep each slide focused. Keep text short, and move speaker notes or source material into linked notes.

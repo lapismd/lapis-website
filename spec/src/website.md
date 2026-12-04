@@ -15,11 +15,33 @@ Marketing and documentation pages MUST provide a keyboard-operable light/dark
 switch. An explicit choice persists across routes. The initial theme follows
 the existing page default for visitors without a saved choice.
 
-Built documentation pages MUST preserve Starlight's Markdown spacing around
-section headings and render heading levels with a distinct size hierarchy.
+Built Help and Developer pages MUST share a compact heading scale with
+distinct levels. Page titles and major sections MUST have extra space above
+and below, with adjacent headings grouped more closely. Space alone MUST
+separate article sections.
+Documentation MUST show the graph and contents beside the article when the
+viewport has room, and keep the compact contents menu on narrower screens.
+The compact contents header MUST omit its bottom divider and align with the
+Lapis Notes logo when the left sidebar is visible.
+The article and right rail MUST start at the same compact top inset.
+The graph MUST reserve its layout while loading and ease the nodes into a
+fitted, centered layout. Reduced motion MUST reveal the settled layout.
+The graph MUST show legible labels
+where they fit and give the hovered and current nodes priority.
+Developer navigation groups MUST start collapsed unless they contain the
+current page.
+Documentation MUST place the desktop brand, search and theme controls above
+the sidebar navigation, with enough space for the wordmark beside the theme
+switch at the full documentation breakpoint and a compact top bar on mobile. The documentation
+sidebar and article MUST share a background.
+Documentation scrollbars MUST use transparent tracks and visible,
+theme-appropriate thumbs.
+Previous and Next links MUST use compact text and padding with at least a
+44-pixel tap target.
 
-The marketing header and site footer MUST use the registry-style Lapis Notes
-wordmark. The accent starts on “Notes” and moves to “Lapis” on hover and
+The marketing header, site footer and documentation sidebar MUST use the
+registry-style Lapis Notes wordmark. The accent starts on “Notes” and moves
+to “Lapis” on hover and
 keyboard focus. In that state, “Notes” is white in dark mode and uses the dark
 foreground in light mode.
 
@@ -44,7 +66,7 @@ The CLI page MUST show syntax-highlighted, copyable shell examples and name
 the installed executable and command link paths in macOS and Linux tabs.
 Installation steps MUST be presented as an ordered timeline. Documentation terminal frames
 MUST connect the header to the code, place the copy action at the right of
-the header, and wrap long shell commands in the viewport.
+the header. Documentation code blocks MUST wrap long lines within the viewport.
 The Create a vault guide MUST frame the launcher controls without its empty
 lower area, using both reviewed theme variants.
 
@@ -66,11 +88,19 @@ Help MUST group official plugin guides under an expandable First-party plugins
 section and link to Docker deployment instructions from Help and Downloads.
 The Docker guide MUST describe setup, credentials, persistent storage, HTTPS,
 and upgrades. Developer docs MUST describe Rust service availability by host
-and how plugins discover admitted operations.
+and how plugins discover admitted operations. The service directory MUST link to
+individual guides that describe entry points, request and response contracts,
+permissions, availability, cleanup, and failure handling where applicable.
+Core API guides MUST pair common tasks with TypeScript examples checked against
+a named published API version. The first-plugin guide MUST provide a complete
+local build and test walkthrough. Generated reference versions MUST remain
+distinct from versions used to verify authored examples.
 
 The authored plugin inventory MUST cover every plugin in the reviewed public
-catalog and source manifests with a dedicated guide or explanatory status page,
-an overview link and navigation. Catalog versions, source revisions and raw
+catalog and source manifests. Public guides MUST have an overview link,
+navigation and a source-owned screenshot in both themes. Guides explicitly
+withheld for unpublished plugins MUST stay out of the built site. The AI guide
+MUST show Desktop AI. Catalog versions, source revisions and raw
 metadata checksums MUST remain distinct. Private previews and parked packages
 MUST NOT be presented as generally available installs. Coverage checks MUST run
 offline during ordinary website validation. Retired shared `@lapis-notes/ai`
@@ -83,11 +113,19 @@ Public guides MUST describe what readers can do, which versions support a
 feature, and where to get help. Keep release qualification, internal inventory
 reviews and publishing automation details in maintainer documentation.
 
+The Markdown guides MUST pair copyable syntax with representative reading-mode
+output for standard formatting and Lapis extensions. Examples MUST use the same
+source for the snippet and the rendering, support both site themes, and require
+no access to a visitor's vault. Distinguish built-in Markdown from settings and
+plugin-dependent behavior. The callout guide MUST show custom and title-only
+callouts, both initial fold states, nested blocks, and list callouts.
+
 ## Ownership
 
 Website content and presentation live here. Notes owns API definitions and their
 exporter; Desktop and plugin repositories own production capture scenes and
-fixtures. No application runtime is bundled into this static website.
+fixtures. No Lapis application runtime is bundled into this static website. Markdown
+examples may use the published portable Mira preview and reviewed fixture data.
 
 The local graph patch is explicitly requested. It preserves Map values and
 normalizes style rules during upstream configuration merging. It is not gated

@@ -1,4 +1,4 @@
-<div class="two-column-layout lg:sl-flex">
+<div class="two-column-layout">
   {
     Astro.locals.starlightRoute.toc && (
       <aside class="right-sidebar-container print:hidden">
@@ -15,9 +15,14 @@
   @layer starlight.core {
     .main-pane {
       isolation: isolate;
+      min-width: 0;
     }
 
-    @media (min-width: 72rem) {
+    @media (min-width: 68rem) {
+      .two-column-layout {
+        display: flex;
+      }
+
       .right-sidebar-container {
         order: 2;
         position: relative;
@@ -29,12 +34,14 @@
         position: fixed;
         inset-inline-end: 0;
         top: 0;
-        border-inline-start: 1px solid var(--sl-color-hairline);
         padding-top: var(--sl-nav-height);
         width: var(--lapis-toc-width, 18.75rem);
         height: 100vh;
         overflow-y: auto;
-        scrollbar-width: none;
+      }
+
+      :global([data-has-sidebar]) .right-sidebar {
+        padding-block-start: 0;
       }
 
       .main-pane {
@@ -43,8 +50,8 @@
 
       :global([data-has-sidebar][data-has-toc]) .main-pane {
         order: 1;
-        flex: 0 0 var(--sl-content-width);
-        width: var(--sl-content-width);
+        flex: 0 0 var(--lapis-article-width);
+        width: var(--lapis-article-width);
         --sl-content-margin-inline: 0;
       }
     }

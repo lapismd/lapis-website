@@ -1,40 +1,31 @@
 ---
-title: Rust host services
-description: Discover which native services a Lapis host provides and use them through public plugin interfaces.
+title: Host services overview
+description: Choose the plugin API for a native or portable feature and check which host can supply it.
+sidebar:
+  order: 1
 ---
 
-A Lapis plugin runs in the workspace and uses the API supplied by its host. Lapis Desktop connects to Rust through Tauri. Lapis Server exposes services through authenticated requests, including for its browser workspace. A standalone browser uses browser storage and the services its own host supplies.
+Start with the `App` your plugin already owns. Desktop can connect to native code through Tauri. Lapis Server can supply native ports to the browser workspace it serves. Standalone web uses its own browser-backed capabilities. The same plugin can run in these environments if it checks features at runtime and keeps vault and workspace work scoped to its own `App`.
 
-## What a host can provide
+## Choose an API
 
-| Service                      | What you can do                                                                                                              | How to integrate                                                                                                                                                                               |
-| ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Vault, metadata, and search  | Read and write vault content, query note metadata, and contribute search results. A hosted workspace can use a native index. | Use the owning `App` and its [Vault](/developers/api/vault/) and [Metadata cache](/developers/api/metadata-cache/) APIs.                                                                       |
-| Tasks and repository history | Query task projections and inspect repository or history data when the matching service is enabled.                          | Check the optional `app.nativeTasks` and `app.nativeHistoryIndex` ports. See [Tasks](/help/plugins/tasks/) and [History](/help/plugins/history/) guides for the feature available to the user. |
-| Native operations            | Discover versioned operations and invoke those available to your plugin on this session.                                     | Use the optional `app.operations` port and the types and availability helper in `@lapis-notes/api/operations`.                                                                                 |
-| Terminal and agent features  | Attach to a configured terminal session or use host-managed AI features where the app supplies them.                         | Follow the host-specific [Terminal](/help/plugins/terminal/) and [AI](/help/plugins/ai/) guidance. Provider and shell configuration belong to the host.                                        |
-| Sync and secrets             | Work with plugin-scoped data, credentials, or a provider lease when the plugin has the corresponding grant.                  | Use the plugin-scoped `this.syncHost` interface and store credentials through the host’s secret service. Keep provider choice explicit.                                                        |
+| What your plugin needs                                   | Start here                                                            | Availability check                                                                                   |
+| -------------------------------------------------------- | --------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Read or update notes                                     | [Vault and file editing](/developers/host-services/vault/)            | Use the vault attached to the current App.                                                           |
+| Read metadata or contribute search documents             | [Metadata and search](/developers/host-services/metadata-and-search/) | Use the portable cache and registries. Test native indexing separately if your feature relies on it. |
+| Use the Tasks engine                                     | [Native Tasks](/developers/host-services/tasks/)                      | Check `app.nativeTasks`.                                                                             |
+| Search saved repository revisions                        | [History index](/developers/host-services/history/)                   | Check `app.nativeHistoryIndex`.                                                                      |
+| Discover a versioned host operation                      | [Operation catalog](/developers/host-services/operations/)            | Check `app.operations`, then match plugin ID, operation ID and version.                              |
+| Call an admitted native service                          | [Plugin service calls](/developers/host-services/plugin-services/)    | Check the `plugin:services` grant and the provider contract.                                         |
+| Integrate a ledger with bank data                        | [Beancount native service](/developers/host-services/beancount/)      | Requires the admitted Beancount plugin and independent service and credential grants.                |
+| Store a plugin credential                                | [Plugin secrets](/developers/host-services/secrets/)                  | Check the `plugin:secrets` grant.                                                                    |
+| Work with file identities, sync state or provider leases | [Sync capabilities](/developers/host-services/sync/)                  | Check the specific capability or provider you need.                                                  |
+| Run admitted work away from the workspace                | [Background jobs](/developers/host-services/background-jobs/)         | Check `app.backgroundJobs` and the installed job declaration.                                        |
+| Expose a plugin function to AI                           | [AI tools](/developers/host-services/ai-tools/)                       | Register a tool and verify that the target AI surface admits and presents it.                        |
+| Integrate a terminal UI in a host                        | [Terminal](/developers/host-services/terminal/)                       | Use the Terminal package's host integration contract.                                                |
 
-## Discover native operations
+The examples in these guides are checked against the published `@lapis-notes/api@0.6.22`. The package version is separate from the Lapis app version. Verify host-specific features in the app build you plan to support. A declaration, type export or positive capability check can still be followed by a call failure after a vault switch or a grant change.
 
-Run discovery against the `App` supplied to your plugin. A manifest can declare operation IDs and versions under `lapis.contributes.operations`. The host decides which operations and permissions it actually admits. Check the [manifest guide](/developers/getting-started/manifest/) when a feature needs a brokered capability.
+## Handle availability in the UI
 
-```ts
-import { resolveOperationContributions } from "@lapis-notes/api/operations";
-
-const availability = await resolveOperationContributions(
-  this.app.operations,
-  this.manifest.id,
-  this.manifest.lapis?.contributes?.operations ?? [],
-);
-```
-
-Call this from a plugin method using the owning App and the plugin’s declarations. Show the native action when the result is `available`. Offer a portable alternative or explain what the user needs when discovery reports `unsupported`, `unavailable`, or `incompatible`.
-
-Invoke only an admitted operation, using the request shape in its public contract. Keep the owning App and vault scope. Dispose of your view’s listeners when it closes. Accepted native work can outlive the view, so check the outcome before retrying a write after a timeout or reconnect.
-
-## Test against each target host
-
-Test the feature in the Desktop or Server build you plan to support. Verify behavior when the capability is missing, when the app switches vaults, and when a connection closes. An exported type or a Storybook fixture confirms an interface shape. A running host confirms availability.
-
-See the [runtime overview](/developers/introduction/runtime-overview/) and [Lapis Server source](https://github.com/lapismd/lapis-server) for implementation details.
+Create commands and registrations during plugin activation. Check availability again when a command runs. Disable or hide actions that need missing capabilities, explain why on direct invocation, and test that your plugin still behaves correctly in a disposable vault. For writes, distinguish a confirmed rejection from an unknown outcome before offering a retry.

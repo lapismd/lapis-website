@@ -1,4 +1,6 @@
 import { defineConfig } from "astro/config";
+import mdx from "@astrojs/mdx";
+import svelte from "@astrojs/svelte";
 import starlight from "@astrojs/starlight";
 import tailwindcss from "@tailwindcss/vite";
 import starlightSidebarTopics from "starlight-sidebar-topics";
@@ -156,19 +158,6 @@ const helpSidebar = [
           },
         ],
       },
-      {
-        label: "Previews and status",
-        collapsed: true,
-        items: [
-          { label: "CV Roles preview", link: "/help/plugins/cv-roles/" },
-          { label: "Nostr Sync preview", link: "/help/plugins/nostr-sync/" },
-          {
-            label: "Community package status",
-            link: "/help/plugins/community-status/",
-          },
-          { label: "Legacy Sync status", link: "/help/plugins/legacy-sync/" },
-        ],
-      },
       { label: "Community plugins", link: "/help/plugins/community-plugins/" },
       { label: "Safe mode", link: "/help/plugins/safe-mode/" },
     ],
@@ -195,28 +184,32 @@ const developersSidebar = [
   { label: "Home", link: "/developers/" },
   {
     label: "Introduction",
+    collapsed: true,
     items: [{ autogenerate: { directory: "developers/introduction" } }],
   },
   {
     label: "Getting started",
+    collapsed: true,
     items: [{ autogenerate: { directory: "developers/getting-started" } }],
   },
   {
     label: "Language & editor extensions",
+    collapsed: true,
     items: [{ autogenerate: { directory: "developers/language-extensions" } }],
   },
   {
     label: "Host services",
-    items: [
-      { label: "Rust host services", link: "/developers/host-services/rust/" },
-    ],
+    collapsed: true,
+    items: [{ autogenerate: { directory: "developers/host-services" } }],
   },
   {
     label: "API",
+    collapsed: true,
     items: [{ autogenerate: { directory: "developers/api" } }],
   },
   {
     label: "TypeScript API",
+    collapsed: true,
     items: [
       { label: "Overview", link: "/developers/api-reference/" },
       ...[
@@ -226,6 +219,7 @@ const developersSidebar = [
         ["Type aliases", "type-aliases"],
       ].map(([label, directory]) => ({
         label,
+        collapsed: true,
         items: [
           {
             autogenerate: {
@@ -238,10 +232,12 @@ const developersSidebar = [
   },
   {
     label: "UI & CSS",
+    collapsed: true,
     items: [{ autogenerate: { directory: "developers/ui-and-css" } }],
   },
   {
     label: "Publishing",
+    collapsed: true,
     items: [{ autogenerate: { directory: "developers/publishing" } }],
   },
 ];
@@ -261,6 +257,7 @@ export default defineConfig({
       customCss: ["./src/styles/lapis-starlight.css"],
       expressiveCode: {
         themes: ["github-light", "github-dark-dimmed"],
+        defaultProps: { wrap: true },
         styleOverrides: {
           borderRadius: "8px",
           frames: {
@@ -276,6 +273,7 @@ export default defineConfig({
         Header: "./src/components/StarlightHeader.astro",
         Footer: "./src/components/StarlightFooter.astro",
         PageFrame: "./src/components/PageFrame.astro",
+        MarkdownContent: "./src/components/GuideContent.astro",
         PageSidebar: "./src/components/PageSidebar.astro",
         TwoColumnContent: "./src/components/TwoColumnContent.astro",
         ThemeProvider: "./src/components/LapisThemeProvider.astro",
@@ -302,7 +300,9 @@ export default defineConfig({
             renderArrows: false,
             renderExternal: false,
             renderLabels: true,
-            labelFontSize: 10,
+            labelFontSize: 12,
+            labelOpacityScale: 1,
+            labelAdjacentOpacity: 0,
             labelHoverScale: 1.16,
             repelForce: 180,
             colliderPadding: 18,
@@ -339,6 +339,8 @@ export default defineConfig({
         ),
       ],
     }),
+    mdx(),
+    svelte(),
   ],
   vite: {
     plugins: [tailwindcss()],

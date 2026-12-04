@@ -17,4 +17,4 @@ Before publishing a plugin, verify that it behaves well in fresh vaults and reco
 - Safe mode and untrusted workspace behavior are handled.
 - README explains install steps and known limitations.
 
-Publish only the files users need: `manifest.json`, `main.js`, optional `styles.css`, and required assets.
+Include `manifest.json`, the compiled entry declared in it, optional `styles.css`, and the required assets. Compare your payload against the [packaging example](/developers/publishing/install-community-plugins/#check-the-runtime-payload).

@@ -354,7 +354,8 @@
       "packagePath": "packages/ai/package.json",
       "guide": "/help/plugins/ai/",
       "status": "retired",
-      "catalogVersion": "0.1.16"
+      "catalogVersion": "0.1.16",
+      "screenshot": "desktop-ai-composer"
     },
     {
       "id": "bases",
@@ -366,7 +367,8 @@
       "packagePath": "packages/bases/package.json",
       "guide": "/help/plugins/bases/",
       "status": "catalog",
-      "catalogVersion": "0.4.4"
+      "catalogVersion": "0.4.4",
+      "screenshot": "bases-banner"
     },
     {
       "id": "beancount",
@@ -378,7 +380,8 @@
       "packagePath": "package.json",
       "guide": "/help/plugins/beancount/",
       "status": "catalog",
-      "catalogVersion": "0.1.3"
+      "catalogVersion": "0.1.3",
+      "screenshot": "beancount-dashboard"
     },
     {
       "id": "bookmarks",
@@ -390,7 +393,8 @@
       "packagePath": "packages/bookmarks/package.json",
       "guide": "/help/plugins/bookmarks/",
       "status": "catalog",
-      "catalogVersion": "0.1.15"
+      "catalogVersion": "0.1.15",
+      "screenshot": "bookmarks-banner"
     },
     {
       "id": "community",
@@ -401,7 +405,8 @@
       "manifestPath": "packages/community/manifest.json",
       "packagePath": "packages/community/package.json",
       "guide": "/help/plugins/community-status/",
-      "status": "parked"
+      "status": "parked",
+      "publishGuide": false
     },
     {
       "id": "docs",
@@ -412,7 +417,8 @@
       "manifestPath": "manifest.json",
       "packagePath": "package.json",
       "guide": "/help/plugins/docs/",
-      "status": "public-source"
+      "status": "public-source",
+      "screenshot": "docs-reading-fixed"
     },
     {
       "id": "history",
@@ -424,7 +430,8 @@
       "packagePath": "packages/history/package.json",
       "guide": "/help/plugins/history/",
       "status": "catalog",
-      "catalogVersion": "0.5.1"
+      "catalogVersion": "0.5.1",
+      "screenshot": "history-no-explorer"
     },
     {
       "id": "lapis-canvas",
@@ -436,7 +443,8 @@
       "packagePath": "packages/canvas/package.json",
       "guide": "/help/plugins/canvas/",
       "status": "catalog",
-      "catalogVersion": "0.4.4"
+      "catalogVersion": "0.4.4",
+      "screenshot": "canvas-banner"
     },
     {
       "id": "lapis-csv",
@@ -448,7 +456,8 @@
       "packagePath": "packages/csv/package.json",
       "guide": "/help/plugins/csv/",
       "status": "catalog",
-      "catalogVersion": "0.2.12"
+      "catalogVersion": "0.2.12",
+      "screenshot": "csv-banner"
     },
     {
       "id": "lapis-docx",
@@ -460,7 +469,8 @@
       "packagePath": "packages/docx/package.json",
       "guide": "/help/plugins/docx/",
       "status": "catalog",
-      "catalogVersion": "0.2.3"
+      "catalogVersion": "0.2.3",
+      "screenshot": "docx-embed"
     },
     {
       "id": "lapis-file-explorer",
@@ -471,7 +481,8 @@
       "manifestPath": "packages/file-explorer/src/lib/index.ts",
       "packagePath": "packages/file-explorer/package.json",
       "guide": "/help/plugins/file-explorer/",
-      "status": "shared-profile"
+      "status": "shared-profile",
+      "screenshot": "desktop-workspace"
     },
     {
       "id": "lapis-graph",
@@ -483,7 +494,8 @@
       "packagePath": "packages/graph/package.json",
       "guide": "/help/plugins/graph-view/",
       "status": "catalog",
-      "catalogVersion": "0.1.15"
+      "catalogVersion": "0.1.15",
+      "screenshot": "graph-overview"
     },
     {
       "id": "lapis-markdown-lint",
@@ -495,7 +507,8 @@
       "packagePath": "packages/markdown-lint/package.json",
       "guide": "/help/plugins/markdown-lint/",
       "status": "catalog",
-      "catalogVersion": "0.1.5"
+      "catalogVersion": "0.1.5",
+      "screenshot": "markdown-lint-banner"
     },
     {
       "id": "lapis-notebook",
@@ -507,7 +520,8 @@
       "packagePath": "package.json",
       "guide": "/help/plugins/notebook/",
       "status": "catalog",
-      "catalogVersion": "0.2.2"
+      "catalogVersion": "0.2.2",
+      "screenshot": "notebook-workspace"
     },
     {
       "id": "lapis-pdf",
@@ -519,7 +533,8 @@
       "packagePath": "packages/pdf/package.json",
       "guide": "/help/plugins/pdf/",
       "status": "catalog",
-      "catalogVersion": "0.2.3"
+      "catalogVersion": "0.2.3",
+      "screenshot": "pdf-banner"
     },
     {
       "id": "lapis-slides",
@@ -531,7 +546,8 @@
       "packagePath": "packages/slides/package.json",
       "guide": "/help/plugins/slides/",
       "status": "catalog",
-      "catalogVersion": "0.1.4"
+      "catalogVersion": "0.1.4",
+      "screenshot": "slides-banner"
     },
     {
       "id": "lapis-source-editor",
@@ -543,7 +559,8 @@
       "packagePath": "packages/source-editor/package.json",
       "guide": "/help/plugins/source-editor/",
       "status": "catalog",
-      "catalogVersion": "0.1.14"
+      "catalogVersion": "0.1.14",
+      "screenshot": "source-editor-banner"
     },
     {
       "id": "lapis-transcripts",
@@ -555,7 +572,8 @@
       "packagePath": "packages/transcripts/package.json",
       "guide": "/help/plugins/transcripts/",
       "status": "catalog",
-      "catalogVersion": "0.2.11"
+      "catalogVersion": "0.2.11",
+      "screenshot": "transcripts-banner"
     },
     {
       "id": "markdown",
@@ -567,7 +585,8 @@
       "packagePath": "packages/markdown/package.json",
       "guide": "/help/plugins/markdown/",
       "status": "catalog",
-      "catalogVersion": "0.3.3"
+      "catalogVersion": "0.3.3",
+      "screenshot": "markdown-overview"
     },
     {
       "id": "nostr-sync",
@@ -578,7 +597,8 @@
       "manifestPath": "manifest.json",
       "packagePath": "package.json",
       "guide": "/help/plugins/nostr-sync/",
-      "status": "source-preview"
+      "status": "source-preview",
+      "publishGuide": false
     },
     {
       "id": "roles",
@@ -589,7 +609,8 @@
       "manifestPath": "manifest.json",
       "packagePath": "package.json",
       "guide": "/help/plugins/cv-roles/",
-      "status": "source-preview"
+      "status": "source-preview",
+      "publishGuide": false
     },
     {
       "id": "search",
@@ -601,7 +622,8 @@
       "packagePath": "packages/search/package.json",
       "guide": "/help/plugins/search/",
       "status": "catalog",
-      "catalogVersion": "0.1.15"
+      "catalogVersion": "0.1.15",
+      "screenshot": "search-banner"
     },
     {
       "id": "spellcheck",
@@ -613,7 +635,8 @@
       "packagePath": "packages/spellcheck/package.json",
       "guide": "/help/plugins/spell-check/",
       "status": "catalog",
-      "catalogVersion": "0.1.6"
+      "catalogVersion": "0.1.6",
+      "screenshot": "spellcheck-banner"
     },
     {
       "id": "sync",
@@ -624,7 +647,8 @@
       "manifestPath": "packages/sync/manifest.json",
       "packagePath": "packages/sync/package.json",
       "guide": "/help/plugins/legacy-sync/",
-      "status": "parked"
+      "status": "parked",
+      "publishGuide": false
     },
     {
       "id": "tasks",
@@ -636,7 +660,8 @@
       "packagePath": "package.json",
       "guide": "/help/plugins/tasks/",
       "status": "catalog",
-      "catalogVersion": "0.4.0"
+      "catalogVersion": "0.4.0",
+      "screenshot": "tasks-planner"
     },
     {
       "id": "terminal",
@@ -647,7 +672,8 @@
       "manifestPath": "manifest.json",
       "packagePath": "package.json",
       "guide": "/help/plugins/terminal/",
-      "status": "public-source"
+      "status": "public-source",
+      "screenshot": "desktop-terminal"
     },
     {
       "id": "wordcount",
@@ -659,7 +685,8 @@
       "packagePath": "packages/wordcount/package.json",
       "guide": "/help/plugins/word-count/",
       "status": "catalog",
-      "catalogVersion": "0.1.5"
+      "catalogVersion": "0.1.5",
+      "screenshot": "wordcount-banner"
     }
   ]
 }

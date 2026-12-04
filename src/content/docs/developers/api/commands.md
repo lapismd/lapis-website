@@ -7,14 +7,21 @@ Commands make plugin actions available from the command palette and other app su
 
 ## Command shape
 
-```js
-this.addCommand({
-  id: "open-dashboard",
-  name: "Open dashboard",
-  callback: () => {
-    // Open a view, update a note, or run plugin work.
-  },
-});
+```ts
+import { Plugin } from "@lapis-notes/api";
+
+export default class ActiveNoteCommand extends Plugin {
+  async onload() {
+    this.addCommand({
+      id: "show-active-note",
+      name: "Show active note path",
+      callback: () => {
+        const file = this.app.workspace.getActiveFile();
+        this.app.notifications.notify(file ? file.path : "Open a note first.");
+      },
+    });
+  }
+}
 ```
 
 Use names that describe the user action. `Plugin.addCommand()` prefixes the id with your plugin id and registers cleanup.

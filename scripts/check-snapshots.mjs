@@ -101,13 +101,43 @@ for (const file of media.files) {
   );
   assert.match(file.revision, /^[a-f0-9]{40}$/);
 }
+const { plugins } = JSON.parse(
+  await readFile("snapshots/plugins.json", "utf8"),
+);
+for (const plugin of plugins) {
+  if (plugin.publishGuide === false) continue;
+  assert.match(plugin.screenshot, /^[a-z0-9-]+$/);
+  const packageName = ["ai", "lapis-file-explorer", "terminal"].includes(
+    plugin.id,
+  )
+    ? "@lapismd/lapis-desktop"
+    : plugin.package;
+  const hashes = ["light", "dark"].map((theme) => {
+    const imagePath = `media/${plugin.screenshot}.${theme}.webp`;
+    const [capture, duplicate] = media.files.filter(
+      (file) => file.path === imagePath,
+    );
+    assert.ok(
+      capture && !duplicate,
+      `Expected one reviewed capture at ${imagePath}`,
+    );
+    assert.equal(capture.packageName, packageName, imagePath);
+    assert.equal(capture.theme, theme, imagePath);
+    assert.ok(capture.alt.trim(), imagePath);
+    return capture.sha256;
+  });
+  assert.notEqual(
+    ...hashes,
+    `Identical light and dark captures for ${plugin.id}`,
+  );
+}
 const audit = JSON.parse(
   await readFile("snapshots/content-audit.json", "utf8"),
 );
 const authored = (await filesUnder("src/content/docs"))
   .filter(
     (file) =>
-      file.endsWith(".md") && !file.startsWith("developers/api-reference/"),
+      /\.mdx?$/.test(file) && !file.startsWith("developers/api-reference/"),
   )
   .map((file) => `src/content/docs/${file}`);
 assert.deepEqual(
@@ -121,6 +151,18 @@ for (const file of audit.files)
     file.sha256,
     `Review content audit: ${file.path}`,
   );
+assert.deepEqual(
+  (await filesUnder("src/examples")).map((file) => `src/examples/${file}`),
+  audit.fixtures.map((file) => file.path).sort(),
+  "Example-source audit inventory drifted",
+);
+for (const fixture of audit.fixtures) {
+  assert.equal(
+    hash(await readFile(fixture.path)),
+    fixture.sha256,
+    `Review example source: ${fixture.path}`,
+  );
+}
 console.log(
   `Verified ${manifest.files.length} API pages, ${media.files.length} source-owned media files and ${audit.files.length} authored-page reviews.`,
 );
