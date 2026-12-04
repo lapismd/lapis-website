@@ -1,0 +1,133 @@
+---
+import { Code } from "@astrojs/starlight/components";
+import "@lapismd/mira/themes.css";
+import "@lapismd/mira/ui/styles.css";
+import "@lapismd/mira/preview/styles.css";
+import MarkdownReadingExample from "./MarkdownReadingExample.svelte";
+import examples from "../examples/markdown.md?raw";
+
+interface Props {
+  name: string;
+  feature?: "interactive" | "doodles" | "mermaid" | "vault";
+}
+
+const { name, feature } = Astro.props;
+const parts = examples.split(/^<!-- example:([a-z-]+) -->\s*$/mu);
+const index = parts.findIndex(
+  (key, offset) => offset % 2 === 1 && key === name,
+);
+if (index === -1) throw new Error(`Unknown Markdown example: ${name}`);
+const source = parts[index + 1].trim();
+---
+
+<div
+  class="markdown-example mira"
+  data-example={name}
+  data-mira-theme="obsidian"
+>
+  <div class="markdown-example__preview not-content">
+    {
+      feature ? (
+        <MarkdownReadingExample
+          source={source}
+          feature={feature}
+          client:visible
+        />
+      ) : (
+        <MarkdownReadingExample source={source} />
+      )
+    }
+  </div>
+  <details class="markdown-example__source">
+    <summary>Markdown source</summary>
+    <Code code={source} lang="markdown" />
+  </details>
+</div>
+
+<style>
+  .markdown-example {
+    --mira-preview-background: transparent;
+    --mira-checkbox-color: var(--mira-accent);
+    --mira-checkbox-marker: var(--mira-accent-foreground);
+    --mira-checkbox-border: var(--mira-border-strong);
+    --mira-checkbox-border-hover: var(--mira-muted-foreground);
+    border: 1px solid var(--lapis-hairline);
+    border-radius: 0.65rem;
+    min-width: 0;
+    color: var(--mira-foreground);
+    background: var(--lapis-surface-1);
+  }
+  .markdown-example__preview {
+    padding: 0.9rem 1rem;
+    overflow-wrap: anywhere;
+  }
+  [data-example="task-states"]
+    .markdown-example__preview
+    :global(.markdown > ul),
+  [data-example="callout-types"] .markdown-example__preview :global(.markdown) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: 0.45rem 0.9rem;
+  }
+  [data-example="task-states"]
+    .markdown-example__preview
+    :global(.markdown > ul) {
+    padding-inline-start: 0;
+  }
+  [data-example="callout-types"] .markdown-example__preview :global(.callout) {
+    margin-block: 0;
+    min-width: 0;
+  }
+  .markdown-example__preview :global(.markdown-reading-view) {
+    --mira-preview-padding: 0;
+    --mira-preview-bottom-padding: 0;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+  .markdown-example__preview :global(.markdown > :first-child) {
+    margin-block-start: 0;
+  }
+  .markdown-example__preview :global(.markdown > :last-child) {
+    margin-block-end: 0;
+  }
+  .markdown-example__preview :global(.mira-callout__title-inner) {
+    color: var(--lapis-ink);
+  }
+  .markdown-example__source {
+    padding: 0.55rem 0.9rem;
+    border-top: 1px solid var(--lapis-hairline);
+  }
+  summary {
+    width: fit-content;
+    cursor: pointer;
+    color: var(--sl-color-text-accent);
+    font-size: 0.825rem;
+    font-weight: 600;
+  }
+  .markdown-example__source :global(.expressive-code) {
+    margin-block: 0.65rem 0.35rem;
+  }
+  :global(html[data-theme="light"]) .markdown-example {
+    color-scheme: light;
+  }
+  :global(html[data-theme="dark"]) .markdown-example {
+    color-scheme: dark;
+  }
+</style>
+
+<script>
+  const root = document.documentElement;
+  function syncPreviewTheme() {
+    for (const example of document.querySelectorAll<HTMLElement>(
+      ".markdown-example",
+    )) {
+      example.dataset.miraColorMode = root.dataset.theme;
+    }
+  }
+
+  syncPreviewTheme();
+  new MutationObserver(syncPreviewTheme).observe(root, {
+    attributeFilter: ["data-theme"],
+  });
+</script>

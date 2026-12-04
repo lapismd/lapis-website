@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "reviewedOn": "2026-11-01",
-  "scope": "All 98 authored help/developer pages reviewed against source contracts, imported APIs and capture evidence. Original 79-page review retained with November 13 follow-up for new and revised guides. This is documentation review, not new native platform qualification. December 2 follow-up covers the released CLI. December 2 copy audit replaces maintainer language with reader-facing instructions.",
+  "scope": "All 98 authored help/developer pages reviewed against source contracts, imported APIs and capture evidence. Original 79-page review retained with November 13 follow-up for new and revised guides. This is documentation review, not new native platform qualification. December 2 follow-up covers the released CLI. December 2 copy audit replaces maintainer language with reader-facing instructions. December 4 follow-up verifies authored Markdown examples against the published Mira renderer and Lapis Markdown reference.",
   "sources": {
     "notes": {
       "repository": "https://github.com/lapismd/lapis-notes",
@@ -102,6 +102,19 @@
         "docker-compose.yml",
         "crates/lapis-server/Dockerfile",
         "crates/lapis-server/src/main.rs"
+      ]
+    },
+    "mira-preview": {
+      "repository": "https://github.com/lapismd/mira-mde",
+      "version": "0.2.0",
+      "note": "Published @lapismd/mira preview and @lapismd/mira-plugin-mermaid 0.0.5, exercised by the built Help examples."
+    },
+    "markdown-reference": {
+      "repository": "https://github.com/lapismd/lapis-plugins",
+      "revision": "39e157d0138f5e317c9c173102326b39f7c1624a",
+      "paths": [
+        "packages/markdown/src/lib/mira/config.ts",
+        "packages/markdown/skills/lapis-markdown/references"
       ]
     }
   },
@@ -339,67 +352,130 @@
       "followUpReviewedOn": "2026-12-02"
     },
     {
-      "path": "src/content/docs/help/editing/advanced-formatting.md",
+      "path": "src/content/docs/help/editing/advanced-formatting.mdx",
       "route": "/help/editing/advanced-formatting/",
-      "sources": ["notes", "plugins", "mira"],
-      "review": "Retain portable syntax; distinguish app rendering from static examples and plugin support.",
-      "sha256": "3edf2ba173ecf6c10d9593081d6f5a0380515cceef6bfaf0b570a15c9d19101e"
+      "sources": [
+        "notes",
+        "plugins",
+        "mira",
+        "mira-preview",
+        "markdown-reference"
+      ],
+      "review": "Retain portable syntax; distinguish app rendering from static examples and plugin support. Verified examples against the released preview and qualified settings and vault-dependent behavior.",
+      "sha256": "85ee0cfa34ecc04d63acd8fcd1d9271abe2a70f051e6b20f10689c015881f80f",
+      "followUpReviewedOn": "2026-12-04"
     },
     {
-      "path": "src/content/docs/help/editing/basic-formatting.md",
+      "path": "src/content/docs/help/editing/basic-formatting.mdx",
       "route": "/help/editing/basic-formatting/",
-      "sources": ["notes", "plugins", "mira"],
-      "review": "Retain portable syntax; distinguish app rendering from static examples and plugin support.",
-      "sha256": "0d06cdfd1650472a33ab51d2019e9bb7f42d602842e2c1006d4a686f3da1dd93"
+      "sources": [
+        "notes",
+        "plugins",
+        "mira",
+        "mira-preview",
+        "markdown-reference"
+      ],
+      "review": "Retain portable syntax; distinguish app rendering from static examples and plugin support. Verified examples against the released preview and qualified settings and vault-dependent behavior.",
+      "sha256": "4f44b14383e9bba3430a3d083fe8da8d63ff032de426683ec46e48bf985adeac",
+      "followUpReviewedOn": "2026-12-04"
     },
     {
-      "path": "src/content/docs/help/editing/callouts.md",
+      "path": "src/content/docs/help/editing/callouts.mdx",
       "route": "/help/editing/callouts/",
-      "sources": ["notes", "plugins", "mira"],
-      "review": "Retain portable syntax; distinguish app rendering from static examples and plugin support.",
-      "sha256": "cb2d35411023b981e8ab53bf54f43b9a37678b8d1d84359bc0f06899399e970f"
+      "sources": [
+        "notes",
+        "plugins",
+        "mira",
+        "mira-preview",
+        "markdown-reference"
+      ],
+      "review": "Retain portable syntax; distinguish app rendering from static examples and plugin support. Verified examples against the released preview and qualified settings and vault-dependent behavior.",
+      "sha256": "7c6ea50ede10def55fe9f8f7d1ceb38ffd1de1896fc8a5e9cc39ed0ba7f75db8",
+      "followUpReviewedOn": "2026-12-04"
     },
     {
-      "path": "src/content/docs/help/editing/code-blocks.md",
+      "path": "src/content/docs/help/editing/code-blocks.mdx",
       "route": "/help/editing/code-blocks/",
-      "sources": ["notes", "plugins", "mira"],
-      "review": "Retain portable syntax; distinguish app rendering from static examples and plugin support.",
-      "sha256": "a5ce3aaeb01e90eb544aac6f8d4f1fafbc28fb4c63c11ce1c35cee3dbdc6fcd2"
+      "sources": [
+        "notes",
+        "plugins",
+        "mira",
+        "mira-preview",
+        "markdown-reference"
+      ],
+      "review": "Retain portable syntax; distinguish app rendering from static examples and plugin support. Verified examples against the released preview and qualified settings and vault-dependent behavior.",
+      "sha256": "a65dcd6c7be373c89f900518475eabb1ca1ed9d335b53ca2c992413513172a30",
+      "followUpReviewedOn": "2026-12-04"
     },
     {
-      "path": "src/content/docs/help/editing/frontmatter-and-properties.md",
+      "path": "src/content/docs/help/editing/frontmatter-and-properties.mdx",
       "route": "/help/editing/frontmatter-and-properties/",
-      "sources": ["notes", "plugins", "mira"],
-      "review": "Retain portable syntax; distinguish app rendering from static examples and plugin support.",
-      "sha256": "ca7af9085ab134119c5be1a7348d3d0070348c7d84126cb30a2dc2a1de53b0b6"
+      "sources": [
+        "notes",
+        "plugins",
+        "mira",
+        "mira-preview",
+        "markdown-reference"
+      ],
+      "review": "Retain portable syntax; distinguish app rendering from static examples and plugin support. Verified examples against the released preview and qualified settings and vault-dependent behavior.",
+      "sha256": "9fb9263ef2030700b324aa57dcf983ede59aa9d234230040fe0a770248201ad1",
+      "followUpReviewedOn": "2026-12-04"
     },
     {
-      "path": "src/content/docs/help/editing/links-embeds-and-tags.md",
+      "path": "src/content/docs/help/editing/links-embeds-and-tags.mdx",
       "route": "/help/editing/links-embeds-and-tags/",
-      "sources": ["notes", "plugins", "mira"],
-      "review": "Retain portable syntax; distinguish app rendering from static examples and plugin support.",
-      "sha256": "baa2dc5a532918ab15dd6cf9c8e9052ca38a6f8d7fa968097a5acb2af1618b52"
+      "sources": [
+        "notes",
+        "plugins",
+        "mira",
+        "mira-preview",
+        "markdown-reference"
+      ],
+      "review": "Retain portable syntax; distinguish app rendering from static examples and plugin support. Verified examples against the released preview and qualified settings and vault-dependent behavior.",
+      "sha256": "90e9ab27a484442f7faf15f2223bbe57ebb5c5db092b75987ab077e824d1d79a",
+      "followUpReviewedOn": "2026-12-04"
     },
     {
-      "path": "src/content/docs/help/editing/markdown-basics.md",
+      "path": "src/content/docs/help/editing/markdown-basics.mdx",
       "route": "/help/editing/markdown-basics/",
-      "sources": ["notes", "plugins", "mira"],
-      "review": "Retain portable syntax; distinguish app rendering from static examples and plugin support.",
-      "sha256": "9a5ca06fc9743a33b0c679a8d3a0e1dfcf4eb6b755f56a6303a3beab17482ab0"
+      "sources": [
+        "notes",
+        "plugins",
+        "mira",
+        "mira-preview",
+        "markdown-reference"
+      ],
+      "review": "Retain portable syntax; distinguish app rendering from static examples and plugin support. Verified examples against the released preview and qualified settings and vault-dependent behavior.",
+      "sha256": "6f42eee7ba36e39956680909c9b16834b0a27fe5985dc662c7e3851bef8ad641",
+      "followUpReviewedOn": "2026-12-04"
     },
     {
       "path": "src/content/docs/help/editing/obsidian-compatibility.md",
       "route": "/help/editing/obsidian-compatibility/",
-      "sources": ["notes", "plugins", "mira"],
-      "review": "Retain portable syntax; distinguish app rendering from static examples and plugin support.",
-      "sha256": "5111176f6387583081c0a8b6f9d07005b8339f510c967c987affbd1c3f645582"
+      "sources": [
+        "notes",
+        "plugins",
+        "mira",
+        "mira-preview",
+        "markdown-reference"
+      ],
+      "review": "Retain portable syntax; distinguish app rendering from static examples and plugin support. Corrected space-containing path syntax against the released preview.",
+      "sha256": "a2248913c3eefe3c581d85a580d7857886ce49478601e0c376a26d7c9aae6228",
+      "followUpReviewedOn": "2026-12-04"
     },
     {
-      "path": "src/content/docs/help/editing/tables-and-checklists.md",
+      "path": "src/content/docs/help/editing/tables-and-checklists.mdx",
       "route": "/help/editing/tables-and-checklists/",
-      "sources": ["notes", "plugins", "mira"],
-      "review": "Retain portable syntax; distinguish app rendering from static examples and plugin support.",
-      "sha256": "cced02e5ae3836e53b15d86f1533ca5109ecdc04d09931315a203e0c2ff7a8f8"
+      "sources": [
+        "notes",
+        "plugins",
+        "mira",
+        "mira-preview",
+        "markdown-reference"
+      ],
+      "review": "Retain portable syntax; distinguish app rendering from static examples and plugin support. Verified examples against the released preview and qualified settings and vault-dependent behavior.",
+      "sha256": "6a945eedc6a72077a165b58acf8d480629aaa5bfd3372cbb5a692e1bf44f2132",
+      "followUpReviewedOn": "2026-12-04"
     },
     {
       "path": "src/content/docs/help/getting-started/cli.md",
@@ -893,6 +969,13 @@
         "src/content/docs/help/plugins/transcripts.md",
         "src/content/docs/help/plugins/word-count.md"
       ]
+    }
+  ],
+  "fixtures": [
+    {
+      "path": "src/examples/markdown.md",
+      "sources": ["mira-preview", "markdown-reference"],
+      "sha256": "194172c947dc1e937223876bd0de444065624c2eeffaef176cf118b0af2f9eb0"
     }
   ]
 }

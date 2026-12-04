@@ -41,7 +41,7 @@ test("documentation headings have space above and below them", async ({
     expect(gaps.above, route).toBeGreaterThanOrEqual(56);
     expect(gaps.below, route).toBeGreaterThanOrEqual(20);
 
-    const titleGaps = await page.locator("main h1").evaluate((node) => {
+    const titleGaps = await page.locator("main h1#_top").evaluate((node) => {
       const title = node.getBoundingClientRect();
       const panel = node.closest(".content-panel")!.getBoundingClientRect();
       return {

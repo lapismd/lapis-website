@@ -29,13 +29,18 @@
     "plugins:check": "node scripts/check-plugins.mjs"
   },
   "dependencies": {
+    "@astrojs/mdx": "^5.0.6",
     "@astrojs/starlight": "0.39.3",
+    "@astrojs/svelte": "^8.1.2",
+    "@lapismd/mira": "~0.2.0",
+    "@lapismd/mira-plugin-mermaid": "~0.0.5",
     "@tailwindcss/vite": "^4.1.12",
     "astro": "^6.4.3",
     "micromatch": "^4.0.8",
     "sharp": "^0.34.5",
     "starlight-sidebar-topics": "^0.7.1",
     "starlight-site-graph": "0.5.0",
+    "svelte": "^5.60.2",
     "tailwindcss": "^4.1.12"
   },
   "devDependencies": {
@@ -47,7 +52,9 @@
     "cheerio": "^1.1.2",
     "prettier": "3.3.3",
     "prettier-plugin-astro": "^0.14.1",
+    "prettier-plugin-svelte": "^3.5.2",
     "typescript": "~5.8.3",
+    "vite": "^7.3.7",
     "wrangler": "^4.0.0"
   },
   "packageManager": "pnpm@10.34.5",

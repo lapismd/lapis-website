@@ -102,11 +102,18 @@ Public guides MUST describe what readers can do, which versions support a
 feature, and where to get help. Keep release qualification, internal inventory
 reviews and publishing automation details in maintainer documentation.
 
+The Markdown guides MUST pair copyable syntax with representative reading-mode
+output for standard formatting and Lapis extensions. Examples MUST use the same
+source for the snippet and the rendering, support both site themes, and require
+no access to a visitor's vault. Distinguish built-in Markdown from settings and
+plugin-dependent behavior.
+
 ## Ownership
 
 Website content and presentation live here. Notes owns API definitions and their
 exporter; Desktop and plugin repositories own production capture scenes and
-fixtures. No application runtime is bundled into this static website.
+fixtures. No Lapis application runtime is bundled into this static website. Markdown
+examples may use the published portable Mira preview and reviewed fixture data.
 
 The local graph patch is explicitly requested. It preserves Map values and
 normalizes style rules during upstream configuration merging. It is not gated

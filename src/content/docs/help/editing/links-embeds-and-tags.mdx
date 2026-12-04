@@ -3,24 +3,40 @@ title: Links, embeds, and tags
 description: Connect notes, headings, files, and topical tags across the vault.
 ---
 
+import MarkdownExample from "../../../../components/MarkdownExample.astro";
+
 Lapis adds vault-aware linking on top of ordinary Markdown so notes can stay
 portable while still behaving like part of one workspace.
 
-<figure class="product-media"><img src="/media/markdown-overview.light.webp" data-product-theme="light" alt="The Markdown Feature Tour note rendered in Lapis Notes." loading="lazy" width="2400" height="1600" /><img src="/media/markdown-overview.dark.webp" data-product-theme="dark" alt="The Markdown Feature Tour note rendered in Lapis Notes." loading="lazy" width="2400" height="1600" /></figure>
+<figure class="product-media">
+  <img
+    src="/media/markdown-overview.light.webp"
+    data-product-theme="light"
+    alt="The Markdown Feature Tour note rendered in Lapis Notes."
+    loading="lazy"
+    width="2400"
+    height="1600"
+  />
+  <img
+    src="/media/markdown-overview.dark.webp"
+    data-product-theme="dark"
+    alt="The Markdown Feature Tour note rendered in Lapis Notes."
+    loading="lazy"
+    width="2400"
+    height="1600"
+  />
+</figure>
 
-The public docs site does not run the in-app vault renderer, so examples like
-`[[wikilinks]]` and `![[embeds]]` are shown as syntax here and as screenshots
-where the rendered result matters.
+The previews on this page use a sample note and image. In your vault, use
+the path and heading of the note or file you want to reference.
+
+<span id="vault-example"></span>
 
 ## Internal links
 
 Use wiki links when the target is another note in the vault.
 
-```markdown
-[[Project Notes]]
-[[Project Notes#Open questions]]
-[[Project Notes|Planning board]]
-```
+<MarkdownExample name="vault-links" feature="vault" />
 
 Lapis resolves these links against the vault metadata cache, supports heading
 targets and display text, and keeps link suggestions aligned with the active
@@ -41,33 +57,21 @@ block IDs. See [Obsidian compatibility](/help/editing/obsidian-compatibility/).
 
 Standard Markdown links continue to work for local paths and external URLs.
 
-```markdown
-[Project brief](./brief.md)
-[Lapis Notes](https://lapis.md)
-```
+<MarkdownExample name="standard-links" />
 
 ### Path links with spaces
 
-Lapis extends standard links so destinations can contain spaces without URL
-encoding:
+If a destination contains spaces, wrap it in angle brackets or encode each space as `%20`.
 
-```markdown
-[Meeting notes](Team Notes/2026-05-23.md)
-```
+For a local note, write `[Meeting notes](<Project Brief.md>)`.
 
-This helps when sharing notes with tools that expect plain file paths.
+For vault notes, a wiki link such as `[[Project Brief|Meeting notes]]` also handles spaces.
 
 ### Reference links and autolinks
 
 GFM reference-style and autolink syntax work in reading mode:
 
-```markdown
-[Reference link][ref]
-
-[ref]: ./brief.md
-
-Visit https://example.com or <https://example.com>.
-```
+The example above includes a reference defined separately from its link text and a URL inside angle brackets.
 
 Use standard links when you need exact destinations or when the file will be
 read in tools that do not understand wiki links.
@@ -76,28 +80,21 @@ read in tools that do not understand wiki links.
 
 Embeds pull another note or file inline.
 
-```markdown
-![[Reusable Embed]]
-![[Project Notes#Summary]]
-![[assets/diagram.png]]
-![[assets/diagram.png|400]]
-![[assets/diagram.png|400x300]]
-![[sample.pdf]]
-```
+<MarkdownExample name="embeds" feature="vault" />
 
-Lapis supports note embeds, section embeds by heading, image embeds with
-optional width or width-by-height sizing, PDF embeds, and plugin-provided
-non-image embeds. Standalone embed paragraphs render in both reading mode and
-live preview.
+Use `![[Project Brief]]` for a whole note and add `#Summary` for just that
+section. Add `|72` for an image 72 pixels wide or `|72x72` to set both
+dimensions. Standalone embeds render in Reading and Live Preview.
+
+Installed file plugins provide additional embeds. For example, `![[Map.pdf]]`
+uses the [PDF plugin](/help/plugins/pdf/). See
+[Embedding files](/help/notes-and-files/attachments/) for other file types.
 
 ## Tags
 
 Tags help search, graph view, and metadata-driven organization.
 
-```markdown
-#research
-#project/roadmap
-```
+<MarkdownExample name="tags" />
 
 Tags must start after whitespace or at the beginning of a line. They can contain
 letters, digits, underscores, hyphens, and slashes for nesting.

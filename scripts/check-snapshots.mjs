@@ -107,7 +107,7 @@ const audit = JSON.parse(
 const authored = (await filesUnder("src/content/docs"))
   .filter(
     (file) =>
-      file.endsWith(".md") && !file.startsWith("developers/api-reference/"),
+      /\.mdx?$/.test(file) && !file.startsWith("developers/api-reference/"),
   )
   .map((file) => `src/content/docs/${file}`);
 assert.deepEqual(
@@ -121,6 +121,18 @@ for (const file of audit.files)
     file.sha256,
     `Review content audit: ${file.path}`,
   );
+assert.deepEqual(
+  (await filesUnder("src/examples")).map((file) => `src/examples/${file}`),
+  audit.fixtures.map((file) => file.path).sort(),
+  "Example-source audit inventory drifted",
+);
+for (const fixture of audit.fixtures) {
+  assert.equal(
+    hash(await readFile(fixture.path)),
+    fixture.sha256,
+    `Review example source: ${fixture.path}`,
+  );
+}
 console.log(
   `Verified ${manifest.files.length} API pages, ${media.files.length} source-owned media files and ${audit.files.length} authored-page reviews.`,
 );

@@ -1,4 +1,6 @@
 import { defineConfig } from "astro/config";
+import mdx from "@astrojs/mdx";
+import svelte from "@astrojs/svelte";
 import starlight from "@astrojs/starlight";
 import tailwindcss from "@tailwindcss/vite";
 import starlightSidebarTopics from "starlight-sidebar-topics";
@@ -350,6 +352,8 @@ export default defineConfig({
         ),
       ],
     }),
+    mdx(),
+    svelte(),
   ],
   vite: {
     plugins: [tailwindcss()],

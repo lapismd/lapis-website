@@ -1,0 +1,79 @@
+---
+title: Callouts
+description: Emphasize information with block callouts and list callouts.
+---
+
+import MarkdownExample from "../../../../components/MarkdownExample.astro";
+
+Lapis supports both block callouts and inline list callouts so important items
+stand out without leaving Markdown.
+
+Each example shows how the callout looks in Reading view. Open **Markdown source** to copy it.
+
+## Block callouts
+
+Start a blockquote with a marker such as `> [!note]`. Add a title after the
+marker to replace the default title. Add `+` to start expanded or `-` to start
+collapsed. Try opening and closing the examples below.
+
+<MarkdownExample name="folding-callouts" feature="interactive" />
+
+Use callouts for content that should break the reading rhythm on purpose:
+
+- Warnings and irreversible actions
+- Tips and reminders
+- Important context inside long reference notes
+
+Callouts can contain nested lists, code blocks, and other block content.
+
+### Supported callout types
+
+Mira has 13 built-in block callout styles. Aliases share their style.
+
+| Type       | Aliases                |
+| ---------- | ---------------------- |
+| `note`     |                        |
+| `abstract` | `summary`, `tldr`      |
+| `info`     |                        |
+| `todo`     |                        |
+| `tip`      | `hint`, `important`    |
+| `success`  | `check`, `done`        |
+| `question` | `help`, `faq`          |
+| `warning`  | `attention`, `caution` |
+| `failure`  | `missing`, `fail`      |
+| `danger`   | `error`                |
+| `bug`      |                        |
+| `example`  |                        |
+| `quote`    | `cite`                 |
+
+<MarkdownExample name="callout-types" feature="interactive" />
+
+Unknown types use a generic icon unless an installed extension supplies a style.
+
+### Directive callouts
+
+An extension can give colon-based directives a custom callout style. See
+[Directives](/help/editing/advanced-formatting/#directives) for the syntax and
+the default rendering.
+
+## List callouts
+
+Add a marker after the list bullet, with a space on either side. These are the seven default markers:
+
+<MarkdownExample name="list-callouts" feature="interactive" />
+
+Installed extensions can add, replace, or disable list-callout markers.
+
+## When to use them
+
+- Use block callouts for a full paragraph or multi-line note.
+- Use list callouts when the emphasis belongs to one bullet in a larger list.
+- Keep them selective so the page still has a clear visual hierarchy.
+
+## Related pages
+
+- [Basic formatting](/help/editing/basic-formatting/)
+- [Advanced formatting](/help/editing/advanced-formatting/)
+- [Tables and checklists](/help/editing/tables-and-checklists/)
+- [Markdown basics](/help/editing/markdown-basics/)
+- [Obsidian compatibility](/help/editing/obsidian-compatibility/)

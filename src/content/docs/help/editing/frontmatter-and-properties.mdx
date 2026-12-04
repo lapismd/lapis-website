@@ -3,25 +3,15 @@ title: Frontmatter and properties
 description: Store structured note metadata without leaving Markdown files.
 ---
 
+import MarkdownExample from "../../../../components/MarkdownExample.astro";
+
 Lapis treats YAML frontmatter as the durable source for note properties and also
 provides property editors for the active file and the wider vault.
 
-```yaml
----
-status: active
-tags:
-  - writing
-  - roadmap
-aliases:
-  - Markdown Demo
-  - Feature Tour
-due: 2026-06-12
-related:
-  - "[[Project Notes]]"
-published: true
-priority: 2
----
-```
+<MarkdownExample name="properties" feature="interactive" />
+
+The preview shows the properties expanded. Open **Markdown source** to see
+the YAML that belongs at the very top of the note.
 
 ## Supported value types
 
