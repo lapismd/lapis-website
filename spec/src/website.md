@@ -21,6 +21,8 @@ and below, with adjacent headings grouped more closely. Space alone MUST
 separate article sections.
 Documentation MUST show the graph and contents beside the article when the
 viewport has room, and keep the compact contents menu on narrower screens.
+The compact contents header MUST omit its bottom divider and align with the
+Lapis Notes logo when the left sidebar is visible.
 The article and right rail MUST start at the same compact top inset.
 The graph MUST reserve its layout while loading and ease the nodes into a
 fitted, centered layout. Reduced motion MUST reveal the settled layout.

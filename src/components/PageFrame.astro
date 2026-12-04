@@ -123,7 +123,10 @@ const isDocsHome =
       }
 
       :global([data-has-sidebar]) .main-frame {
-        padding-block-start: var(--sl-mobile-toc-height);
+        padding-block-start: calc(
+          var(--sl-mobile-toc-height) +
+            var(--lapis-docs-compact-toc-inset, 0rem)
+        );
       }
 
       .sidebar-pane {
@@ -131,6 +134,12 @@ const isDocsHome =
         inset-block-start: var(--lapis-docs-masthead-height);
         width: var(--sl-sidebar-width);
         background-color: var(--lapis-canvas);
+      }
+    }
+
+    @media (50rem <= width < 68rem) {
+      :global(:root[data-has-sidebar][data-has-toc]) {
+        --lapis-docs-compact-toc-inset: 0.625rem;
       }
     }
   }

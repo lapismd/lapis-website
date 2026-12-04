@@ -643,6 +643,47 @@ for (const width of [375, 768, 975]) {
   });
 }
 
+for (const path of [
+  "/help/editing/basic-formatting/#blockquotes",
+  "/developers/api/notices-and-progress/",
+]) {
+  test(`compact contents aligns with the logo without a divider on ${path}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 977, height: 989 });
+    await page.goto(path);
+    const summary = page.locator(".docs-mobile-toc summary");
+    const toggle = summary.getByText("On this page", { exact: true });
+    const logo = page.locator("header .site-brand");
+    await expect(toggle).toBeVisible();
+    await expect(logo).toBeVisible();
+    const button = (await toggle.boundingBox())!;
+    const brand = (await logo.boundingBox())!;
+    expect
+      .soft(
+        Math.abs(button.y + button.height / 2 - (brand.y + brand.height / 2)),
+      )
+      .toBeLessThan(3);
+    await expect(summary).toHaveCSS("border-bottom-width", "0px", {
+      timeout: 1000,
+    });
+    if (path.includes("#blockquotes")) {
+      await expect
+        .poll(async () => {
+          const heading = (await page.locator("#blockquotes").boundingBox())!;
+          const bar = (await summary.boundingBox())!;
+          return heading.y - (bar.y + bar.height);
+        })
+        .toBeGreaterThanOrEqual(0);
+    }
+    await toggle.click();
+    await expect(page.locator("#starlight__mobile-toc")).toHaveAttribute(
+      "open",
+      "",
+    );
+  });
+}
+
 test("documentation links underline only on hover", async ({ page }) => {
   await page.goto("/help/help-and-support/attributions/");
   const link = page.getByRole("link", {

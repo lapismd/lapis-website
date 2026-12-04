@@ -29,9 +29,16 @@ import { PageGraph } from "starlight-site-graph/components";
       padding: var(--lapis-docs-column-padding-start) 1rem 1.25rem;
     }
 
-    @media (min-width: 50rem) {
+    .docs-mobile-toc :global(summary) {
+      border-block-end: 0;
+    }
+
+    @media (50rem <= width < 68rem) {
       :global([data-has-sidebar]) .docs-mobile-toc :global(nav) {
         top: 0;
+        padding-block-start: var(--lapis-docs-compact-toc-inset);
+        border-block-start: 0;
+        background: var(--lapis-canvas);
       }
     }
 
