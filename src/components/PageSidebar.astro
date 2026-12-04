@@ -7,10 +7,10 @@ import { PageGraph } from "starlight-site-graph/components";
 {
   Astro.locals.starlightRoute.toc && (
     <>
-      <div class="lg:sl-hidden">
+      <div class="docs-mobile-toc">
         <MobileTableOfContents />
       </div>
-      <div class="right-sidebar-panel sl-hidden lg:sl-block">
+      <div class="right-sidebar-panel">
         <div class="sl-container">
           <PageGraph class="docs-graph-panel" trailingSlashes={true}>
             <h2 slot="title">INTERACTIVE GRAPH</h2>
@@ -25,7 +25,23 @@ import { PageGraph } from "starlight-site-graph/components";
 <style>
   @layer starlight.core {
     .right-sidebar-panel {
-      padding: 1.25rem 1rem;
+      display: none;
+      padding: clamp(2.25rem, 5vw, 3.5rem) 1rem 1.25rem;
+    }
+
+    @media (min-width: 50rem) {
+      :global([data-has-sidebar]) .docs-mobile-toc :global(nav) {
+        top: 0;
+      }
+    }
+
+    @media (min-width: 68rem) {
+      .docs-mobile-toc {
+        display: none;
+      }
+      .right-sidebar-panel {
+        display: block;
+      }
     }
 
     .sl-container {
@@ -49,7 +65,6 @@ import { PageGraph } from "starlight-site-graph/components";
       display: block;
       border-radius: 6px;
       padding: 0.3rem 0.5rem;
-      color: var(--lapis-ink-subtle);
       font-size: var(--sl-text-xs);
       line-height: 1.35;
       overflow-wrap: anywhere;
@@ -59,7 +74,6 @@ import { PageGraph } from "starlight-site-graph/components";
     .right-sidebar-panel :global(:where(a):hover),
     .right-sidebar-panel :global(:where(a[aria-current="true"])) {
       background: color-mix(in srgb, var(--lapis-surface-1) 86%, transparent);
-      color: var(--lapis-ink);
     }
 
     .right-sidebar-panel :global(:where(ul)) {
@@ -78,6 +92,14 @@ import { PageGraph } from "starlight-site-graph/components";
     .right-sidebar-panel :global(:where(li[style*="--depth: 2"] a)) {
       padding-inline-start: 1.5rem;
     }
+  }
+
+  .right-sidebar-panel :global(a) {
+    color: var(--lapis-ink-muted);
+  }
+
+  .right-sidebar-panel :global(a:is(:hover, [aria-current="true"])) {
+    color: var(--lapis-ink);
   }
 
   .right-sidebar-panel :global(.docs-graph-panel) {
@@ -103,11 +125,11 @@ import { PageGraph } from "starlight-site-graph/components";
 </style>
 
 <script>
+  import { frameDocsGraph } from "../lib/docs-graph";
+
   const graphPanelSelector = ".docs-graph-panel";
   const graphComponentSelector = "graph-component";
   const graphContainerSelector = ".slsg-graph-container";
-  const sidebarGraphScale = 0.95;
-  const fullscreenGraphScale = 1.45;
 
   function simplifyGraphSlug(value: string | undefined): string {
     let slug = (value || "/").replace(/^\/+/, "").replace(/\/+$/, "");
@@ -143,26 +165,10 @@ import { PageGraph } from "starlight-site-graph/components";
     }
 
     const sitemap = parseSitemap(graph);
-    const hasData = sitemapHasSlug(sitemap, graph.dataset.slug);
-    panel.hidden = !hasData;
-  }
-
-  function updateGraphScale(graph: HTMLElement) {
-    const container = graph.querySelector<HTMLElement>(graphContainerSelector);
-    const scale = container?.classList.contains("slsg-is-fullscreen")
-      ? fullscreenGraphScale
-      : sidebarGraphScale;
-
-    try {
-      const config = JSON.parse(graph.dataset.config || "{}");
-      if (config.scale === scale) {
-        return;
-      }
-
-      graph.dataset.config = JSON.stringify({ ...config, scale });
-    } catch {
-      return;
-    }
+    // Reserve the graph's canvas while the production sitemap is fetched.
+    panel.hidden =
+      Object.keys(sitemap).length > 0 &&
+      !sitemapHasSlug(sitemap, graph.dataset.slug);
   }
 
   function initializeDocsGraphPanel(panel: HTMLElement) {
@@ -173,7 +179,6 @@ import { PageGraph } from "starlight-site-graph/components";
     }
 
     updateGraphPanelVisibility(panel);
-    updateGraphScale(graph);
 
     new MutationObserver(() => updateGraphPanelVisibility(panel)).observe(
       graph,
@@ -183,11 +188,16 @@ import { PageGraph } from "starlight-site-graph/components";
       },
     );
 
-    if (container) {
-      new MutationObserver(() => updateGraphScale(graph)).observe(container, {
-        attributes: true,
-        attributeFilter: ["class"],
+    if (!container) return;
+    if (container.querySelector("canvas")) {
+      frameDocsGraph(graph, container);
+    } else {
+      const awaitCanvas = new MutationObserver(() => {
+        if (!container.querySelector("canvas")) return;
+        awaitCanvas.disconnect();
+        frameDocsGraph(graph, container);
       });
+      awaitCanvas.observe(container, { childList: true });
     }
   }
 

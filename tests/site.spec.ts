@@ -71,6 +71,8 @@ test("Markdown heading levels have distinct sizes on desktop and mobile", async 
         ),
       );
     expect(sizes).toHaveLength(6);
+    expect(sizes[0]).toBeLessThanOrEqual(38);
+    expect(sizes[1]).toBeLessThanOrEqual(24);
     for (const [index, size] of sizes.slice(1).entries()) {
       expect(size).toBeLessThan(sizes[index]);
     }
@@ -116,6 +118,23 @@ test("Help groups official plugins and links to Docker setup", async ({
 
 test("Developer docs link to Rust host services", async ({ page }) => {
   await page.goto("/developers/");
+  const desktopContents = page.locator(".right-sidebar-panel");
+  const mobileContents = page.locator("mobile-starlight-toc summary");
+  await page.setViewportSize({ width: 1087, height: 989 });
+  await expect(desktopContents).toBeHidden();
+  await expect(mobileContents).toBeVisible();
+  await page.setViewportSize({ width: 1088, height: 989 });
+  await expect(desktopContents).toBeVisible();
+  await expect(mobileContents).toBeHidden();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    1088,
+  );
+  await page
+    .locator(".sidebar-content summary")
+    .filter({
+      has: page.getByText("Host services", { exact: true }),
+    })
+    .click();
   await page
     .locator(".sidebar-content")
     .getByRole("link", { name: "Rust host services" })
@@ -182,6 +201,120 @@ for (const width of [375, 768, 1440]) {
     }
   });
 }
+test("docs graph fits all nodes and keeps readable labels after loading", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1099, height: 989 });
+  let releaseSitemap!: () => void;
+  const sitemapReady = new Promise<void>((resolve) => {
+    releaseSitemap = resolve;
+  });
+  await page.route("**/sitegraph/sitemap.json", async (route) => {
+    await sitemapReady;
+    await route.continue();
+  });
+  const panel = page.locator(".docs-graph-panel");
+  try {
+    await page.goto("/developers/");
+    await expect(panel).toBeVisible();
+  } finally {
+    releaseSitemap();
+  }
+
+  const graph = panel.locator("graph-component");
+  const readGraph = () =>
+    graph.evaluate((element) => {
+      type GraphNode = {
+        id: string;
+        x: number;
+        y: number;
+        fullRadius: number;
+        label: {
+          alpha: number;
+          x: number;
+          y: number;
+          width: number;
+          height: number;
+        };
+      };
+      const { renderer, simulator } = element as HTMLElement & {
+        renderer?: {
+          app: { stage: { scale: { x: number }; x: number; y: number } };
+          canvas: HTMLCanvasElement;
+        };
+        simulator?: {
+          currentNode?: GraphNode;
+          nodes: GraphNode[];
+          currentlyHovered: string;
+        };
+      };
+      if (!renderer?.canvas || !simulator?.currentNode) return null;
+      const bounds = renderer.canvas.getBoundingClientRect();
+      const { stage } = renderer.app;
+      const current = simulator.currentNode;
+      const zoom = stage.scale.x;
+      const screenX = (x: number) => stage.x + x * zoom;
+      const screenY = (y: number) => stage.y + y * zoom;
+      const x = screenX(current.x);
+      const y = screenY(current.y);
+      const allNodesFit = simulator.nodes.every((node) => {
+        const radius = node.fullRadius * zoom;
+        return (
+          screenX(node.x) - radius >= 0 &&
+          screenX(node.x) + radius <= bounds.width &&
+          screenY(node.y) - radius >= 0 &&
+          screenY(node.y) + radius <= bounds.height
+        );
+      });
+      const labels = simulator.nodes
+        .filter(({ label }) => label.alpha > 0.95)
+        .map(({ label }) => ({
+          x: screenX(label.x),
+          y: screenY(label.y),
+          width: label.width * zoom,
+          height: label.height * zoom,
+        }));
+      const labelsOverlap = labels.some((a, index) =>
+        labels
+          .slice(index + 1)
+          .some(
+            (b) =>
+              Math.abs(a.x - b.x) * 2 < a.width + b.width &&
+              Math.abs(a.y - b.y) * 2 < a.height + b.height,
+          ),
+      );
+      return {
+        fromCenter: Math.hypot(x - bounds.width / 2, y - bounds.height / 2),
+        x: bounds.left + x,
+        y: bounds.top + y,
+        allNodesFit,
+        labelsOverlap,
+        labelCount: labels.length,
+        currentLabelInFooter:
+          current.label.alpha > 0.95 &&
+          screenY(current.label.y) + (current.label.height * zoom) / 2 >
+            bounds.height - 8,
+        hoveredCurrent: simulator.currentlyHovered === current.id,
+      };
+    });
+  await expect
+    .poll(async () => (await readGraph())?.fromCenter)
+    .toBeLessThan(5);
+  await expect.poll(readGraph).toMatchObject({
+    allNodesFit: true,
+    labelsOverlap: false,
+    currentLabelInFooter: false,
+  });
+  const center = (await readGraph())!;
+  expect(center.labelCount).toBeGreaterThan(1);
+  await page.mouse.move(center.x, center.y);
+  await expect.poll(readGraph).toMatchObject({
+    hoveredCurrent: true,
+    currentLabelInFooter: false,
+    labelsOverlap: false,
+  });
+});
+
 test("default docs theme, search and graph interactions", async ({ page }) => {
   await page.setViewportSize({ width: 1600, height: 1000 });
   await page.goto("/help/");
@@ -270,11 +403,25 @@ for (const theme of ["light", "dark"]) {
     for (const route of ["/help/", "/developers/"]) {
       await page.goto(route);
       const header = page.locator("header.header");
-      await expect(header).toHaveCSS("border-bottom-width", "1px");
-      await expect(header).toHaveCSS("border-bottom-style", "solid");
-      expect(
-        await header.evaluate((el) => getComputedStyle(el).borderBottomColor),
-      ).not.toBe("rgba(0, 0, 0, 0)");
+      const masthead = (await header.boundingBox())!;
+      const sidebar = (await page.locator(".sidebar-pane").boundingBox())!;
+      const main = (await page.locator("main").boundingBox())!;
+      expect(masthead.x).toBeCloseTo(sidebar.x, 0);
+      expect(masthead.width).toBeCloseTo(sidebar.width, 0);
+      expect(main.y).toBeCloseTo(masthead.y, 0);
+      const canvas = await page
+        .locator("body")
+        .evaluate((node) => getComputedStyle(node).backgroundColor);
+      await expect(page.locator(".sidebar-pane")).toHaveCSS(
+        "background-color",
+        canvas,
+      );
+      await expect(
+        page.locator(".sl-heading-wrapper.level-h2").first(),
+      ).toHaveCSS("border-bottom-width", "0px");
+      await expect(
+        header.getByRole("button", { name: /Search/ }),
+      ).toBeVisible();
     }
     await page.screenshot({ path: `.local/review/developers-${theme}.png` });
     await page.goto("/");

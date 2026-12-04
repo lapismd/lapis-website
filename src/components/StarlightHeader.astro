@@ -13,6 +13,7 @@ const shouldRenderSearch =
   config.components.Search !== "@astrojs/starlight/components/Search.astro";
 
 const pathname = Astro.url.pathname;
+const { hasSidebar } = Astro.locals.starlightRoute;
 
 const legalNav = [
   { href: "/license/", label: "License" },
@@ -21,32 +22,38 @@ const legalNav = [
 ];
 ---
 
-<div class="header">
+<div class:list={["header", hasSidebar && "docs-masthead"]}>
   <div class="title-wrapper sl-flex">
     <SiteTitle />
   </div>
-  <div class="sl-flex print:hidden">
+  <div class="search-wrapper sl-flex print:hidden">
     {shouldRenderSearch && <Search />}
   </div>
   <div class="sl-hidden md:sl-flex print:hidden right-group">
-    <nav class="legal-links" aria-label="Legal">
-      {
-        legalNav.map((link) => (
-          <a
-            href={link.href}
-            class="site-nav-link"
-            aria-current={
-              isSiteNavActive(link.href, pathname) ? "page" : undefined
-            }
-          >
-            {link.label}
-          </a>
-        ))
-      }
-    </nav>
-    <div class="sl-flex social-icons">
-      <SocialIcons />
-    </div>
+    {
+      !hasSidebar && (
+        <nav class="legal-links" aria-label="Legal">
+          {legalNav.map((link) => (
+            <a
+              href={link.href}
+              class="site-nav-link"
+              aria-current={
+                isSiteNavActive(link.href, pathname) ? "page" : undefined
+              }
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
+      )
+    }
+    {
+      !hasSidebar && (
+        <div class="sl-flex social-icons">
+          <SocialIcons />
+        </div>
+      )
+    }
     <ThemeSelect />
     <LanguageSelect />
   </div>
@@ -107,6 +114,33 @@ const legalNav = [
         display: grid;
         grid-template-columns: minmax(var(--__sidebar-width), auto) 1fr auto;
         align-content: center;
+      }
+
+      .docs-masthead {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 0.25rem 0.5rem;
+      }
+
+      .docs-masthead .title-wrapper {
+        grid-area: 1 / 1;
+      }
+
+      .docs-masthead .search-wrapper {
+        grid-area: 2 / 1 / auto / -1;
+      }
+
+      .docs-masthead .right-group {
+        grid-area: 1 / 2;
+        gap: 0.25rem;
+      }
+
+      .docs-masthead :global(.site-title) {
+        gap: 0.5rem;
+        font-size: 1.125rem;
+      }
+
+      .docs-masthead :global(.site-title img) {
+        height: 1.5rem;
       }
     }
   }

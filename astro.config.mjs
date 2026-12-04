@@ -195,28 +195,34 @@ const developersSidebar = [
   { label: "Home", link: "/developers/" },
   {
     label: "Introduction",
+    collapsed: true,
     items: [{ autogenerate: { directory: "developers/introduction" } }],
   },
   {
     label: "Getting started",
+    collapsed: true,
     items: [{ autogenerate: { directory: "developers/getting-started" } }],
   },
   {
     label: "Language & editor extensions",
+    collapsed: true,
     items: [{ autogenerate: { directory: "developers/language-extensions" } }],
   },
   {
     label: "Host services",
+    collapsed: true,
     items: [
       { label: "Rust host services", link: "/developers/host-services/rust/" },
     ],
   },
   {
     label: "API",
+    collapsed: true,
     items: [{ autogenerate: { directory: "developers/api" } }],
   },
   {
     label: "TypeScript API",
+    collapsed: true,
     items: [
       { label: "Overview", link: "/developers/api-reference/" },
       ...[
@@ -226,6 +232,7 @@ const developersSidebar = [
         ["Type aliases", "type-aliases"],
       ].map(([label, directory]) => ({
         label,
+        collapsed: true,
         items: [
           {
             autogenerate: {
@@ -238,10 +245,12 @@ const developersSidebar = [
   },
   {
     label: "UI & CSS",
+    collapsed: true,
     items: [{ autogenerate: { directory: "developers/ui-and-css" } }],
   },
   {
     label: "Publishing",
+    collapsed: true,
     items: [{ autogenerate: { directory: "developers/publishing" } }],
   },
 ];
@@ -302,7 +311,9 @@ export default defineConfig({
             renderArrows: false,
             renderExternal: false,
             renderLabels: true,
-            labelFontSize: 10,
+            labelFontSize: 12,
+            labelOpacityScale: 1,
+            labelAdjacentOpacity: 0,
             labelHoverScale: 1.16,
             repelForce: 180,
             colliderPadding: 18,
