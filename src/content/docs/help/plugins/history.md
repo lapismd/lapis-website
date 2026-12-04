@@ -11,8 +11,6 @@ With History enabled, open its file-history surface for the note you want to ins
 
 History has retention limits. It is useful for recovering recent edits, but it is not a replacement for an independent vault backup. Changes that happened before tracking or outside its retention window may be unavailable.
 
-This local History plugin is separate from the experimental [Nostr Sync history](/help/plugins/nostr-sync/), which belongs to that sync protocol.
-
 ## Source and availability
 
 [Plugin source](https://github.com/lapismd/lapis-plugins/tree/main/packages/history). See [plugin availability](/help/plugins/core-plugins-overview/) and check your app’s plugin list in Settings.

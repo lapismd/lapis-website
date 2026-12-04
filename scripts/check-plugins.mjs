@@ -87,6 +87,19 @@ export async function checkPlugins(root = ".") {
     if (plugin.source === "shared")
       assert.equal(plugin.status === "parked", Boolean(pkg.private));
     const filename = `src/content/docs${plugin.guide.slice(0, -1)}.md`;
+    if (plugin.publishGuide === false) {
+      assert.ok(
+        !published && ["parked", "source-preview"].includes(plugin.status),
+        `Only unpublished plugins can omit a guide: ${plugin.id}`,
+      );
+      await assert.rejects(read(filename), { code: "ENOENT" });
+      if (
+        overview.includes(`](${plugin.guide})`) ||
+        navigation.includes(`"${plugin.guide}"`)
+      )
+        failures.push(`Unpublished guide is linked: ${plugin.id}`);
+      continue;
+    }
     try {
       await read(filename);
     } catch {
@@ -113,7 +126,11 @@ export async function checkPlugins(root = ".") {
     }
   }
   assert.equal(failures.length, 0, failures.join("\n"));
-  return { plugins: ids.size, catalog: catalog.plugins.length };
+  return {
+    plugins: inventory.plugins.filter((plugin) => plugin.publishGuide !== false)
+      .length,
+    catalog: catalog.plugins.length,
+  };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

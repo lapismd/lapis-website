@@ -5,8 +5,6 @@ description: Visualize relationships between notes.
 
 Graph view turns vault metadata into a navigable relationship map.
 
-<figure class="product-media"><img src="/media/graph-overview.light.webp" data-product-theme="light" alt="The global graph view in Lapis Notes." loading="lazy" width="2400" height="1600" /><img src="/media/graph-overview.dark.webp" data-product-theme="dark" alt="The global graph view in Lapis Notes." loading="lazy" width="2400" height="1600" /></figure>
-
 ## What appears in the graph
 
 - Resolved internal links between notes

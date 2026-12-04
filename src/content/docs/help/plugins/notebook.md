@@ -7,8 +7,6 @@ Notebook files use the `.notebook.md` suffix and remain Markdown notes with
 notebook-owned cell structure. You can mix ordinary prose with executable
 JavaScript, TypeScript, SQL, and dynamic markdown cells in the same vault file.
 
-<figure class="product-media"><img src="/media/notebook-workspace.light.webp" data-product-theme="light" alt="A notebook with executed cells inside a Notes workspace." loading="lazy" width="2400" height="1600" /><img src="/media/notebook-workspace.dark.webp" data-product-theme="dark" alt="A notebook with executed cells inside a Notes workspace." loading="lazy" width="2400" height="1600" /></figure>
-
 Notebook is a separately installed plugin. See its [source and current package requirements](https://github.com/lapismd/lapis-plugin-notebook).
 
 ## What notebooks are for

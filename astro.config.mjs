@@ -158,19 +158,6 @@ const helpSidebar = [
           },
         ],
       },
-      {
-        label: "Previews and status",
-        collapsed: true,
-        items: [
-          { label: "CV Roles preview", link: "/help/plugins/cv-roles/" },
-          { label: "Nostr Sync preview", link: "/help/plugins/nostr-sync/" },
-          {
-            label: "Community package status",
-            link: "/help/plugins/community-status/",
-          },
-          { label: "Legacy Sync status", link: "/help/plugins/legacy-sync/" },
-        ],
-      },
       { label: "Community plugins", link: "/help/plugins/community-plugins/" },
       { label: "Safe mode", link: "/help/plugins/safe-mode/" },
     ],
@@ -287,6 +274,7 @@ export default defineConfig({
         Header: "./src/components/StarlightHeader.astro",
         Footer: "./src/components/StarlightFooter.astro",
         PageFrame: "./src/components/PageFrame.astro",
+        MarkdownContent: "./src/components/GuideContent.astro",
         PageSidebar: "./src/components/PageSidebar.astro",
         TwoColumnContent: "./src/components/TwoColumnContent.astro",
         ThemeProvider: "./src/components/LapisThemeProvider.astro",

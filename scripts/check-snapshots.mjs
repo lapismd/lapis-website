@@ -101,6 +101,36 @@ for (const file of media.files) {
   );
   assert.match(file.revision, /^[a-f0-9]{40}$/);
 }
+const { plugins } = JSON.parse(
+  await readFile("snapshots/plugins.json", "utf8"),
+);
+for (const plugin of plugins) {
+  if (plugin.publishGuide === false) continue;
+  assert.match(plugin.screenshot, /^[a-z0-9-]+$/);
+  const packageName = ["ai", "lapis-file-explorer", "terminal"].includes(
+    plugin.id,
+  )
+    ? "@lapismd/lapis-desktop"
+    : plugin.package;
+  const hashes = ["light", "dark"].map((theme) => {
+    const imagePath = `media/${plugin.screenshot}.${theme}.webp`;
+    const [capture, duplicate] = media.files.filter(
+      (file) => file.path === imagePath,
+    );
+    assert.ok(
+      capture && !duplicate,
+      `Expected one reviewed capture at ${imagePath}`,
+    );
+    assert.equal(capture.packageName, packageName, imagePath);
+    assert.equal(capture.theme, theme, imagePath);
+    assert.ok(capture.alt.trim(), imagePath);
+    return capture.sha256;
+  });
+  assert.notEqual(
+    ...hashes,
+    `Identical light and dark captures for ${plugin.id}`,
+  );
+}
 const audit = JSON.parse(
   await readFile("snapshots/content-audit.json", "utf8"),
 );

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "reviewedOn": "2026-11-01",
-  "scope": "All 98 authored help/developer pages reviewed against source contracts, imported APIs and capture evidence. Original 79-page review retained with November 13 follow-up for new and revised guides. This is documentation review, not new native platform qualification. December 2 follow-up covers the released CLI. December 2 copy audit replaces maintainer language with reader-facing instructions. December 4 follow-up verifies authored Markdown examples against the published Mira renderer and Lapis Markdown reference.",
+  "scope": "All 98 authored help/developer pages reviewed against source contracts, imported APIs and capture evidence. Original 79-page review retained with November 13 follow-up for new and revised guides. This is documentation review, not new native platform qualification. December 2 follow-up covers the released CLI. December 2 copy audit replaces maintainer language with reader-facing instructions. December 4 follow-up verifies authored Markdown examples against the published Mira renderer and Lapis Markdown reference. December 4 follow-up expands callout examples and checks first-party guide screenshots.",
   "sources": {
     "notes": {
       "repository": "https://github.com/lapismd/lapis-notes",
@@ -389,8 +389,8 @@
         "mira-preview",
         "markdown-reference"
       ],
-      "review": "Retain portable syntax; distinguish app rendering from static examples and plugin support. Verified examples against the released preview and qualified settings and vault-dependent behavior.",
-      "sha256": "7c6ea50ede10def55fe9f8f7d1ceb38ffd1de1896fc8a5e9cc39ed0ba7f75db8",
+      "review": "Retain portable syntax; distinguish app rendering from static examples and plugin support. Verified examples against the released preview and qualified settings and vault-dependent behavior. Checked folding, nesting, inline content and custom types against the published Mira preview and compared the Obsidian help guide.",
+      "sha256": "5e69c42d63ec39d1ac6f28f19d19700b0eb8b482c752e6e455ffd94490cc2013",
       "followUpReviewedOn": "2026-12-04"
     },
     {
@@ -592,9 +592,9 @@
       "path": "src/content/docs/help/plugins/bases.md",
       "route": "/help/plugins/bases/",
       "sources": ["plugin-inventory"],
-      "review": "Reviewed plugin behavior, host availability, source/catalog distinction and source-owned media against the November 13 inventory. Edited for reader-facing guidance.",
-      "sha256": "586705ecfe2daa1c65d50a48f92a64c695d75541e1f3131c32196a2fe7a57000",
-      "followUpReviewedOn": "2026-12-02"
+      "review": "Reviewed plugin behavior, host availability, source/catalog distinction and source-owned media against the November 13 inventory. Edited for reader-facing guidance. The guide screenshot is supplied by the reviewed media inventory.",
+      "sha256": "dca2f659bc25639d5e04c542bcbe1816c7e1c53d3229febd30f8941af3ca687e",
+      "followUpReviewedOn": "2026-12-04"
     },
     {
       "path": "src/content/docs/help/plugins/beancount.md",
@@ -616,9 +616,9 @@
       "path": "src/content/docs/help/plugins/canvas.md",
       "route": "/help/plugins/canvas/",
       "sources": ["notes", "plugins", "desktop"],
-      "review": "Distinguish installed host profile from optional plugins; use source-owned captures. Edited for reader-facing guidance.",
-      "sha256": "6908e2df2616faa2964f6e17597e4a3f011a18ff4e93ea7582751483bde72718",
-      "followUpReviewedOn": "2026-12-02"
+      "review": "Distinguish installed host profile from optional plugins; use source-owned captures. Edited for reader-facing guidance. The guide screenshot is supplied by the reviewed media inventory.",
+      "sha256": "b34687938f85ef1f8d39ad9cc671998d87ab8db51fd1ac8927366acf6b586a34",
+      "followUpReviewedOn": "2026-12-04"
     },
     {
       "path": "src/content/docs/help/plugins/community-plugins.md",
@@ -629,20 +629,12 @@
       "followUpReviewedOn": "2026-12-02"
     },
     {
-      "path": "src/content/docs/help/plugins/community-status.md",
-      "route": "/help/plugins/community-status/",
-      "sources": ["plugin-inventory"],
-      "review": "Reviewed plugin behavior, host availability, source/catalog distinction and source-owned media against the November 13 inventory. Edited for reader-facing guidance.",
-      "sha256": "e72737b71af2d2d0d0a42d66174fa1fd62717183427039882fd5eb30cd0b863f",
-      "followUpReviewedOn": "2026-12-02"
-    },
-    {
       "path": "src/content/docs/help/plugins/core-plugins-overview.md",
       "route": "/help/plugins/core-plugins-overview/",
       "sources": ["plugin-inventory"],
       "review": "Matched the published catalog versions and Beancount listing to the reviewed registry snapshot. Kept retired AI separate.",
-      "sha256": "e966ec7b125830020d7f10f7492002a7b6bbac503b68911e1c0a22371f065b45",
-      "followUpReviewedOn": "2026-12-03"
+      "sha256": "b7fd2eddc22d6843977fe94ea4d0d2d1ec7b60ce6c3e802516e0aa10e5035145",
+      "followUpReviewedOn": "2026-12-04"
     },
     {
       "path": "src/content/docs/help/plugins/csv.md",
@@ -650,14 +642,6 @@
       "sources": ["plugin-inventory"],
       "review": "Reviewed plugin behavior, host availability, source/catalog distinction and source-owned media against the November 13 inventory. Edited for reader-facing guidance.",
       "sha256": "23a1105948677554fb21597b910d3b0bc2f30966f886a3f87ea618a5d4a4d058",
-      "followUpReviewedOn": "2026-12-02"
-    },
-    {
-      "path": "src/content/docs/help/plugins/cv-roles.md",
-      "route": "/help/plugins/cv-roles/",
-      "sources": ["plugin-inventory"],
-      "review": "Reviewed plugin behavior, host availability, source/catalog distinction and source-owned media against the November 13 inventory. Edited for reader-facing guidance.",
-      "sha256": "eb7f4c05c49076707c31da639b5334da9365518b6aa89a79733b9bb5ae9e692f",
       "followUpReviewedOn": "2026-12-02"
     },
     {
@@ -688,24 +672,17 @@
       "path": "src/content/docs/help/plugins/graph-view.md",
       "route": "/help/plugins/graph-view/",
       "sources": ["notes", "plugins", "desktop"],
-      "review": "Distinguish installed host profile from optional plugins; use source-owned captures.",
-      "sha256": "4fb82ad4b1d950eec2c8ac35ee661374dda1d4dbffdc8dfacb1ffbdae315ac54"
+      "review": "Distinguish installed host profile from optional plugins; use source-owned captures. The guide screenshot is supplied by the reviewed media inventory.",
+      "sha256": "0e0123cf3f35aadf5a1b8b0c08e112e111a2328a15029fd298a93357f9e38ca1",
+      "followUpReviewedOn": "2026-12-04"
     },
     {
       "path": "src/content/docs/help/plugins/history.md",
       "route": "/help/plugins/history/",
       "sources": ["plugin-inventory"],
       "review": "Reviewed plugin behavior, host availability, source/catalog distinction and source-owned media against the November 13 inventory. Edited for reader-facing guidance.",
-      "sha256": "fbc32d10270fe7e8a9f20151c75f7500131e3f2b133736c1fc1dc0bf804b3d6e",
-      "followUpReviewedOn": "2026-12-02"
-    },
-    {
-      "path": "src/content/docs/help/plugins/legacy-sync.md",
-      "route": "/help/plugins/legacy-sync/",
-      "sources": ["plugin-inventory"],
-      "review": "Reviewed plugin behavior, host availability, source/catalog distinction and source-owned media against the November 13 inventory. Edited for reader-facing guidance.",
-      "sha256": "3edd56c818df3ecf43b16befbb299060099c3e8b6f502ee608c8ed4453baea63",
-      "followUpReviewedOn": "2026-12-02"
+      "sha256": "0453065914da99796d294ebf5e81950f66f35886762b7116e8321f506aac0f9c",
+      "followUpReviewedOn": "2026-12-04"
     },
     {
       "path": "src/content/docs/help/plugins/markdown-lint.md",
@@ -724,19 +701,12 @@
       "followUpReviewedOn": "2026-12-02"
     },
     {
-      "path": "src/content/docs/help/plugins/nostr-sync.md",
-      "route": "/help/plugins/nostr-sync/",
-      "sources": ["plugin-inventory"],
-      "review": "Reviewed plugin behavior, host availability, source/catalog distinction and source-owned media against the November 13 inventory. Edited for reader-facing guidance.",
-      "sha256": "5c850b28979bfb4dbc8451246fbd57e3726a98f5362ccda99abc1f8514fbbe4e",
-      "followUpReviewedOn": "2026-12-02"
-    },
-    {
       "path": "src/content/docs/help/plugins/notebook.md",
       "route": "/help/plugins/notebook/",
       "sources": ["notebook", "notes"],
-      "review": "Update runtime ID, controls, explicit execution, persistence, WASM and current themed captures.",
-      "sha256": "74e90c6bf9c45c7fe905fdaf408a69b9760a02486dde7042eddfa61bfbf5e079"
+      "review": "Update runtime ID, controls, explicit execution, persistence, WASM and current themed captures. The guide screenshot is supplied by the reviewed media inventory.",
+      "sha256": "2a73f20b530b49d8a2504afe92aefb339a71a2ce7337fdbad40968e683167ed5",
+      "followUpReviewedOn": "2026-12-04"
     },
     {
       "path": "src/content/docs/help/plugins/notebook/cells-and-syntax.md",
@@ -793,9 +763,9 @@
       "path": "src/content/docs/help/plugins/pdf.md",
       "route": "/help/plugins/pdf/",
       "sources": ["notes", "plugins", "desktop"],
-      "review": "Distinguish installed host profile from optional plugins; use source-owned captures. Edited for reader-facing guidance.",
-      "sha256": "74bfee7da415ccb614bc578e33eb8bc257ba092c95a2412547581f6762137fac",
-      "followUpReviewedOn": "2026-12-02"
+      "review": "Distinguish installed host profile from optional plugins; use source-owned captures. Edited for reader-facing guidance. The guide screenshot is supplied by the reviewed media inventory.",
+      "sha256": "474e24b0b9442fe07882ca143a08a1c3d8431f93dddc2281549c9fa93702a605",
+      "followUpReviewedOn": "2026-12-04"
     },
     {
       "path": "src/content/docs/help/plugins/safe-mode.md",
@@ -808,16 +778,17 @@
       "path": "src/content/docs/help/plugins/search.md",
       "route": "/help/plugins/search/",
       "sources": ["notes", "plugins", "desktop"],
-      "review": "Distinguish installed host profile from optional plugins; use source-owned captures.",
-      "sha256": "923039c0bf74b050b8ff3ccd87e36e071c51f7d52ed701014d9e16712039c51a"
+      "review": "Distinguish installed host profile from optional plugins; use source-owned captures. The guide screenshot is supplied by the reviewed media inventory.",
+      "sha256": "7e6e39fc0a4617e8a9bd67d5cbae0f8935e923279a3ddd6ea6a675cdff5974c5",
+      "followUpReviewedOn": "2026-12-04"
     },
     {
       "path": "src/content/docs/help/plugins/slides.md",
       "route": "/help/plugins/slides/",
       "sources": ["notes", "plugins", "desktop"],
-      "review": "Distinguish installed host profile from optional plugins; use source-owned captures. Edited for reader-facing guidance.",
-      "sha256": "9c7673f0350dfb1224c68cb3a49d411bc1045ea519636deef7ba3baac0b177d0",
-      "followUpReviewedOn": "2026-12-02"
+      "review": "Distinguish installed host profile from optional plugins; use source-owned captures. Edited for reader-facing guidance. The guide screenshot is supplied by the reviewed media inventory.",
+      "sha256": "6e45e66c64f76e9198c2a15c5e8adcaa6093b0fdfe41932ae462f96798afae5e",
+      "followUpReviewedOn": "2026-12-04"
     },
     {
       "path": "src/content/docs/help/plugins/source-editor.md",
@@ -975,7 +946,8 @@
     {
       "path": "src/examples/markdown.md",
       "sources": ["mira-preview", "markdown-reference"],
-      "sha256": "194172c947dc1e937223876bd0de444065624c2eeffaef176cf118b0af2f9eb0"
+      "sha256": "24ea3d995beb1f4934812d770b2612c0ea507ab90e3a2d7880869c3ba81eac8f",
+      "followUpReviewedOn": "2026-12-04"
     }
   ]
 }

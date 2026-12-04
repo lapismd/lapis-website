@@ -172,6 +172,40 @@
       "sourcePath": "registry-assets/banner.light.webp"
     },
     {
+      "path": "media/bookmarks-banner.dark.webp",
+      "sourcePath": "packages/bookmarks/registry-assets/banner.dark.webp",
+      "storyId": "plugins-bookmarks-registry-screenshots--overview",
+      "alt": "Lapis Bookmarks in the primary left sidebar beside an empty main workspace.",
+      "theme": "dark",
+      "revision": "39e157d0138f5e317c9c173102326b39f7c1624a",
+      "packageName": "@lapis-notes/bookmarks",
+      "version": "0.1.17",
+      "repository": "https://github.com/lapismd/lapis-plugins",
+      "viewport": {
+        "width": 1200,
+        "height": 800
+      },
+      "deviceScaleFactor": 2,
+      "sha256": "10c8c9a18eb3a084bbfe4a46f43069c2f018d29ee1dcfa1c7656bf01d3dddc47"
+    },
+    {
+      "path": "media/bookmarks-banner.light.webp",
+      "sourcePath": "packages/bookmarks/registry-assets/banner.light.webp",
+      "storyId": "plugins-bookmarks-registry-screenshots--overview",
+      "alt": "Lapis Bookmarks in the primary left sidebar beside an empty main workspace.",
+      "theme": "light",
+      "revision": "39e157d0138f5e317c9c173102326b39f7c1624a",
+      "packageName": "@lapis-notes/bookmarks",
+      "version": "0.1.17",
+      "repository": "https://github.com/lapismd/lapis-plugins",
+      "viewport": {
+        "width": 1200,
+        "height": 800
+      },
+      "deviceScaleFactor": 2,
+      "sha256": "fa43cfdeb6673d883179aba60c0cd2d4bd7ff2bda059317a3d67ab0a23e5f918"
+    },
+    {
       "path": "media/canvas-banner.dark.webp",
       "sourcePath": "packages/canvas/registry-assets/banner.dark.webp",
       "storyId": "plugins-canvas-registry-screenshots--overview",
@@ -240,6 +274,86 @@
       "sha256": "2eae3c297aea47d2f267b5a3025187ad00dd9b90c4448dc795782df5e2a38f5f"
     },
     {
+      "path": "media/csv-banner.dark.webp",
+      "sourcePath": "packages/csv/registry-assets/banner.dark.webp",
+      "storyId": "plugins-csv-registry-screenshots--overview",
+      "alt": "Lapis CSV showing a staff-readings table with rainbow columns, a quoted comma cell, and the row count, both sidebars closed.",
+      "theme": "dark",
+      "revision": "39e157d0138f5e317c9c173102326b39f7c1624a",
+      "packageName": "@lapis-notes/csv",
+      "version": "0.2.14",
+      "repository": "https://github.com/lapismd/lapis-plugins",
+      "viewport": {
+        "width": 1200,
+        "height": 800
+      },
+      "deviceScaleFactor": 2,
+      "sha256": "ca455ff4f2a08f6f445837e73a59547d488df796d9151779af30fbd2a0743693"
+    },
+    {
+      "path": "media/csv-banner.light.webp",
+      "sourcePath": "packages/csv/registry-assets/banner.light.webp",
+      "storyId": "plugins-csv-registry-screenshots--overview",
+      "alt": "Lapis CSV showing a staff-readings table with rainbow columns, a quoted comma cell, and the row count, both sidebars closed.",
+      "theme": "light",
+      "revision": "39e157d0138f5e317c9c173102326b39f7c1624a",
+      "packageName": "@lapis-notes/csv",
+      "version": "0.2.14",
+      "repository": "https://github.com/lapismd/lapis-plugins",
+      "viewport": {
+        "width": 1200,
+        "height": 800
+      },
+      "deviceScaleFactor": 2,
+      "sha256": "5f6e9ca5add74ef45fff52bf0745df151038da7b1949884266c9948e606b9370"
+    },
+    {
+      "path": "media/desktop-ai-composer.dark.webp",
+      "sha256": "c5b476b85f85bc97afbf5f4cb5c5e0d65f6b27386dc96cc774353602997d8a38",
+      "storyId": "desktop-ai-conversation--send-and-complete",
+      "alt": "A sample conversation and its message composer in the Desktop AI panel.",
+      "theme": "dark",
+      "viewport": {
+        "width": 1200,
+        "height": 800
+      },
+      "deviceScaleFactor": 2,
+      "themeSource": {
+        "repository": "https://github.com/lapismd/design-core",
+        "revision": "8f89fc79d7c9426ee9086aa9153d985b37ce6cd8",
+        "path": "src/shared/chat/markdown-composer/markdown-composer.css",
+        "sha256": "94413b484efc2b084aeed7144beafe87162a11c4eedfed809d332adf33f8eb56"
+      },
+      "revision": "6b8479ce947fc0eb12fc62edac68ad662fbdd8ad",
+      "repository": "https://github.com/lapismd/lapis-desktop",
+      "packageName": "@lapismd/lapis-desktop",
+      "version": "0.1.0",
+      "sourcePath": "desktop-ai-composer.dark.webp"
+    },
+    {
+      "path": "media/desktop-ai-composer.light.webp",
+      "sha256": "6898119552a1955c880898eb04c7134dfd1e0f800867bb977b43e85f70d6dd54",
+      "storyId": "desktop-ai-conversation--send-and-complete",
+      "alt": "A sample conversation and its message composer in the Desktop AI panel.",
+      "theme": "light",
+      "viewport": {
+        "width": 1200,
+        "height": 800
+      },
+      "deviceScaleFactor": 2,
+      "themeSource": {
+        "repository": "https://github.com/lapismd/design-core",
+        "revision": "8f89fc79d7c9426ee9086aa9153d985b37ce6cd8",
+        "path": "src/shared/chat/markdown-composer/markdown-composer.css",
+        "sha256": "94413b484efc2b084aeed7144beafe87162a11c4eedfed809d332adf33f8eb56"
+      },
+      "revision": "6b8479ce947fc0eb12fc62edac68ad662fbdd8ad",
+      "repository": "https://github.com/lapismd/lapis-desktop",
+      "packageName": "@lapismd/lapis-desktop",
+      "version": "0.1.0",
+      "sourcePath": "desktop-ai-composer.light.webp"
+    },
+    {
       "path": "media/desktop-launcher.dark.webp",
       "sha256": "bbb7a793619b698db1bf93faa589c857b544ad81a2ed86572645af5ed36c07cd",
       "storyId": "desktop-website-media--launcher",
@@ -274,6 +388,40 @@
       "sourcePath": "desktop-launcher.light.webp"
     },
     {
+      "path": "media/desktop-terminal.dark.webp",
+      "sha256": "e1a831bc30aa91959841cf0bfb7f151e9bfc81971be242523c7ec1a9a5a04acf",
+      "storyId": "desktop-terminal--colored-output",
+      "alt": "The Desktop workspace with a terminal in its bottom panel.",
+      "theme": "dark",
+      "viewport": {
+        "width": 1200,
+        "height": 800
+      },
+      "deviceScaleFactor": 2,
+      "revision": "6b8479ce947fc0eb12fc62edac68ad662fbdd8ad",
+      "repository": "https://github.com/lapismd/lapis-desktop",
+      "packageName": "@lapismd/lapis-desktop",
+      "version": "0.1.0",
+      "sourcePath": "desktop-terminal.dark.webp"
+    },
+    {
+      "path": "media/desktop-terminal.light.webp",
+      "sha256": "68ee3fc708343dfc8384b253ab9d958d65b4e33dbf4090966a54587ca3d070d5",
+      "storyId": "desktop-terminal--colored-output",
+      "alt": "The Desktop workspace with a terminal in its bottom panel.",
+      "theme": "light",
+      "viewport": {
+        "width": 1200,
+        "height": 800
+      },
+      "deviceScaleFactor": 2,
+      "revision": "6b8479ce947fc0eb12fc62edac68ad662fbdd8ad",
+      "repository": "https://github.com/lapismd/lapis-desktop",
+      "packageName": "@lapismd/lapis-desktop",
+      "version": "0.1.0",
+      "sourcePath": "desktop-terminal.light.webp"
+    },
+    {
       "path": "media/desktop-workspace.dark.webp",
       "sha256": "141487f73c28f68c439d43412773f1985996fef702715a1231afdf8a7592cf4d",
       "storyId": "desktop-website-media--workspace",
@@ -306,6 +454,74 @@
       "packageName": "@lapismd/lapis-desktop",
       "version": "0.1.0",
       "sourcePath": "desktop-workspace.light.webp"
+    },
+    {
+      "path": "media/docs-reading-fixed.dark.webp",
+      "sha256": "773ca2f6c76b74be20400c37e8aecca9d2a3b92d688ba5abc2b3e4ace3aa14bc",
+      "storyId": "plugins-docs-registry-screenshots--reading",
+      "alt": "The Docs book navigation and a formatted document in Reading view.",
+      "theme": "dark",
+      "viewport": {
+        "width": 1200,
+        "height": 800
+      },
+      "deviceScaleFactor": 2,
+      "revision": "ac00142810e9acebd5039758f5f2bb43dc3e8e32",
+      "repository": "https://github.com/lapismd/lapis-plugin-docs",
+      "packageName": "@lapis-notes/lapis-plugin-docs",
+      "version": "0.3.0",
+      "sourcePath": "docs-reading-fixed.dark.webp"
+    },
+    {
+      "path": "media/docs-reading-fixed.light.webp",
+      "sha256": "1dbea0e0d62c72cea14fd455bad43f3e57cc8138e85fdd6ec1f5ae8dccfa105e",
+      "storyId": "plugins-docs-registry-screenshots--reading",
+      "alt": "The Docs book navigation and a formatted document in Reading view.",
+      "theme": "light",
+      "viewport": {
+        "width": 1200,
+        "height": 800
+      },
+      "deviceScaleFactor": 2,
+      "revision": "ac00142810e9acebd5039758f5f2bb43dc3e8e32",
+      "repository": "https://github.com/lapismd/lapis-plugin-docs",
+      "packageName": "@lapis-notes/lapis-plugin-docs",
+      "version": "0.3.0",
+      "sourcePath": "docs-reading-fixed.light.webp"
+    },
+    {
+      "path": "media/docx-embed.dark.webp",
+      "sha256": "cb70957bd4c4041a6018d96c8d5159f36463933bda55570e2cf9c47304cff7ba",
+      "storyId": "plugins-docx-registry-screenshots--embedded-note",
+      "alt": "A Word document displayed in a Lapis Markdown note.",
+      "theme": "dark",
+      "viewport": {
+        "width": 1200,
+        "height": 800
+      },
+      "deviceScaleFactor": 2,
+      "revision": "39e157d0138f5e317c9c173102326b39f7c1624a",
+      "repository": "https://github.com/lapismd/lapis-plugins",
+      "packageName": "@lapis-notes/docx",
+      "version": "0.2.3",
+      "sourcePath": "docx-embed.dark.webp"
+    },
+    {
+      "path": "media/docx-embed.light.webp",
+      "sha256": "2733970f01bb69136aa6d17f690ce96ba95f183bc6eca6d2a7163a864fb7498d",
+      "storyId": "plugins-docx-registry-screenshots--embedded-note",
+      "alt": "A Word document displayed in a Lapis Markdown note.",
+      "theme": "light",
+      "viewport": {
+        "width": 1200,
+        "height": 800
+      },
+      "deviceScaleFactor": 2,
+      "revision": "39e157d0138f5e317c9c173102326b39f7c1624a",
+      "repository": "https://github.com/lapismd/lapis-plugins",
+      "packageName": "@lapis-notes/docx",
+      "version": "0.2.3",
+      "sourcePath": "docx-embed.light.webp"
     },
     {
       "path": "media/graph-banner.dark.webp",
@@ -410,6 +626,40 @@
       "sha256": "e0bc2c9c2c70ac13baafdcbb47b5a7d7b7e3ed434d7e45899a009d20ab61a813"
     },
     {
+      "path": "media/history-no-explorer.dark.webp",
+      "sha256": "a358d5bb653920c22bc1846cf5ff2ab498fc31ed7657cbadcf4b71e0c220d78d",
+      "storyId": "plugins-history-registry-screenshots--overview",
+      "alt": "The History comparison and revision timeline with Explorer hidden.",
+      "theme": "dark",
+      "viewport": {
+        "width": 1200,
+        "height": 800
+      },
+      "deviceScaleFactor": 2,
+      "revision": "39e157d0138f5e317c9c173102326b39f7c1624a",
+      "repository": "https://github.com/lapismd/lapis-plugins",
+      "packageName": "@lapis-notes/history",
+      "version": "0.5.1",
+      "sourcePath": "history-no-explorer.dark.webp"
+    },
+    {
+      "path": "media/history-no-explorer.light.webp",
+      "sha256": "f09d8c3d962826fc00ca616eff9666ad21073a611af40fb40039505252b76ab3",
+      "storyId": "plugins-history-registry-screenshots--overview",
+      "alt": "The History comparison and revision timeline with Explorer hidden.",
+      "theme": "light",
+      "viewport": {
+        "width": 1200,
+        "height": 800
+      },
+      "deviceScaleFactor": 2,
+      "revision": "39e157d0138f5e317c9c173102326b39f7c1624a",
+      "repository": "https://github.com/lapismd/lapis-plugins",
+      "packageName": "@lapis-notes/history",
+      "version": "0.5.1",
+      "sourcePath": "history-no-explorer.light.webp"
+    },
+    {
       "path": "media/history-overview.dark.webp",
       "sourcePath": "packages/history/registry-assets/overview.dark.webp",
       "storyId": "plugins-history-registry-screenshots--compare",
@@ -476,6 +726,40 @@
       },
       "deviceScaleFactor": 2,
       "sha256": "694b75bf931fc2a179d4b7782510d598040dc10fbdb534388311d90a47446333"
+    },
+    {
+      "path": "media/markdown-lint-banner.dark.webp",
+      "sourcePath": "packages/markdown-lint/registry-assets/banner.dark.webp",
+      "storyId": "plugins-markdown-lint-registry-screenshots--overview",
+      "alt": "Lapis Markdown Lint showing real editor diagnostics and a populated Problems panel with both sidebars closed.",
+      "theme": "dark",
+      "revision": "39e157d0138f5e317c9c173102326b39f7c1624a",
+      "packageName": "@lapis-notes/markdown-lint",
+      "version": "0.1.5",
+      "repository": "https://github.com/lapismd/lapis-plugins",
+      "viewport": {
+        "width": 1200,
+        "height": 800
+      },
+      "deviceScaleFactor": 2,
+      "sha256": "9f91c9fcca5039aa837c70182e7734fa1e75340c2545db5dfe8298efa5db902f"
+    },
+    {
+      "path": "media/markdown-lint-banner.light.webp",
+      "sourcePath": "packages/markdown-lint/registry-assets/banner.light.webp",
+      "storyId": "plugins-markdown-lint-registry-screenshots--overview",
+      "alt": "Lapis Markdown Lint showing real editor diagnostics and a populated Problems panel with both sidebars closed.",
+      "theme": "light",
+      "revision": "39e157d0138f5e317c9c173102326b39f7c1624a",
+      "packageName": "@lapis-notes/markdown-lint",
+      "version": "0.1.5",
+      "repository": "https://github.com/lapismd/lapis-plugins",
+      "viewport": {
+        "width": 1200,
+        "height": 800
+      },
+      "deviceScaleFactor": 2,
+      "sha256": "b5e7414ed822071a632fa7ae9388004c4b6d5c2904677f2a46606eae9c87da07"
     },
     {
       "path": "media/markdown-overview.dark.webp",
@@ -750,6 +1034,74 @@
       "sha256": "68e5f5f5769f47dbf0e90f1be949e5e183e7e09d34d17b324f0d8cb0a3337ae5"
     },
     {
+      "path": "media/source-editor-banner.dark.webp",
+      "sourcePath": "packages/source-editor/registry-assets/banner.dark.webp",
+      "storyId": "plugins-source-editor-registry-screenshots--overview",
+      "alt": "Lapis Source Editor showing a populated JSON document in the complete shell with both sidebars closed.",
+      "theme": "dark",
+      "revision": "39e157d0138f5e317c9c173102326b39f7c1624a",
+      "packageName": "@lapis-notes/source-editor",
+      "version": "0.1.16",
+      "repository": "https://github.com/lapismd/lapis-plugins",
+      "viewport": {
+        "width": 1200,
+        "height": 800
+      },
+      "deviceScaleFactor": 2,
+      "sha256": "0efda4de8238a28c56300a1252c883f46e39d3737ea39b833f49f217e0e166b4"
+    },
+    {
+      "path": "media/source-editor-banner.light.webp",
+      "sourcePath": "packages/source-editor/registry-assets/banner.light.webp",
+      "storyId": "plugins-source-editor-registry-screenshots--overview",
+      "alt": "Lapis Source Editor showing a populated JSON document in the complete shell with both sidebars closed.",
+      "theme": "light",
+      "revision": "39e157d0138f5e317c9c173102326b39f7c1624a",
+      "packageName": "@lapis-notes/source-editor",
+      "version": "0.1.16",
+      "repository": "https://github.com/lapismd/lapis-plugins",
+      "viewport": {
+        "width": 1200,
+        "height": 800
+      },
+      "deviceScaleFactor": 2,
+      "sha256": "37db8dca2d60a45f5e88de68d0b1acd54256717caeb2ef302b9ca127fd3e4398"
+    },
+    {
+      "path": "media/spellcheck-banner.dark.webp",
+      "sourcePath": "packages/spellcheck/registry-assets/banner.dark.webp",
+      "storyId": "plugins-spell-check-registry-screenshots--overview",
+      "alt": "Lapis Spell Check showing Harper errors and a populated Problems panel with both sidebars closed.",
+      "theme": "dark",
+      "revision": "39e157d0138f5e317c9c173102326b39f7c1624a",
+      "packageName": "@lapis-notes/spellcheck",
+      "version": "0.1.6",
+      "repository": "https://github.com/lapismd/lapis-plugins",
+      "viewport": {
+        "width": 1200,
+        "height": 800
+      },
+      "deviceScaleFactor": 2,
+      "sha256": "d9c5dcb193635a67d0e9b3e4a8669cefed83e7d852dccfc4d8651940c9f4b47e"
+    },
+    {
+      "path": "media/spellcheck-banner.light.webp",
+      "sourcePath": "packages/spellcheck/registry-assets/banner.light.webp",
+      "storyId": "plugins-spell-check-registry-screenshots--overview",
+      "alt": "Lapis Spell Check showing Harper errors and a populated Problems panel with both sidebars closed.",
+      "theme": "light",
+      "revision": "39e157d0138f5e317c9c173102326b39f7c1624a",
+      "packageName": "@lapis-notes/spellcheck",
+      "version": "0.1.6",
+      "repository": "https://github.com/lapismd/lapis-plugins",
+      "viewport": {
+        "width": 1200,
+        "height": 800
+      },
+      "deviceScaleFactor": 2,
+      "sha256": "6e1617d7be7b2a228dfc7d32a1c74bfd49f94982d35645952ec6784ba4bf5067"
+    },
+    {
       "path": "media/tasks-planner.dark.webp",
       "theme": "dark",
       "alt": "Tasks daily planner in the real Lapis workspace with Explorer, project lists, a calendar and populated task rows.",
@@ -782,6 +1134,74 @@
       "packageName": "@lapis-notes/lapis-plugin-tasks",
       "version": "0.3.0",
       "sourcePath": "registry-assets/banner.light.webp"
+    },
+    {
+      "path": "media/transcripts-banner.dark.webp",
+      "sourcePath": "packages/transcripts/registry-assets/banner.dark.webp",
+      "storyId": "plugins-transcripts-registry-screenshots--overview",
+      "alt": "Lapis Transcripts showing a spoken Markdown note with both sidebars closed, speaker turns, a comment, and playback controls.",
+      "theme": "dark",
+      "revision": "39e157d0138f5e317c9c173102326b39f7c1624a",
+      "packageName": "@lapis-notes/transcripts",
+      "version": "0.2.13",
+      "repository": "https://github.com/lapismd/lapis-plugins",
+      "viewport": {
+        "width": 1200,
+        "height": 800
+      },
+      "deviceScaleFactor": 2,
+      "sha256": "f8fb2d652c971e2d09064bc4e80feff9fde7f320dc3c0f37f57f8997409c7199"
+    },
+    {
+      "path": "media/transcripts-banner.light.webp",
+      "sourcePath": "packages/transcripts/registry-assets/banner.light.webp",
+      "storyId": "plugins-transcripts-registry-screenshots--overview",
+      "alt": "Lapis Transcripts showing a spoken Markdown note with both sidebars closed, speaker turns, a comment, and playback controls.",
+      "theme": "light",
+      "revision": "39e157d0138f5e317c9c173102326b39f7c1624a",
+      "packageName": "@lapis-notes/transcripts",
+      "version": "0.2.13",
+      "repository": "https://github.com/lapismd/lapis-plugins",
+      "viewport": {
+        "width": 1200,
+        "height": 800
+      },
+      "deviceScaleFactor": 2,
+      "sha256": "185b5c8e2040cb27560b1ff13c6e981147365854f01e32d2d83396ead1757003"
+    },
+    {
+      "path": "media/wordcount-banner.dark.webp",
+      "sourcePath": "packages/wordcount/registry-assets/banner.dark.webp",
+      "storyId": "plugins-word-count-registry-screenshots--overview",
+      "alt": "Lapis Word Count showing a simple Markdown document and populated status bar in the complete shell with both sidebars closed.",
+      "theme": "dark",
+      "revision": "39e157d0138f5e317c9c173102326b39f7c1624a",
+      "packageName": "@lapis-notes/wordcount",
+      "version": "0.1.5",
+      "repository": "https://github.com/lapismd/lapis-plugins",
+      "viewport": {
+        "width": 1200,
+        "height": 800
+      },
+      "deviceScaleFactor": 2,
+      "sha256": "b20204ac04f2836d9f1f4b2f7a9607943b1c5690060e3be09ca6015d05613ee8"
+    },
+    {
+      "path": "media/wordcount-banner.light.webp",
+      "sourcePath": "packages/wordcount/registry-assets/banner.light.webp",
+      "storyId": "plugins-word-count-registry-screenshots--overview",
+      "alt": "Lapis Word Count showing a simple Markdown document and populated status bar in the complete shell with both sidebars closed.",
+      "theme": "light",
+      "revision": "39e157d0138f5e317c9c173102326b39f7c1624a",
+      "packageName": "@lapis-notes/wordcount",
+      "version": "0.1.5",
+      "repository": "https://github.com/lapismd/lapis-plugins",
+      "viewport": {
+        "width": 1200,
+        "height": 800
+      },
+      "deviceScaleFactor": 2,
+      "sha256": "0d0651a563c4b2d6bd50e6c298b79e8183ee148768e9825247aa68490f2cdb4a"
     }
   ]
 }

@@ -49,6 +49,31 @@ for (const page of pages) {
     }
   }
 }
+const { plugins } = JSON.parse(
+  await readFile("snapshots/plugins.json", "utf8"),
+);
+for (const plugin of plugins) {
+  const $ = cache.get(`${plugin.guide.slice(1)}index.html`);
+  if (plugin.publishGuide === false) {
+    if ($) failures.push(`Unpublished guide was built: ${plugin.guide}`);
+    continue;
+  }
+  const figure = $?.(`[data-plugin-screenshot="${plugin.id}"]`);
+  const captures = figure?.find("img");
+  if (figure?.length !== 1 || captures?.length !== 2) {
+    failures.push(`${plugin.guide}: expected one screenshot in both themes`);
+    continue;
+  }
+  for (const theme of ["light", "dark"]) {
+    const capture = captures.filter(`[data-product-theme="${theme}"]`);
+    if (
+      capture.length !== 1 ||
+      capture.attr("src") !== `/media/${plugin.screenshot}.${theme}.webp` ||
+      !capture.attr("alt")?.trim()
+    )
+      failures.push(`${plugin.guide}: invalid ${theme} screenshot`);
+  }
+}
 const legacy = JSON.parse(
   await readFile("snapshots/legacy-routes.json", "utf8"),
 );

@@ -342,3 +342,40 @@ Review the map before the next site visit.
 
 > [!tip] Keep the team in the loop
 > Add the survey date to your daily note.
+
+<!-- example:callout-titles -->
+
+> [!TIP] Review the map before leaving
+> Check that the **north path** is open.
+
+> [!warning] Fieldwork starts at 08:00
+
+<!-- example:nested-callouts -->
+
+> [!question] Which route should we take?
+>
+> The team needs to choose between two options.
+>
+> > [!todo] Compare the routes
+> >
+> > - Check for road closures.
+> > - Estimate travel time.
+> >
+> > > [!example] Record the decision
+> > >
+> > > ```text
+> > > route: north
+> > > reviewed: true
+> > > ```
+
+<!-- example:callout-embed -->
+
+> [!info] Keep the brief with these notes
+> See [[Project Brief|the project brief]] for background.
+>
+> ![[Project Brief#Summary]]
+
+<!-- example:custom-callout -->
+
+> [!decision] Use the north path
+> We can reach the site without crossing the main road.

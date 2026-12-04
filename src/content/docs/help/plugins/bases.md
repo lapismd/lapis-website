@@ -8,8 +8,6 @@ of the vault.
 
 Check your app’s plugin settings to see whether Bases is available. [Plugin source](https://github.com/lapismd/lapis-plugins/tree/main/packages/bases)
 
-<figure class="product-media"><img src="/media/bases-banner.light.webp" data-product-theme="light" alt="Bases cover cards with project artwork and note properties in Lapis Notes." loading="lazy" width="2400" height="1600" /><img src="/media/bases-banner.dark.webp" data-product-theme="dark" alt="Bases cover cards with project artwork and note properties in Lapis Notes." loading="lazy" width="2400" height="1600" /></figure>
-
 ## What Bases does
 
 Bases reads file fields, frontmatter properties, and formulas from a base

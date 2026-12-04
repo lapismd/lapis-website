@@ -12,23 +12,52 @@ Each example shows how the callout looks in Reading view. Open **Markdown source
 
 ## Block callouts
 
-Start a blockquote with a marker such as `> [!note]`. Add a title after the
-marker to replace the default title. Add `+` to start expanded or `-` to start
-collapsed. Try opening and closing the examples below.
+Start a blockquote with a marker such as `> [!note]`. Continue with `>` on
+each line that belongs to the callout. The marker sets the style and the
+default title. Type names are case-insensitive, so `[!TIP]` and `[!tip]`
+select the same style.
+
+In Source or Live Preview, type `/callout` and choose **Callout** to insert a
+note template when slash commands are enabled. Replace the text inside
+`[!note]` to change the type. To wrap existing text by hand, put the type
+marker on the first quoted line and prefix the other lines with `>`.
+
+### Titles and title-only callouts
+
+Write your title after the marker. Leave off the body if all you need is a
+short notice.
+
+<MarkdownExample name="callout-titles" feature="interactive" />
+
+### Foldable callouts
+
+Put the sign directly after the closing bracket. Use `[!tip]+` to start
+expanded or `[!info]-` to start collapsed. Without a sign, the body stays
+open. Select the title to toggle a foldable callout, or focus it and press
+Enter or Space.
 
 <MarkdownExample name="folding-callouts" feature="interactive" />
 
-Use callouts for content that should break the reading rhythm on purpose:
+### Content and nesting
 
-- Warnings and irreversible actions
-- Tips and reminders
-- Important context inside long reference notes
+Callouts can hold emphasis, lists, code blocks, links and embeds. Use a line
+containing only `>` to separate paragraphs or blocks inside a callout. For a
+callout inside another callout, add one more `>` to the inner lines. Keep the
+outer quote prefix on blank lines that belong to it.
 
-Callouts can contain nested lists, code blocks, and other block content.
+<MarkdownExample name="nested-callouts" feature="interactive" />
+
+The example below uses a sample note to show how an embed appears inside a callout. Use an existing note or attachment from your
+vault when you copy the example.
+
+<span id="vault-example"></span>
+
+<MarkdownExample name="callout-embed" feature="vault" />
 
 ### Supported callout types
 
-Mira has 13 built-in block callout styles. Aliases share their style.
+Lapis provides 13 built-in block callout types. Use an alias when it better
+matches the wording in your note. It uses the same style as the main type.
 
 | Type       | Aliases                |
 | ---------- | ---------------------- |
@@ -48,7 +77,17 @@ Mira has 13 built-in block callout styles. Aliases share their style.
 
 <MarkdownExample name="callout-types" feature="interactive" />
 
-Unknown types use a generic icon unless an installed extension supplies a style.
+### Custom types
+
+You can use your own type name, such as `[!decision]`. It keeps its name and
+uses the default colour and a generic information icon. Use letters, numbers,
+hyphens or underscores in the name.
+
+<MarkdownExample name="custom-callout" feature="interactive" />
+
+In Lapis, installed Markdown extensions can provide custom renderers, styling,
+and list callout markers. See the [Markdown extension API](/developers/api-reference/class-docs/plugin/#registermarkdownextension)
+if you are building one.
 
 ### Directive callouts
 
@@ -58,11 +97,19 @@ the default rendering.
 
 ## List callouts
 
-Add a marker after the list bullet, with a space on either side. These are the seven default markers:
+Use a list callout to highlight one bullet without turning it into a
+separate block. Add a marker after the list bullet, with a space on either
+side. These are the seven default markers.
 
 <MarkdownExample name="list-callouts" feature="interactive" />
 
-Installed extensions can add, replace, or disable list-callout markers.
+In Live Preview, select the icon on an existing list callout to change its
+marker or choose **No highlight**. You can also edit the marker in Source.
+Installed extensions can add, replace, or disable markers.
+
+For checkboxes and task states, use [checklist markers](/help/editing/tables-and-checklists/#checklists)
+such as `- [ ]` or `- [/]`. A list callout highlights an item without adding a
+checkbox.
 
 ## When to use them
 

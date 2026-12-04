@@ -88,8 +88,10 @@ and upgrades. Developer docs MUST describe Rust service availability by host
 and how plugins discover admitted operations.
 
 The authored plugin inventory MUST cover every plugin in the reviewed public
-catalog and source manifests with a dedicated guide or explanatory status page,
-an overview link and navigation. Catalog versions, source revisions and raw
+catalog and source manifests. Public guides MUST have an overview link,
+navigation and a source-owned screenshot in both themes. Guides explicitly
+withheld for unpublished plugins MUST stay out of the built site. The AI guide
+MUST show Desktop AI. Catalog versions, source revisions and raw
 metadata checksums MUST remain distinct. Private previews and parked packages
 MUST NOT be presented as generally available installs. Coverage checks MUST run
 offline during ordinary website validation. Retired shared `@lapis-notes/ai`
@@ -106,7 +108,8 @@ The Markdown guides MUST pair copyable syntax with representative reading-mode
 output for standard formatting and Lapis extensions. Examples MUST use the same
 source for the snippet and the rendering, support both site themes, and require
 no access to a visitor's vault. Distinguish built-in Markdown from settings and
-plugin-dependent behavior.
+plugin-dependent behavior. The callout guide MUST show custom and title-only
+callouts, both initial fold states, nested blocks, and list callouts.
 
 ## Ownership
 

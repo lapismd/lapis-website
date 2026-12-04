@@ -79,10 +79,45 @@ test("Markdown Help previews the full checklist and callout catalogs", async ({
   await expect(
     page.locator('[data-example="list-callouts"] .lc-list-callout'),
   ).toHaveCount(7);
-  const disclosure = page.getByRole("button", { name: "Collapsed by default" });
+  const folding = page.locator('[data-example="folding-callouts"]');
+  await folding.scrollIntoViewIfNeeded();
+  await expect(
+    folding.getByRole("button", { name: "Expanded by default" }),
+  ).toHaveAttribute("aria-expanded", "true");
+  const disclosure = folding.getByRole("button", {
+    name: "Collapsed by default",
+  });
   await expect(disclosure).toHaveAttribute("aria-expanded", "false");
   await disclosure.press("Enter");
   await expect(disclosure).toHaveAttribute("aria-expanded", "true");
+
+  const titles = page.locator('[data-example="callout-titles"]');
+  await titles.scrollIntoViewIfNeeded();
+  await expect(
+    titles.getByRole("note", { name: "Review the map before leaving" }),
+  ).toBeVisible();
+  await expect(
+    titles
+      .getByRole("note", { name: "Fieldwork starts at 08:00" })
+      .locator(".callout-content"),
+  ).not.toBeVisible();
+  const nested = page.locator('[data-example="nested-callouts"]');
+  await nested.scrollIntoViewIfNeeded();
+  await expect(
+    nested.locator(
+      '[data-callout="question"] [data-callout="todo"] [data-callout="example"]',
+    ),
+  ).toContainText("route: north");
+  const custom = page.locator('[data-example="custom-callout"]');
+  await custom.scrollIntoViewIfNeeded();
+  await expect(
+    custom.getByRole("note", { name: "Use the north path" }),
+  ).toHaveAttribute("data-callout", "decision");
+  const embedded = page.locator('[data-example="callout-embed"]');
+  await embedded.scrollIntoViewIfNeeded();
+  await expect(embedded.locator(".callout-content .mira-embed")).toContainText(
+    "Agree on the scope",
+  );
 
   for (const theme of ["light", "dark"]) {
     await setTheme(page, theme);
@@ -167,4 +202,22 @@ test("Markdown Help shows table spans, note properties, and vault embeds", async
     }),
   ).toHaveCount(2);
   await expect(embeds.locator('img[src="/favicon.svg"]')).toHaveCount(2);
+});
+
+test("Markdown Help keeps ordered numbers and unordered bullets visible", async ({
+  page,
+}) => {
+  await page.goto("/help/editing/basic-formatting/");
+  for (const theme of ["light", "dark"]) {
+    await setTheme(page, theme);
+    for (const [selector, marker] of [
+      ['[data-example="ordered"] ol > li', "decimal"],
+      ['[data-example="unordered"] ul > li', "disc"],
+      ['[data-example="unordered"] ul ul > li', "circle"],
+    ]) {
+      const item = page.locator(selector).first();
+      await expect(item).toHaveCSS("display", "list-item");
+      await expect(item).toHaveCSS("list-style-type", marker);
+    }
+  }
 });

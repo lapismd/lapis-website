@@ -94,6 +94,18 @@ const source = parts[index + 1].trim();
   .markdown-example__preview :global(.mira-callout__title-inner) {
     color: var(--lapis-ink);
   }
+  .markdown-example__preview
+    :global(
+      ul > li:not(.rendered-list-item, .task-list-item, .lc-list-callout)
+    ) {
+    list-style-type: disc;
+  }
+  .markdown-example__preview
+    :global(
+      ul ul > li:not(.rendered-list-item, .task-list-item, .lc-list-callout)
+    ) {
+    list-style-type: circle;
+  }
   .markdown-example__source {
     padding: 0.55rem 0.9rem;
     border-top: 1px solid var(--lapis-hairline);

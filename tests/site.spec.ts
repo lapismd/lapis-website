@@ -669,7 +669,7 @@ for (const width of [375, 1440]) {
       if (width < 800) await menu.click();
     }
     const content = page.locator(".sl-markdown-content");
-    await expect(content).toContainText("27 known plugins");
+    await expect(content).toContainText("23 plugin guides");
     const activeRows = content.locator("table tbody tr");
     await expect(activeRows).toHaveCount(19);
     await expect(
@@ -708,13 +708,16 @@ for (const width of [375, 1440]) {
         ),
       ).toBe(true);
     }
-    await page.goto("/help/plugins/nostr-sync/");
-    await expect(page.locator(".sl-markdown-content")).toContainText(
-      "disabled by default",
-    );
-    await expect(
-      page.locator('.sl-markdown-content a[href*="lapis-plugin-nostr-sync"]'),
-    ).toHaveCount(0);
+    for (const slug of [
+      "nostr-sync",
+      "cv-roles",
+      "community-status",
+      "legacy-sync",
+    ]) {
+      await expect(
+        page.locator(`a[href="/help/plugins/${slug}/"]`),
+      ).toHaveCount(0);
+    }
     await page.goto("/help/plugins/bases/");
     for (const theme of ["light", "dark"]) {
       await selectTheme(theme);
@@ -790,4 +793,31 @@ test("plugin publishing and API pages address developers directly", async ({
     /github\.com\/lapismd\/lapis-notes\/tree\/[a-f0-9]{40}$/,
   );
   await expect(article).not.toContainText("unverified line locations");
+});
+
+test("First-party guides display light and dark screenshots", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1099, height: 989 });
+  for (const [route, id] of [
+    ["csv", "lapis-csv"],
+    ["ai", "ai"],
+    ["docs", "docs"],
+  ]) {
+    await page.goto(`/help/plugins/${route}/`);
+    const figure = page.locator(`[data-plugin-screenshot="${id}"]`);
+    await expect(figure).toBeVisible();
+    for (const theme of ["light", "dark"]) {
+      await setTheme(page, theme);
+      const image = figure.locator("img:visible");
+      await expect(image).toHaveAttribute("data-product-theme", theme);
+      await expect(image).toHaveAttribute("alt", /\S/);
+      expect(
+        await image.evaluate(async (element: HTMLImageElement) => {
+          await element.decode();
+          return [element.naturalWidth, element.naturalHeight];
+        }),
+      ).toEqual([2400, 1600]);
+    }
+  }
 });

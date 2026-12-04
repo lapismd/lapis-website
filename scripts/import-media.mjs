@@ -53,6 +53,15 @@ if (args[0] === "--registry") {
     "slides",
     "community",
     "history",
+    "bookmarks",
+    "csv",
+    "docx",
+    "markdown-lint",
+    "source-editor",
+    "spellcheck",
+    "sync",
+    "transcripts",
+    "wordcount",
   ];
   if (args[3]) assert.ok(plugins.includes(args[3]), "Unknown plugin selection");
   for (const plugin of args[3] ? [args[3]] : plugins) {

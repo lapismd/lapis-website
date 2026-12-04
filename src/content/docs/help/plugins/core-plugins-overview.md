@@ -5,7 +5,7 @@ description: Find official Lapis plugins and check which ones your app supports.
 
 First-party plugins are independently versioned. Your Desktop or web build determines which are bundled, installed and enabled. Review the installed plugin list in Settings before following a guide.
 
-This guide covers **27 known plugins** as of 3 December 2026, including previews and retired packages. Find current releases in the [Lapis plugin registry](https://registry.lapis.md/).
+This guide covers **23 plugin guides**, including the AI features supplied by Desktop. Find current releases in the [Lapis plugin registry](https://registry.lapis.md/).
 
 ## Shared default profile
 
@@ -43,18 +43,6 @@ Check whether your app includes or supports installing these plugins.
 
 - [Docs](/help/plugins/docs/): vault-native documents, books, cards and spaced review.
 - [Terminal](/help/plugins/terminal/): interactive shell sessions through an admitted host service. A browser cannot supply native process access on its own.
-
-## Source previews
-
-Public package or catalog installation was not confirmed for these previews. Use them only in a host that explicitly provides them.
-
-- [CV Roles](/help/plugins/cv-roles/): role records, CVs and applications.
-- [Nostr Sync](/help/plugins/nostr-sync/): experimental encrypted vault synchronization and its own history, disabled by default.
-
-## Unavailable packages
-
-- [Community package status](/help/plugins/community-status/): an unavailable package. The app’s community plugin browser has its own installation workflow.
-- [Legacy Sync status](/help/plugins/legacy-sync/): the unavailable Sync package with ID `sync`.
 
 ## Get support
 
