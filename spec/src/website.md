@@ -22,8 +22,8 @@ separate article sections.
 Documentation MUST show the graph and contents beside the article when the
 viewport has room, and keep the compact contents menu on narrower screens.
 The article and right rail MUST start at the same compact top inset.
-The graph MUST reserve its layout while loading and initially fit and center
-the entire cluster before revealing it. The reveal MUST honor reduced motion.
+The graph MUST reserve its layout while loading and ease the nodes into a
+fitted, centered layout. Reduced motion MUST reveal the settled layout.
 The graph MUST show legible labels
 where they fit and give the hovered and current nodes priority.
 Developer navigation groups MUST start collapsed unless they contain the

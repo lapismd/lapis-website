@@ -296,16 +296,62 @@ for (const [route, width] of [
       await route.continue();
     });
     const panel = page.locator(".docs-graph-panel");
+    const graph = panel.locator("graph-component");
+    const canvas = graph.locator("canvas");
     try {
       await page.goto(route);
       await expect(panel).toBeVisible();
-      await expect(panel.locator("canvas")).toHaveCSS("opacity", "0");
+      await expect(canvas).toHaveCSS("opacity", "0");
+      await graph.evaluate((element) => {
+        const graph = element as HTMLElement & {
+          renderer: { app: { stage: { scale: { x: number } } } };
+          simulator: { nodes: { x: number; y: number }[] };
+        };
+        const canvas = graph.querySelector("canvas")!;
+        const measureSpread = () => {
+          const xs = graph.simulator.nodes.map(({ x }) => x);
+          const ys = graph.simulator.nodes.map(({ y }) => y);
+          return (
+            Math.hypot(
+              Math.max(...xs) - Math.min(...xs),
+              Math.max(...ys) - Math.min(...ys),
+            ) * graph.renderer.app.stage.scale.x
+          );
+        };
+        // Sample the first visible frame before Playwright's polling picks it up.
+        let initialSpread: number | undefined;
+        const observer = new MutationObserver(() => {
+          if (!canvas.hasAttribute("data-graph-ready")) return;
+          const entering = canvas.hasAttribute("data-graph-entering");
+          if (initialSpread === undefined) {
+            initialSpread = measureSpread();
+            canvas.dataset.testEntered = String(entering);
+          }
+          if (entering) return;
+          canvas.dataset.testSpreadRatio = String(
+            measureSpread() / initialSpread,
+          );
+          observer.disconnect();
+        });
+        observer.observe(canvas, {
+          attributeFilter: ["data-graph-ready", "data-graph-entering"],
+        });
+      });
     } finally {
       releaseSitemap();
     }
 
-    const graph = panel.locator("graph-component");
-    await expect(graph.locator("canvas")).toHaveCSS("opacity", "1");
+    await expect(canvas).toHaveAttribute(
+      "data-test-entered",
+      String(!reducedMotion),
+    );
+    await expect(canvas).toHaveAttribute("data-test-spread-ratio", /.+/);
+    const spreadRatio = Number(
+      await canvas.getAttribute("data-test-spread-ratio"),
+    );
+    if (reducedMotion) expect(spreadRatio).toBe(1);
+    else expect(spreadRatio).toBeGreaterThan(1.15);
+    await expect(canvas).toHaveCSS("opacity", "1");
     await expect(graph.locator("canvas")).toHaveCSS(
       "transition-duration",
       reducedMotion ? "0s" : "0.18s",

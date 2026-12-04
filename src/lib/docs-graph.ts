@@ -49,11 +49,35 @@ function overlaps(a: Box, b: Box) {
   );
 }
 
+function nodeBounds(nodes: GraphNode[]): Box {
+  const bounds = {
+    left: Infinity,
+    right: -Infinity,
+    top: Infinity,
+    bottom: -Infinity,
+  };
+  for (const node of nodes) {
+    bounds.left = Math.min(bounds.left, node.x - node.fullRadius);
+    bounds.right = Math.max(bounds.right, node.x + node.fullRadius);
+    bounds.top = Math.min(bounds.top, node.y - node.fullRadius);
+    bounds.bottom = Math.max(bounds.bottom, node.y + node.fullRadius);
+  }
+  return bounds;
+}
+
 export function frameDocsGraph(graph: DocsGraph, container: HTMLElement) {
   const app = graph.renderer?.app;
   const canvas = container.querySelector("canvas");
   if (!app || !canvas) return;
   let layoutPrepared = false;
+  let entrance:
+    | {
+        nodes: GraphNode[];
+        positions: { x: number; y: number }[];
+        bounds: Box;
+        startedAt: number;
+      }
+    | undefined;
 
   function update() {
     if (!graph.isConnected) {
@@ -67,26 +91,43 @@ export function frameDocsGraph(graph: DocsGraph, container: HTMLElement) {
     if (!simulator || !nodes?.length || !width || !height) return;
 
     if (!layoutPrepared) {
-      // Settle the initial layout offscreen. Dragging can restart the simulation.
+      // Settle the target layout first. Dragging can restart the simulation.
       simulator.simulation.tick(180).stop();
       simulator.requestRender = true;
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        entrance = {
+          nodes,
+          positions: nodes.map(({ x, y }) => ({ x, y })),
+          bounds: nodeBounds(nodes),
+          startedAt: performance.now(),
+        };
+      }
       layoutPrepared = true;
     } else if (!canvas!.hasAttribute("data-graph-ready")) {
       canvas!.setAttribute("data-graph-ready", "");
     }
 
+    if (entrance?.nodes !== nodes) entrance = undefined;
+    const { left, right, top, bottom } = entrance?.bounds ?? nodeBounds(nodes);
+    const centerX = (left + right) / 2;
+    const centerY = (top + bottom) / 2;
+    if (entrance) {
+      const elapsed = performance.now() - entrance.startedAt;
+      const progress = simulator.userZoomed ? 1 : Math.min(elapsed / 1100, 1);
+      const eased = progress * progress * (3 - 2 * progress);
+      const spread = 0.55 + 0.45 * eased;
+      for (const [index, node] of nodes.entries()) {
+        const target = entrance.positions[index];
+        node.x = centerX + (target.x - centerX) * spread;
+        node.y = centerY + (target.y - centerY) * spread;
+      }
+      simulator.requestRender = true;
+      if (progress === 1) entrance = undefined;
+    }
+    canvas!.toggleAttribute("data-graph-entering", Boolean(entrance));
+
     const current = simulator.currentNode;
     if (!simulator.userZoomed) {
-      let left = Infinity;
-      let right = -Infinity;
-      let top = Infinity;
-      let bottom = -Infinity;
-      for (const node of nodes) {
-        left = Math.min(left, node.x - node.fullRadius);
-        right = Math.max(right, node.x + node.fullRadius);
-        top = Math.min(top, node.y - node.fullRadius);
-        bottom = Math.max(bottom, node.y + node.fullRadius);
-      }
       const padding = 24;
       const fit = Math.min(
         Math.max(1, width - 2 * padding) / Math.max(1, right - left),
@@ -107,8 +148,8 @@ export function frameDocsGraph(graph: DocsGraph, container: HTMLElement) {
       }
       // Offset the native current-node anchor by the cluster's midpoint.
       const zoom = scale * scale;
-      const offsetX = ((current?.x ?? 0) - (left + right) / 2) * zoom;
-      const offsetY = ((current?.y ?? 0) - (top + bottom) / 2) * zoom;
+      const offsetX = ((current?.x ?? 0) - centerX) * zoom;
+      const offsetY = ((current?.y ?? 0) - centerY) * zoom;
       const transform = simulator.zoomTransform;
       const deltaX = offsetX - transform.x;
       const deltaY = offsetY - transform.y;
@@ -120,6 +161,11 @@ export function frameDocsGraph(graph: DocsGraph, container: HTMLElement) {
         graph.renderer?.resetZoom(simulator.zoomTransform);
         simulator.updateTransform(true);
       }
+    }
+
+    if (entrance) {
+      for (const node of nodes) if (node.label) node.label.alpha = 0;
+      return;
     }
 
     const stage = app!.stage;
