@@ -1,6 +1,39 @@
 import { test, expect } from "@playwright/test";
 import { setTheme } from "./theme";
 
+test("developer docs link to generated plain-text documentation", async ({
+  page,
+  request,
+}) => {
+  await page.goto("/developers/");
+  await expect(
+    page.getByRole("link", { name: "llms.txt index" }),
+  ).toHaveAttribute("href", "/llms.txt");
+
+  const response = await request.get("/llms.txt");
+  expect(response.ok()).toBe(true);
+  expect(response.headers()["content-type"]).toContain("text/plain");
+  const index = await response.text();
+  expect(index).toMatch(/^# Lapis Notes/m);
+  for (const route of [
+    "/developers/getting-started/first-plugin/",
+    "/developers/getting-started/plugin-checklist/",
+    "/developers/host-services/rust/",
+    "/developers/api-reference/",
+  ]) {
+    expect(index).toContain(`https://lapis.md${route}`);
+  }
+
+  for (const name of ["llms-small.txt", "llms-full.txt"]) {
+    expect(index).toContain(`https://lapis.md/${name}`);
+    const bundle = await request.get(`/${name}`);
+    expect(bundle.ok()).toBe(true);
+    const text = await bundle.text();
+    expect(text).toContain("# Build your first plugin");
+    expect(text).toContain("CountMarkdownNotesPlugin");
+  }
+});
+
 test("API source links use the reviewed public commit", async ({ page }) => {
   await page.goto("/developers/api-reference/class-docs/notificationmanager/");
   const links = page.locator(
@@ -506,7 +539,7 @@ for (const [route, width] of [
 test("default docs theme, search and graph interactions", async ({ page }) => {
   await page.setViewportSize({ width: 1600, height: 1000 });
   await page.goto("/help/");
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   const graph = page.locator(".docs-graph-panel graph-component");
   await expect(graph).toBeVisible();
   await expect(graph.locator("canvas,svg").first()).toBeVisible();

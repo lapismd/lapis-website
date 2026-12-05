@@ -12,6 +12,10 @@ Build plugins that add commands, settings, views, and editor features to Lapis. 
 3. Follow the [plugin lifecycle](/developers/getting-started/plugin-lifecycle/) for registrations, subscriptions and teardown.
 4. Use the [plugin implementation checklist](/developers/getting-started/plugin-checklist/) to turn a feature request into a tested plugin.
 
+## Documentation for AI tools
+
+Point your coding agent to the [llms.txt index](/llms.txt) for links to the plugin starter, implementation checklist and API guides. Use the [full documentation in plain text](/llms-full.txt) to read the Help and Developer pages together.
+
 ## Host services
 
 Open the [host service directory](/developers/host-services/rust/) to choose an API, check availability and follow a TypeScript example. It covers portable vault and search APIs, native Tasks and History, operation discovery, native service calls, credentials, sync, background jobs, AI tools and terminal integration.

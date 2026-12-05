@@ -3,8 +3,20 @@ import mdx from "@astrojs/mdx";
 import svelte from "@astrojs/svelte";
 import starlight from "@astrojs/starlight";
 import tailwindcss from "@tailwindcss/vite";
+import starlightLlmsTxt from "starlight-llms-txt";
 import starlightSidebarTopics from "starlight-sidebar-topics";
 import starlightSiteGraph from "starlight-site-graph";
+
+const site = "https://lapis.md";
+const pluginGuides = [
+  ["Build your first plugin", "developers/getting-started/first-plugin"],
+  [
+    "Plugin implementation checklist",
+    "developers/getting-started/plugin-checklist",
+  ],
+  ["Host services overview", "developers/host-services/rust"],
+  ["TypeScript API reference", "developers/api-reference"],
+];
 
 const docsGraphVisibilityPaths = [
   "!developers/api-reference",
@@ -243,7 +255,7 @@ const developersSidebar = [
 ];
 
 export default defineConfig({
-  site: "https://lapis.md",
+  site,
   trailingSlash: "always",
   integrations: [
     starlight({
@@ -287,6 +299,22 @@ export default defineConfig({
         },
       ],
       plugins: [
+        starlightLlmsTxt({
+          // The text exporter does not render the Svelte components in Help MDX.
+          rawContent: true,
+          description:
+            "Official Help and plugin developer documentation for Lapis Notes.",
+          details: [
+            "For plugin development, start with these guides:",
+            ...pluginGuides.map(
+              ([label, id]) => `- [${label}](${new URL(`/${id}/`, site)})`,
+            ),
+            "",
+            "The generated TypeScript reference covers API 0.2.4. The authored starter and host service examples use API 0.6.22.",
+          ].join("\n"),
+          promote: pluginGuides.map(([, id]) => id),
+          exclude: ["developers/api-reference/**"],
+        }),
         starlightSiteGraph({
           overridePageSidebar: false,
           backlinks: false,

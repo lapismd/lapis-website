@@ -387,7 +387,7 @@
       "route": "/developers/",
       "sources": ["host-services", "notes", "plugins", "developerApiRelease"],
       "review": "Reviewed public API entry points, example types, host availability, and plugin lifecycle where applicable.",
-      "sha256": "c529c665f77f5b2e27612faae618e09cca8496890a2456c3f6b649e8d65f3296",
+      "sha256": "b3a417e108029af9b10d600b52534fc1bba14cb91f0d56d46cf89549fd52c039",
       "followUpReviewedOn": "2026-12-04"
     },
     {

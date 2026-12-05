@@ -12,8 +12,9 @@
 | LW-DEPLOY-001 | Deployment MUST preserve the lapis-md Pages project and lapis.md domain. Preview and production publication require authorization. Legacy publisher disablement MUST precede the first new production deployment, with a retained rollback deployment.       |
 
 Marketing and documentation pages MUST provide a keyboard-operable light/dark
-switch. An explicit choice persists across routes. The initial theme follows
-the existing page default for visitors without a saved choice.
+switch. The main site, Help, and Developer Docs MUST share one local storage
+preference. An explicit choice persists across sections and reloads. Visitors
+without a valid saved choice see the dark theme.
 
 Built Help and Developer pages MUST share a compact heading scale with
 distinct levels. Page titles and major sections MUST have extra space above
@@ -95,6 +96,10 @@ Core API guides MUST pair common tasks with TypeScript examples checked against
 a named published API version. The first-plugin guide MUST provide a complete
 local build and test walkthrough. Generated reference versions MUST remain
 distinct from versions used to verify authored examples.
+The build MUST generate `/llms.txt` and its text bundles from the published Help
+and Developer docs. The index MUST highlight the plugin starter, implementation
+checklist, host services, and API reference. The Developer home and marketing
+footer MUST link to the index.
 
 The authored plugin inventory MUST cover every plugin in the reviewed public
 catalog and source manifests. Public guides MUST have an overview link,
