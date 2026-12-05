@@ -1,13 +1,9 @@
 <script is:inline>
   window.StarlightThemeProvider = (() => {
     const key = "starlight-theme";
-    const pageDefault = /^\/(help|developers)(\/|$)/.test(location.pathname)
-      ? "light"
-      : "dark";
 
     function updatePickers(theme = document.documentElement.dataset.theme) {
-      const resolved =
-        theme === "light" || theme === "dark" ? theme : pageDefault;
+      const resolved = theme === "light" ? "light" : "dark";
       document.documentElement.dataset.theme = resolved;
       for (const button of document.querySelectorAll("[data-theme-switch]")) {
         button.setAttribute("aria-checked", String(resolved === "dark"));
@@ -24,6 +20,15 @@
       updatePickers(saved);
     }
 
+    function savePreference(theme) {
+      updatePickers(theme);
+      try {
+        localStorage.setItem(key, theme);
+      } catch {
+        /* The switch still works for this page if storage is blocked. */
+      }
+    }
+
     restorePreference();
     window.addEventListener("storage", (event) => {
       if (event.key === key || event.key === null) restorePreference();
@@ -31,6 +36,6 @@
     window.addEventListener("pageshow", (event) => {
       if (event.persisted) restorePreference();
     });
-    return { updatePickers };
+    return { updatePickers, savePreference };
   })();
 </script>

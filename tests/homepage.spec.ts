@@ -369,24 +369,43 @@ test("download page orders web and desktop builds and lists reviewed Docker imag
   }
 });
 
-test("keyboard theme switch stays synchronized across pages and reloads", async ({
+test("main site and docs share a keyboard-operable theme preference", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.emulateMedia({ colorScheme: "light" });
   const toggle = page.getByRole("switch", { name: "Dark mode" });
-  await expect(toggle).toBeChecked();
+  const html = page.locator("html");
+  const routes = ["/help/", "/developers/", "/"];
+
+  for (const path of routes) {
+    await page.goto(path);
+    await expect(html).toHaveAttribute("data-theme", "dark");
+    await expect(toggle).toBeChecked();
+  }
+
   await toggle.press("Space");
-  await expect(toggle).not.toBeChecked();
-  await page
-    .getByRole("navigation", { name: "Primary" })
-    .getByRole("link", { name: "Download" })
-    .click();
-  await expect(toggle).not.toBeChecked();
-  await toggle.press("Enter");
-  await page.goto("/help/");
-  await expect(toggle).toBeChecked();
+  expect(
+    await page.evaluate(() => localStorage.getItem("starlight-theme")),
+  ).toBe("light");
+  for (const path of routes) {
+    await page.goto(path);
+    await expect(html).toHaveAttribute("data-theme", "light");
+    await expect(toggle).not.toBeChecked();
+  }
   await page.reload();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(toggle).not.toBeChecked();
+
+  await page.goto("/developers/");
+  await toggle.press("Enter");
+  expect(
+    await page.evaluate(() => localStorage.getItem("starlight-theme")),
+  ).toBe("dark");
+  for (const path of routes) {
+    await page.goto(path);
+    await expect(html).toHaveAttribute("data-theme", "dark");
+    await expect(toggle).toBeChecked();
+  }
+  await page.reload();
   await expect(toggle).toBeChecked();
 });
 
@@ -496,6 +515,10 @@ test("site footer groups links beside the Lapis brand", async ({ page }) => {
       "Resources",
       "Community",
     ]);
+    await expect(nav.getByRole("link", { name: "llms.txt" })).toHaveAttribute(
+      "href",
+      "/llms.txt",
+    );
     await expect(nav.getByRole("link", { name: "Web demo" })).toHaveAttribute(
       "href",
       demo,

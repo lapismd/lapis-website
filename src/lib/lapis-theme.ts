@@ -6,12 +6,7 @@ export function initThemeSwitches() {
     button.addEventListener("click", () => {
       const next =
         document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-      StarlightThemeProvider.updatePickers(next);
-      try {
-        localStorage.setItem("starlight-theme", next);
-      } catch {
-        /* The switch still works for this page if storage is blocked. */
-      }
+      StarlightThemeProvider.savePreference(next);
     });
     button.hidden = false;
   }
