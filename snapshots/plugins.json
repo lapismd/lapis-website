@@ -4,7 +4,7 @@
   "catalog": {
     "url": "https://registry.lapis.md/v2/index.json",
     "snapshotPath": "snapshots/plugin-sources/catalog.json",
-    "sha256": "89fbfe9cf1225a72b365955adbdbc15c09519d16cc0c7565fe8b5362af2781ac",
+    "sha256": "af0d6bb018065fbbe6afa5650a893945eedccf306359be63e4a24d853a6f5c0b",
     "signatureVerification": "not-performed"
   },
   "sources": {
@@ -110,53 +110,43 @@
       ]
     },
     "shared": {
-      "revision": "42bc2291ac6527b05b4996ed5df5d975eefed277",
+      "revision": "95ea6ee5bad465e50e77398b72cc978c2cdd4116",
       "repository": "https://github.com/lapismd/lapis-plugins",
       "files": [
         {
           "path": "scripts/package-catalog.mjs",
           "snapshotPath": "snapshots/plugin-sources/shared/scripts/package-catalog.mjs",
-          "sha256": "b21bb5eaeb313223c9161f044a5c9b44243b46811dc054b3878abca1a5e31bb0"
-        },
-        {
-          "path": "packages/ai/package.json",
-          "snapshotPath": "snapshots/plugin-sources/shared/packages/ai/package.json",
-          "sha256": "62db146e50bb9d9825ce384f754b3f05a04bcf20b47c2fc7bbb0d3bc40bef780"
-        },
-        {
-          "path": "packages/ai/manifest.json",
-          "snapshotPath": "snapshots/plugin-sources/shared/packages/ai/manifest.json",
-          "sha256": "42c5aed8947bdd76e48cb8fc7578a70afa4a8c3544ea430a86ceba1daf74293a"
+          "sha256": "08c489b588de559110437eac695b2a57675453b9ccdadbdd59f5f08765c31841"
         },
         {
           "path": "packages/bases/package.json",
           "snapshotPath": "snapshots/plugin-sources/shared/packages/bases/package.json",
-          "sha256": "68e93bb09a497e9bd1533b937c6ef7da2232bc0f33ebe572bc635015e47d2207"
+          "sha256": "dbacd7d6774c28262e5a6a38e370242cc5931abfc4b4ea629234726b82c9ae01"
         },
         {
           "path": "packages/bases/manifest.json",
           "snapshotPath": "snapshots/plugin-sources/shared/packages/bases/manifest.json",
-          "sha256": "d8bfc21f24bf80a65687f88226a6335c236b1f38c5784829b9c43a19e20926e4"
+          "sha256": "37d265423fbd8f1996cf0e1a9947166b5693d6355f45102218b20f0bea3a36b0"
         },
         {
           "path": "packages/bookmarks/package.json",
           "snapshotPath": "snapshots/plugin-sources/shared/packages/bookmarks/package.json",
-          "sha256": "5ba1320770577c5cd2d0d3f631af86ea86dd6d9b5887d32950a153bcea1cea8d"
+          "sha256": "cee25f14bf109f63cf4fc5477d51e909ff683d1038b0a989a70fbf47e1a81c3e"
         },
         {
           "path": "packages/bookmarks/manifest.json",
           "snapshotPath": "snapshots/plugin-sources/shared/packages/bookmarks/manifest.json",
-          "sha256": "fee8926903ecce4a606eb691b3bc05938a7b4a4f59eab8aa3d87ce8fca28704d"
+          "sha256": "f48cc325e871550ab26cfdd2dd84ea2545096607b857f5ae3c118cbe5e17b21e"
         },
         {
           "path": "packages/canvas/package.json",
           "snapshotPath": "snapshots/plugin-sources/shared/packages/canvas/package.json",
-          "sha256": "e9f16769c341bcd84359a9ac5dcb5da5bffee770537cb41ad39dfd921a56a247"
+          "sha256": "21d3fd11d495eeceee55ed2b4b82f0cb39ab848a866482bae9b50dd4228add34"
         },
         {
           "path": "packages/canvas/manifest.json",
           "snapshotPath": "snapshots/plugin-sources/shared/packages/canvas/manifest.json",
-          "sha256": "04afd009e9932d061aa098ec81c7a472f4dc5a1e0176ea89999a2e3ca8849a84"
+          "sha256": "1fddd463f225add3e419589be89adb7e917eb08b9ae06f8889be58cb6f763b57"
         },
         {
           "path": "packages/community/package.json",
@@ -171,117 +161,117 @@
         {
           "path": "packages/csv/package.json",
           "snapshotPath": "snapshots/plugin-sources/shared/packages/csv/package.json",
-          "sha256": "8b8842742118880dcba6d3b277289777ea740dc10f89172eed70827286fd2cb0"
+          "sha256": "dd34798cc35c797140e1b10de61b18c574cdb4b42c0fafba7648c3300d8ac39e"
         },
         {
           "path": "packages/csv/manifest.json",
           "snapshotPath": "snapshots/plugin-sources/shared/packages/csv/manifest.json",
-          "sha256": "6e36be35a3b17730c47b35ae91df1925328652f30c5ab856a15801ad89ede525"
+          "sha256": "4da3120e38a9cd93400201c8edfd228e83c2b8a8479858e7af132050291a47a5"
         },
         {
           "path": "packages/docx/package.json",
           "snapshotPath": "snapshots/plugin-sources/shared/packages/docx/package.json",
-          "sha256": "e2d7384923a76cf09adf839ad2c806ce1ef8b4e3c3022b0ea18e363eb71db274"
+          "sha256": "a8b4efe4603a975ca06ebeff3ebd93b3c3d33e6c7064cc51730f15d5856ca4e1"
         },
         {
           "path": "packages/docx/manifest.json",
           "snapshotPath": "snapshots/plugin-sources/shared/packages/docx/manifest.json",
-          "sha256": "a7330cec9093425ba661360218f970fe00c92e1b16415c0530402dc20cf6e7cd"
+          "sha256": "0bf40d6fd506e47f0fd43c2b088c884fab31a719d36793b9829c6c80e2e56580"
         },
         {
           "path": "packages/graph/package.json",
           "snapshotPath": "snapshots/plugin-sources/shared/packages/graph/package.json",
-          "sha256": "779423f0b37c4fc551b52eb4f542cecb867ebdca0b9b53c506f2487656c28657"
+          "sha256": "8d8cf9d18ebf4d44bd6c73fe29cec689a0d742f769591eb419ba141f3486c268"
         },
         {
           "path": "packages/graph/manifest.json",
           "snapshotPath": "snapshots/plugin-sources/shared/packages/graph/manifest.json",
-          "sha256": "731d2439f80261b5ea81aac1c724d9ef345b38a4652cc37d881ead7ece2a3843"
+          "sha256": "1dea37baf3f8398b0df136fb108181d4e54dd419d1f44877c3aefd20b792b1b1"
         },
         {
           "path": "packages/history/package.json",
           "snapshotPath": "snapshots/plugin-sources/shared/packages/history/package.json",
-          "sha256": "5d5dab55b6f687487ddd72535f6dba3795077c675c142eed9f82901e54c1ee3a"
+          "sha256": "8094f74f099416de1f6d51a9ae0096421a1c61e6f31dd3641a121e88d3303236"
         },
         {
           "path": "packages/history/manifest.json",
           "snapshotPath": "snapshots/plugin-sources/shared/packages/history/manifest.json",
-          "sha256": "c3ed231a669a7ff6e2a2ae735953b2fe7cb37073e4717ef8d936f8e13d7b7814"
+          "sha256": "ebf6fc2fc4178c4b668e27bef89c9672eeea0c313c14ab204d036efcb25effea"
         },
         {
           "path": "packages/markdown/package.json",
           "snapshotPath": "snapshots/plugin-sources/shared/packages/markdown/package.json",
-          "sha256": "138b539cb7beac67ec278b69b49965619b799cbf59c57f69b66a7e041a455a39"
+          "sha256": "c744cf056ca50ce5c55d62bf96f06743b61244148873abbf05397b7dd478a278"
         },
         {
           "path": "packages/markdown/manifest.json",
           "snapshotPath": "snapshots/plugin-sources/shared/packages/markdown/manifest.json",
-          "sha256": "67c80dabd822981cd8adb32126c66d6b943ddbbdefae7dd9e679945866bc440f"
+          "sha256": "c9d7029bfdf0a8cd9466774c23491468c516cdf6ef77723a9285b50ed9e71324"
         },
         {
           "path": "packages/markdown-lint/package.json",
           "snapshotPath": "snapshots/plugin-sources/shared/packages/markdown-lint/package.json",
-          "sha256": "f94e742940ef0167cce956d01d7fde33ad5a02d56377656e6911b77fee08e217"
+          "sha256": "35be8a0ce0a3cc1f994a6820a367a2145fad4de975a238225f42b0c8c8730a91"
         },
         {
           "path": "packages/markdown-lint/manifest.json",
           "snapshotPath": "snapshots/plugin-sources/shared/packages/markdown-lint/manifest.json",
-          "sha256": "7999a43c2b392e727740e6dcb923f3dfee399f264aec688c3a4034b9a071b052"
+          "sha256": "3c763a5f4347c371269ad2234455a8fcb4e7ac32087c4c491f4f389d1c3b6254"
         },
         {
           "path": "packages/pdf/package.json",
           "snapshotPath": "snapshots/plugin-sources/shared/packages/pdf/package.json",
-          "sha256": "e42b04235d3a602626e42cdacf682294a46b345c2be805cf3f6a08c055492098"
+          "sha256": "7b50d9070e68dd90e17c619120daa28a8fd10c2749de835017f2b8d25cf98b80"
         },
         {
           "path": "packages/pdf/manifest.json",
           "snapshotPath": "snapshots/plugin-sources/shared/packages/pdf/manifest.json",
-          "sha256": "bd05050619ff5fb6b9513f8102c8b40fd9bf552bf0ee415427d04c502dc76456"
+          "sha256": "7a24f10227a7f33e7af297699bddf1bc93cbe05bf80b8671811746ecc8be146f"
         },
         {
           "path": "packages/search/package.json",
           "snapshotPath": "snapshots/plugin-sources/shared/packages/search/package.json",
-          "sha256": "6e35c8f3659028844db6694409e972a799cd2873f95b9fd92558e07c8c85c8b0"
+          "sha256": "b5d9e3e86101ff7ddcf4880dc7d9a122d05a5fd5ca571f85d9a6a317beb742a4"
         },
         {
           "path": "packages/search/manifest.json",
           "snapshotPath": "snapshots/plugin-sources/shared/packages/search/manifest.json",
-          "sha256": "803edd78527b9729cd50aee4020ea89dec193a08c46d2da5e08a7a03167ca6d3"
+          "sha256": "dd7dd244f382c70e16dff0a7f740cc70560c917ea94ebda06ab231be66203a01"
         },
         {
           "path": "packages/slides/package.json",
           "snapshotPath": "snapshots/plugin-sources/shared/packages/slides/package.json",
-          "sha256": "43258c1f95390b103c312cd847f65dbb93b5b47de23520ebc899a1d922fb2d17"
+          "sha256": "c7e3a263c6a7d05a28b18eaaa47400b35379873d56e096c8a08a3c81986c7cfd"
         },
         {
           "path": "packages/slides/manifest.json",
           "snapshotPath": "snapshots/plugin-sources/shared/packages/slides/manifest.json",
-          "sha256": "0010e81862c9c7adc2d9a2185d4e7eb3ed2a248c50c2660c16a7872135f3f2f2"
+          "sha256": "2a617328e3b148926f83738fcb661b8e261c92692cb21f38601649bfe9500b21"
         },
         {
           "path": "packages/source-editor/package.json",
           "snapshotPath": "snapshots/plugin-sources/shared/packages/source-editor/package.json",
-          "sha256": "da3e2337b33fdb92c8aecca646e7854c4375e99e73e934bba5754396d4d1448f"
+          "sha256": "1231c77e4dbd5c99c92d2a0b045a9268aa0230fd7d3695c3dbcb32d754080e31"
         },
         {
           "path": "packages/source-editor/manifest.json",
           "snapshotPath": "snapshots/plugin-sources/shared/packages/source-editor/manifest.json",
-          "sha256": "f64b0912e0df3880acd7efee05ee6e7759220261deef3eb81150a58eb091e639"
+          "sha256": "2873ada2f97f7e2fc1009752d601faffe0861863dc0a94f248bcf804357fa866"
         },
         {
           "path": "packages/spellcheck/package.json",
           "snapshotPath": "snapshots/plugin-sources/shared/packages/spellcheck/package.json",
-          "sha256": "e67ec66c03db47ef57db9bfb2fd0c8db2f02d1808522011eafb241fbee3fe119"
+          "sha256": "05bc9f8a357704ec958250799e414ba83437e9ead1f3af7b8722e0ded9987c74"
         },
         {
           "path": "packages/spellcheck/manifest.json",
           "snapshotPath": "snapshots/plugin-sources/shared/packages/spellcheck/manifest.json",
-          "sha256": "e27baec7de73dff40de43c9133a4a6411eba016e5667dceaa9e2209f67f1b317"
+          "sha256": "460ea5330d07d641aeb19d13050a5f4a81f1099eecbf8f4be6c9ddcb10242c69"
         },
         {
           "path": "packages/sync/package.json",
           "snapshotPath": "snapshots/plugin-sources/shared/packages/sync/package.json",
-          "sha256": "f7f79ff5f192ea625cb6fb5b9d2dcb82c30a1067acd7b785dbf9fa7b64c27ad6"
+          "sha256": "473522442d112054e0b46ee4c7e5254435ef474e95ca49d2dfe8eb4308b3347f"
         },
         {
           "path": "packages/sync/manifest.json",
@@ -291,22 +281,48 @@
         {
           "path": "packages/transcripts/package.json",
           "snapshotPath": "snapshots/plugin-sources/shared/packages/transcripts/package.json",
-          "sha256": "92f636bb40fba9a8a780e992d47ff7bb6b2506aaaf0624791d6d184de6377809"
+          "sha256": "724b68fdd333fc760b7fdff3bf584d8566aa68474d0888d1eeb57b84356432b4"
         },
         {
           "path": "packages/transcripts/manifest.json",
           "snapshotPath": "snapshots/plugin-sources/shared/packages/transcripts/manifest.json",
-          "sha256": "08c10c64f1cf420cd8e7f1a1eb1e37566c045796fe283e3c7b577f5533817d96"
+          "sha256": "f262ee72d8fdc7c03b09278556fa4c81fe069fdb479db18abe7d7549bc4602e5"
         },
         {
           "path": "packages/wordcount/package.json",
           "snapshotPath": "snapshots/plugin-sources/shared/packages/wordcount/package.json",
-          "sha256": "817d758608556d52feda17a5dd4ff2656f29079fa94e2eb1c3e8c86f099dc43b"
+          "sha256": "8b7b3fb258d0eb4b855491902accc04ff4775059de54b818cc24b4a0dec17e25"
         },
         {
           "path": "packages/wordcount/manifest.json",
           "snapshotPath": "snapshots/plugin-sources/shared/packages/wordcount/manifest.json",
-          "sha256": "504ca61b2ce7691b02fcf96fa9a96ac7b446059397df3c013f2ff3ad71c4761c"
+          "sha256": "87f3b1858202329db7a47c9ff9a47b5ec6688636476de6fd136c5bb1d465f8c1"
+        },
+        {
+          "path": "packages/comments/package.json",
+          "snapshotPath": "snapshots/plugin-sources/shared/packages/comments/package.json",
+          "sha256": "5399807300f5000b9db3c9470ffc65fdb78c4c462bf2dfbcf1ec416bf02b147e"
+        },
+        {
+          "path": "packages/comments/manifest.json",
+          "snapshotPath": "snapshots/plugin-sources/shared/packages/comments/manifest.json",
+          "sha256": "99cff84866237bb070e3f2fe330d464145298b7eca79228c5867ab02846ae676"
+        }
+      ]
+    },
+    "shared-retired-ai": {
+      "revision": "42bc2291ac6527b05b4996ed5df5d975eefed277",
+      "repository": "https://github.com/lapismd/lapis-plugins",
+      "files": [
+        {
+          "path": "packages/ai/package.json",
+          "snapshotPath": "snapshots/plugin-sources/shared-retired-ai/packages/ai/package.json",
+          "sha256": "62db146e50bb9d9825ce384f754b3f05a04bcf20b47c2fc7bbb0d3bc40bef780"
+        },
+        {
+          "path": "packages/ai/manifest.json",
+          "snapshotPath": "snapshots/plugin-sources/shared-retired-ai/packages/ai/manifest.json",
+          "sha256": "42c5aed8947bdd76e48cb8fc7578a70afa4a8c3544ea430a86ceba1daf74293a"
         }
       ]
     },
@@ -349,7 +365,7 @@
       "name": "AI",
       "package": "@lapis-notes/ai",
       "version": "0.1.10",
-      "source": "shared",
+      "source": "shared-retired-ai",
       "manifestPath": "packages/ai/manifest.json",
       "packagePath": "packages/ai/package.json",
       "guide": "/help/plugins/ai/",
@@ -361,7 +377,7 @@
       "id": "bases",
       "name": "Bases",
       "package": "@lapis-notes/bases",
-      "version": "0.3.1",
+      "version": "0.4.8",
       "source": "shared",
       "manifestPath": "packages/bases/manifest.json",
       "packagePath": "packages/bases/package.json",
@@ -387,7 +403,7 @@
       "id": "bookmarks",
       "name": "Bookmarks",
       "package": "@lapis-notes/bookmarks",
-      "version": "0.1.8",
+      "version": "0.1.19",
       "source": "shared",
       "manifestPath": "packages/bookmarks/manifest.json",
       "packagePath": "packages/bookmarks/package.json",
@@ -424,20 +440,20 @@
       "id": "history",
       "name": "History",
       "package": "@lapis-notes/history",
-      "version": "0.2.4",
+      "version": "0.6.1",
       "source": "shared",
       "manifestPath": "packages/history/manifest.json",
       "packagePath": "packages/history/package.json",
       "guide": "/help/plugins/history/",
       "status": "catalog",
-      "catalogVersion": "0.5.1",
+      "catalogVersion": "0.5.2",
       "screenshot": "history-no-explorer"
     },
     {
       "id": "lapis-canvas",
       "name": "Canvas",
       "package": "@lapis-notes/canvas",
-      "version": "0.3.0",
+      "version": "0.4.8",
       "source": "shared",
       "manifestPath": "packages/canvas/manifest.json",
       "packagePath": "packages/canvas/package.json",
@@ -450,7 +466,7 @@
       "id": "lapis-csv",
       "name": "CSV",
       "package": "@lapis-notes/csv",
-      "version": "0.2.4",
+      "version": "0.2.16",
       "source": "shared",
       "manifestPath": "packages/csv/manifest.json",
       "packagePath": "packages/csv/package.json",
@@ -463,7 +479,7 @@
       "id": "lapis-docx",
       "name": "DOCX",
       "package": "@lapis-notes/docx",
-      "version": "0.2.1",
+      "version": "0.2.3",
       "source": "shared",
       "manifestPath": "packages/docx/manifest.json",
       "packagePath": "packages/docx/package.json",
@@ -488,7 +504,7 @@
       "id": "lapis-graph",
       "name": "Graph",
       "package": "@lapis-notes/graph",
-      "version": "0.1.8",
+      "version": "0.1.19",
       "source": "shared",
       "manifestPath": "packages/graph/manifest.json",
       "packagePath": "packages/graph/package.json",
@@ -501,7 +517,7 @@
       "id": "lapis-markdown-lint",
       "name": "Markdown Lint",
       "package": "@lapis-notes/markdown-lint",
-      "version": "0.1.3",
+      "version": "0.1.5",
       "source": "shared",
       "manifestPath": "packages/markdown-lint/manifest.json",
       "packagePath": "packages/markdown-lint/package.json",
@@ -527,7 +543,7 @@
       "id": "lapis-pdf",
       "name": "PDF",
       "package": "@lapis-notes/pdf",
-      "version": "0.2.1",
+      "version": "0.2.3",
       "source": "shared",
       "manifestPath": "packages/pdf/manifest.json",
       "packagePath": "packages/pdf/package.json",
@@ -540,7 +556,7 @@
       "id": "lapis-slides",
       "name": "Slides",
       "package": "@lapis-notes/slides",
-      "version": "0.1.2",
+      "version": "0.1.4",
       "source": "shared",
       "manifestPath": "packages/slides/manifest.json",
       "packagePath": "packages/slides/package.json",
@@ -553,7 +569,7 @@
       "id": "lapis-source-editor",
       "name": "Source Editor",
       "package": "@lapis-notes/source-editor",
-      "version": "0.1.7",
+      "version": "0.1.18",
       "source": "shared",
       "manifestPath": "packages/source-editor/manifest.json",
       "packagePath": "packages/source-editor/package.json",
@@ -563,10 +579,23 @@
       "screenshot": "source-editor-banner"
     },
     {
+      "id": "lapis-comments",
+      "name": "Comments",
+      "package": "@lapis-notes/comments",
+      "version": "0.2.1",
+      "source": "shared",
+      "manifestPath": "packages/comments/manifest.json",
+      "packagePath": "packages/comments/package.json",
+      "guide": "/help/plugins/comments/",
+      "status": "catalog",
+      "catalogVersion": "0.2.0",
+      "screenshot": "comments-banner"
+    },
+    {
       "id": "lapis-transcripts",
       "name": "Transcripts",
       "package": "@lapis-notes/transcripts",
-      "version": "0.2.4",
+      "version": "0.3.2",
       "source": "shared",
       "manifestPath": "packages/transcripts/manifest.json",
       "packagePath": "packages/transcripts/package.json",
@@ -579,7 +608,7 @@
       "id": "markdown",
       "name": "Markdown",
       "package": "@lapis-notes/markdown",
-      "version": "0.2.4",
+      "version": "0.3.4",
       "source": "shared",
       "manifestPath": "packages/markdown/manifest.json",
       "packagePath": "packages/markdown/package.json",
@@ -616,7 +645,7 @@
       "id": "search",
       "name": "Search",
       "package": "@lapis-notes/search",
-      "version": "0.1.8",
+      "version": "0.1.19",
       "source": "shared",
       "manifestPath": "packages/search/manifest.json",
       "packagePath": "packages/search/package.json",
@@ -629,7 +658,7 @@
       "id": "spellcheck",
       "name": "Spell Check",
       "package": "@lapis-notes/spellcheck",
-      "version": "0.1.4",
+      "version": "0.1.6",
       "source": "shared",
       "manifestPath": "packages/spellcheck/manifest.json",
       "packagePath": "packages/spellcheck/package.json",
@@ -679,7 +708,7 @@
       "id": "wordcount",
       "name": "Word Count",
       "package": "@lapis-notes/wordcount",
-      "version": "0.1.3",
+      "version": "0.1.5",
       "source": "shared",
       "manifestPath": "packages/wordcount/manifest.json",
       "packagePath": "packages/wordcount/package.json",

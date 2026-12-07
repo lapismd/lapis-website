@@ -790,9 +790,9 @@ for (const width of [375, 1440]) {
       if (width < 800) await menu.click();
     }
     const content = page.locator(".sl-markdown-content");
-    await expect(content).toContainText("23 plugin guides");
+    await expect(content).toContainText("24 plugin guides");
     const activeRows = content.locator("table tbody tr");
-    await expect(activeRows).toHaveCount(19);
+    await expect(activeRows).toHaveCount(20);
     await expect(
       activeRows.getByRole("link", { name: "AI", exact: true }),
     ).toHaveCount(0);

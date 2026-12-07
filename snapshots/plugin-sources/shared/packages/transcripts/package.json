@@ -1,6 +1,6 @@
 {
   "name": "@lapis-notes/transcripts",
-  "version": "0.2.4",
+  "version": "0.3.2",
   "description": "Speaker-separated reading view for Markdown transcripts",
   "license": "Apache-2.0",
   "type": "module",
@@ -24,7 +24,9 @@
     "CHANGELOG.md",
     "LICENSE.md",
     "!dist/**/*.test.*",
-    "!dist/**/*.spec.*"
+    "!dist/**/*.spec.*",
+    "skills",
+    "skills.json"
   ],
   "sideEffects": [
     "**/*.css"
@@ -40,10 +42,11 @@
     },
     "./manifest.json": "./manifest.json",
     "./styles.css": "./styles.css",
-    "./registry.json": "./registry.json"
+    "./registry.json": "./registry.json",
+    "./skills.json": "./skills.json"
   },
   "dependencies": {
-    "@lapismd/design-core": "^0.13.0",
+    "@lapismd/design-core": "^0.15.0",
     "@lucide/svelte": "^0.523.0"
   },
   "peerDependencies": {
@@ -54,15 +57,15 @@
     "@codemirror/search": "^6.5.11",
     "@codemirror/state": "^6.6.0",
     "@codemirror/view": "^6.42.1",
-    "@lapis-notes/api": "^0.2.0",
-    "@lapis-notes/markdown": "^0.2.4",
+    "@lapis-notes/api": "^0.2.0 || ^0.4.0 || ^0.6.0",
+    "@lapis-notes/markdown": "^0.2.6 || ^0.3.0",
     "@lezer/common": "^1.5.2",
     "@lezer/highlight": "^1.2.3",
     "@lezer/lr": "^1.4.2",
     "svelte": "^5.0.0"
   },
   "devDependencies": {
-    "@lapis-notes/markdown": "^0.2.4",
+    "@lapis-notes/markdown": "^0.3.4",
     "@sveltejs/package": "^2.5.0",
     "@sveltejs/vite-plugin-svelte": "^5.1.1",
     "@tsconfig/svelte": "^5.0.5",

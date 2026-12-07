@@ -2,7 +2,6 @@ import { rendererHostModulePattern } from "./lib/svelte-runtime-contract.mjs";
 import { readFileSync } from "node:fs";
 
 const allPluginPackages = [
-  { directory: "ai", packageName: "@lapis-notes/ai", pluginId: "ai" },
   { directory: "bases", packageName: "@lapis-notes/bases", pluginId: "bases" },
   {
     directory: "bookmarks",
@@ -40,7 +39,11 @@ const allPluginPackages = [
     pluginId: "lapis-markdown-lint",
   },
   { directory: "pdf", packageName: "@lapis-notes/pdf", pluginId: "lapis-pdf" },
-  { directory: "docx", packageName: "@lapis-notes/docx", pluginId: "lapis-docx" },
+  {
+    directory: "docx",
+    packageName: "@lapis-notes/docx",
+    pluginId: "lapis-docx",
+  },
   { directory: "csv", packageName: "@lapis-notes/csv", pluginId: "lapis-csv" },
   {
     directory: "search",
@@ -61,6 +64,11 @@ const allPluginPackages = [
     directory: "spellcheck",
     packageName: "@lapis-notes/spellcheck",
     pluginId: "spellcheck",
+  },
+  {
+    directory: "comments",
+    packageName: "@lapis-notes/comments",
+    pluginId: "lapis-comments",
   },
   {
     directory: "transcripts",
@@ -96,7 +104,34 @@ export const pluginPackages = allPluginPackages.filter(
   (plugin) => !parkedPluginPackages.includes(plugin),
 );
 
+// Retired coordinates stay denied after source removal.
+// Keep these coordinates after deleting the package to reject stale release plans.
+export const retiredPluginPackages = [
+  { directory: "ai", packageName: "@lapis-notes/ai", pluginId: "ai" },
+];
+export const releasablePluginPackages = pluginPackages.filter(
+  (plugin) =>
+    !retiredPluginPackages.some(
+      (retired) => retired.packageName === plugin.packageName,
+    ),
+);
+
 export function assertReleaseIsActive(release) {
+  if (
+    retiredPluginPackages.some((plugin) =>
+      [
+        release.packageName,
+        release.pluginId,
+        release.directory,
+        release.releaseTag?.split("@")[0],
+      ].some((selector) =>
+        [plugin.packageName, plugin.pluginId, plugin.directory].includes(
+          selector,
+        ),
+      ),
+    )
+  )
+    throw new Error("Selected plugin is retired; publication is forbidden.");
   if (
     parkedPluginPackages.some((plugin) =>
       [
@@ -120,11 +155,11 @@ export const packageNames = new Set(
 );
 
 export const frameworkPackageVersions = new Map([
-  ["@lapis-notes/api", "^0.2.0"],
+  ["@lapis-notes/api", "^0.2.0 || ^0.4.0 || ^0.6.0"],
   ["@lapis-notes/file-explorer", "^0.2.0"],
   ["@lapis-notes/language-service", "^0.1.2"],
-  ["@lapis-notes/ui", "^0.1.4"],
-  ["@lapis-notes/workspace", "^0.3.0"],
+  ["@lapis-notes/ui", "^0.1.4 || ^0.2.0"],
+  ["@lapis-notes/workspace", "^0.3.0 || ^0.4.1"],
 ]);
 
 // These editor runtimes exchange class instances, facets and parser node props

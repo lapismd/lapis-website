@@ -5,7 +5,7 @@ description: Find official Lapis plugins and check which ones your app supports.
 
 First-party plugins are independently versioned. Your Desktop or web build determines which are bundled, installed and enabled. Review the installed plugin list in Settings before following a guide.
 
-This guide covers **23 plugin guides**, including the AI features supplied by Desktop. Find current releases in the [Lapis plugin registry](https://registry.lapis.md/).
+This guide covers **24 plugin guides**, including the AI features supplied by Desktop. Find current releases in the [Lapis plugin registry](https://registry.lapis.md/).
 
 ## Shared default profile
 
@@ -13,29 +13,30 @@ The default Notes setup enables [Source Editor](/help/plugins/source-editor/), [
 
 ## Published catalog
 
-The versions below were listed in the registry on 3 December 2026. Check the current registry and your app’s compatibility before [installing a plugin](/help/plugins/community-plugins/).
+The versions below were listed in the registry on 7 December 2026. Check the current registry and your app’s compatibility before [installing a plugin](/help/plugins/community-plugins/).
 
-| Plugin                                        | Use                                    | Catalog version |
-| --------------------------------------------- | -------------------------------------- | --------------- |
-| [Bases](/help/plugins/bases/)                 | Structured note-property views         | 0.4.4           |
-| [Beancount](/help/plugins/beancount/)         | Plain-text accounting and ledger views | 0.1.3           |
-| [Bookmarks](/help/plugins/bookmarks/)         | File, folder and search shortcuts      | 0.1.15          |
-| [Canvas](/help/plugins/canvas/)               | Spatial note canvases                  | 0.4.4           |
-| [CSV](/help/plugins/csv/)                     | Editable CSV and TSV views             | 0.2.12          |
-| [DOCX](/help/plugins/docx/)                   | Word document viewing and embeds       | 0.2.3           |
-| [Graph](/help/plugins/graph-view/)            | Note-link graph                        | 0.1.15          |
-| [History](/help/plugins/history/)             | Bounded local revisions and restore    | 0.5.1           |
-| [Markdown](/help/plugins/markdown/)           | Markdown editing and reading           | 0.3.3           |
-| [Markdown Lint](/help/plugins/markdown-lint/) | Open-note Markdown diagnostics         | 0.1.5           |
-| [Notebook](/help/plugins/notebook/)           | Executable notebooks                   | 0.2.2           |
-| [PDF](/help/plugins/pdf/)                     | PDF reading and embeds                 | 0.2.3           |
-| [Search](/help/plugins/search/)               | Vault search                           | 0.1.15          |
-| [Slides](/help/plugins/slides/)               | Markdown presentations                 | 0.1.4           |
-| [Source Editor](/help/plugins/source-editor/) | Text, JSON and YAML views              | 0.1.14          |
-| [Spell Check](/help/plugins/spell-check/)     | Open-document spelling diagnostics     | 0.1.6           |
-| [Tasks](/help/plugins/tasks/)                 | Vault-backed task planner and indexing | 0.4.0           |
-| [Transcripts](/help/plugins/transcripts/)     | Speaker-separated transcript reader    | 0.2.11          |
-| [Word Count](/help/plugins/word-count/)       | Document counts in the status bar      | 0.1.5           |
+| Plugin                                        | Use                                        | Catalog version |
+| --------------------------------------------- | ------------------------------------------ | --------------- |
+| [Bases](/help/plugins/bases/)                 | Structured note-property views             | 0.4.4           |
+| [Beancount](/help/plugins/beancount/)         | Plain-text accounting and ledger views     | 0.1.3           |
+| [Bookmarks](/help/plugins/bookmarks/)         | File, folder and search shortcuts          | 0.1.15          |
+| [Canvas](/help/plugins/canvas/)               | Spatial note canvases                      | 0.4.4           |
+| [Comments](/help/plugins/comments/)           | Threaded review comments on Markdown notes | 0.2.0           |
+| [CSV](/help/plugins/csv/)                     | Editable CSV and TSV views                 | 0.2.12          |
+| [DOCX](/help/plugins/docx/)                   | Word document viewing and embeds           | 0.2.3           |
+| [Graph](/help/plugins/graph-view/)            | Note-link graph                            | 0.1.15          |
+| [History](/help/plugins/history/)             | Bounded local revisions and restore        | 0.5.2           |
+| [Markdown](/help/plugins/markdown/)           | Markdown editing and reading               | 0.3.3           |
+| [Markdown Lint](/help/plugins/markdown-lint/) | Open-note Markdown diagnostics             | 0.1.5           |
+| [Notebook](/help/plugins/notebook/)           | Executable notebooks                       | 0.2.2           |
+| [PDF](/help/plugins/pdf/)                     | PDF reading and embeds                     | 0.2.3           |
+| [Search](/help/plugins/search/)               | Vault search                               | 0.1.15          |
+| [Slides](/help/plugins/slides/)               | Markdown presentations                     | 0.1.4           |
+| [Source Editor](/help/plugins/source-editor/) | Text, JSON and YAML views                  | 0.1.14          |
+| [Spell Check](/help/plugins/spell-check/)     | Open-document spelling diagnostics         | 0.1.6           |
+| [Tasks](/help/plugins/tasks/)                 | Vault-backed task planner and indexing     | 0.4.0           |
+| [Transcripts](/help/plugins/transcripts/)     | Speaker-separated transcript reader        | 0.2.11          |
+| [Word Count](/help/plugins/word-count/)       | Document counts in the status bar          | 0.1.5           |
 
 ## Additional public source packages
 

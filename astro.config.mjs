@@ -152,6 +152,7 @@ const helpSidebar = [
               { label: "CSV", link: "/help/plugins/csv/" },
               { label: "Word documents", link: "/help/plugins/docx/" },
               { label: "Transcripts", link: "/help/plugins/transcripts/" },
+              { label: "Comments", link: "/help/plugins/comments/" },
               { label: "Markdown Lint", link: "/help/plugins/markdown-lint/" },
               { label: "Spell Check", link: "/help/plugins/spell-check/" },
               { label: "Word Count", link: "/help/plugins/word-count/" },

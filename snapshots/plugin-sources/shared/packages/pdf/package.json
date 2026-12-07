@@ -1,6 +1,6 @@
 {
   "name": "@lapis-notes/pdf",
-  "version": "0.2.1",
+  "version": "0.2.3",
   "description": "PDF file view and note embed for Lapis applications",
   "license": "Apache-2.0",
   "type": "module",
@@ -47,7 +47,7 @@
     "@embedpdf/snippet": "^2.0.0"
   },
   "peerDependencies": {
-    "@lapis-notes/api": "^0.2.0",
+    "@lapis-notes/api": "^0.2.0 || ^0.4.0 || ^0.6.0",
     "svelte": "^5.0.0"
   },
   "devDependencies": {

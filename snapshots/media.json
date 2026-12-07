@@ -240,6 +240,40 @@
       "sha256": "2b4b52d76f3b40aefaff62d0447c658d0806aaba3c35836d92f438e57cc53221"
     },
     {
+      "path": "media/comments-banner.dark.webp",
+      "sourcePath": "packages/comments/registry-assets/banner.dark.webp",
+      "storyId": "plugins-comments-registry-screenshots--overview",
+      "alt": "Lapis Comments showing a launch plan in review mode with threaded comments in the note and the Comments sidebar open on the right, with the left sidebar closed.",
+      "theme": "dark",
+      "revision": "95ea6ee5bad465e50e77398b72cc978c2cdd4116",
+      "packageName": "@lapis-notes/comments",
+      "version": "0.2.1",
+      "repository": "https://github.com/lapismd/lapis-plugins",
+      "viewport": {
+        "width": 1200,
+        "height": 800
+      },
+      "deviceScaleFactor": 2,
+      "sha256": "140f144568364fb2d6a9494c29471a70ae15c09644467024396251f37113868b"
+    },
+    {
+      "path": "media/comments-banner.light.webp",
+      "sourcePath": "packages/comments/registry-assets/banner.light.webp",
+      "storyId": "plugins-comments-registry-screenshots--overview",
+      "alt": "Lapis Comments showing a launch plan in review mode with threaded comments in the note and the Comments sidebar open on the right, with the left sidebar closed.",
+      "theme": "light",
+      "revision": "95ea6ee5bad465e50e77398b72cc978c2cdd4116",
+      "packageName": "@lapis-notes/comments",
+      "version": "0.2.1",
+      "repository": "https://github.com/lapismd/lapis-plugins",
+      "viewport": {
+        "width": 1200,
+        "height": 800
+      },
+      "deviceScaleFactor": 2,
+      "sha256": "663ee927bb592316cbd57ac617359425e5467b489a07345c53904da959f7d734"
+    },
+    {
       "path": "media/community-banner.dark.webp",
       "sourcePath": "packages/community/registry-assets/banner.dark.webp",
       "storyId": "plugins-community-registry-screenshots--overview",
