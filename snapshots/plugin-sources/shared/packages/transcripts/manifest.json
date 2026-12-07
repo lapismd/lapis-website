@@ -1,7 +1,7 @@
 {
   "id": "lapis-transcripts",
   "name": "Transcripts",
-  "version": "0.2.4",
+  "version": "0.3.2",
   "minAppVersion": "0.1.0",
   "description": "Speaker-separated reading view for Markdown transcripts",
   "author": "Lapis Notes",
@@ -41,6 +41,33 @@
           ],
           "requiresReloadOnUpdate": false
         }
+      }
+    },
+    "contributes": {
+      "agentSkills": [
+        {
+          "name": "lapis-transcripts",
+          "directory": "skills/lapis-transcripts"
+        }
+      ],
+      "operations": [
+        {
+          "id": "list",
+          "version": 1
+        },
+        {
+          "id": "read",
+          "version": 1
+        },
+        {
+          "id": "search",
+          "version": 1
+        }
+      ],
+      "readOperationBundle": {
+        "version": 1,
+        "catalog": "native/transcript-operations.json",
+        "module": "native/transcript-operations.mjs"
       }
     }
   }

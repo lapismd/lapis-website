@@ -1,6 +1,6 @@
 {
   "name": "@lapis-notes/markdown",
-  "version": "0.2.4",
+  "version": "0.3.4",
   "license": "Apache-2.0",
   "type": "module",
   "scripts": {
@@ -23,7 +23,9 @@
     "CHANGELOG.md",
     "LICENSE.md",
     "!dist/**/*.test.*",
-    "!dist/**/*.spec.*"
+    "!dist/**/*.spec.*",
+    "skills",
+    "skills.json"
   ],
   "sideEffects": [
     "**/*.css"
@@ -50,14 +52,15 @@
     },
     "./manifest.json": "./manifest.json",
     "./styles.css": "./styles.css",
-    "./registry.json": "./registry.json"
+    "./registry.json": "./registry.json",
+    "./skills.json": "./skills.json"
   },
   "dependencies": {
-    "@lapismd/design-core": "^0.7.4 || ^0.8.0 || ^0.9.0 || ^0.10.0 || ^0.12.0 || ^0.13.0",
-    "@lapismd/mira": "~0.1.5",
-    "@lapismd/mira-editor": "~0.0.2 || ~0.0.3",
-    "@lapismd/mira-plugin-ai": "~0.0.2 || ~0.0.3",
-    "@lapismd/mira-plugin-mermaid": "~0.0.2 || ~0.0.3",
+    "@lapismd/design-core": "^0.7.4 || ^0.8.0 || ^0.9.0 || ^0.10.0 || ^0.12.0 || ^0.13.0 || ^0.15.0",
+    "@lapismd/mira": "~0.2.0",
+    "@lapismd/mira-editor": "~0.0.5",
+    "@lapismd/mira-plugin-ai": "~0.0.4",
+    "@lapismd/mira-plugin-mermaid": "~0.0.5",
     "@lucide/svelte": "^0.523.0",
     "yaml": "^2.9.0"
   },
@@ -70,8 +73,8 @@
     "@codemirror/search": "^6.5.11",
     "@codemirror/state": "^6.6.0",
     "@codemirror/view": "^6.42.1",
-    "@lapis-notes/api": "^0.2.0",
-    "@lapis-notes/ui": "^0.1.4",
+    "@lapis-notes/api": "^0.2.0 || ^0.4.0 || ^0.6.0",
+    "@lapis-notes/ui": "^0.1.4 || ^0.2.0",
     "@lezer/common": "^1.5.2",
     "@lezer/highlight": "^1.2.3",
     "@lezer/lr": "^1.4.2",

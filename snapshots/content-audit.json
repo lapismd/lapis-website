@@ -781,6 +781,14 @@
       "followUpReviewedOn": "2026-12-04"
     },
     {
+      "path": "src/content/docs/help/plugins/comments.md",
+      "route": "/help/plugins/comments/",
+      "sources": ["plugin-inventory"],
+      "review": "Reviewed review mode, sidebar, re-anchoring, sidecar storage and search behavior against the Comments specification and source-owned media at the 7 December inventory.",
+      "sha256": "16d9346bb081f9d38cd668aa22bf2c2cd0cce307e9149a97a8a68bf450db8815",
+      "followUpReviewedOn": "2026-12-07"
+    },
+    {
       "path": "src/content/docs/help/plugins/community-plugins.md",
       "route": "/help/plugins/community-plugins/",
       "sources": ["notes", "plugins", "desktop"],
@@ -792,9 +800,9 @@
       "path": "src/content/docs/help/plugins/core-plugins-overview.md",
       "route": "/help/plugins/core-plugins-overview/",
       "sources": ["plugin-inventory"],
-      "review": "Matched the published catalog versions and Beancount listing to the reviewed registry snapshot. Kept retired AI separate.",
-      "sha256": "b7fd2eddc22d6843977fe94ea4d0d2d1ec7b60ce6c3e802516e0aa10e5035145",
-      "followUpReviewedOn": "2026-12-04"
+      "review": "Matched the published catalog versions, including Comments 0.2.0 and History 0.5.2, to the 7 December registry snapshot. Kept retired AI separate.",
+      "sha256": "fae96d7ab63c894ab89005f28f88fbd97dfbf25294d81a6772f41b614bfa310f",
+      "followUpReviewedOn": "2026-12-07"
     },
     {
       "path": "src/content/docs/help/plugins/csv.md",
@@ -1099,6 +1107,15 @@
         "src/content/docs/help/plugins/terminal.md",
         "src/content/docs/help/plugins/transcripts.md",
         "src/content/docs/help/plugins/word-count.md"
+      ]
+    },
+    {
+      "reviewedOn": "2026-12-07",
+      "scope": "Comments guide and catalog refresh for Comments 0.2.0",
+      "evidence": "snapshots/plugins.json",
+      "paths": [
+        "src/content/docs/help/plugins/comments.md",
+        "src/content/docs/help/plugins/core-plugins-overview.md"
       ]
     }
   ],

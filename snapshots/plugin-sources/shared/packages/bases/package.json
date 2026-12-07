@@ -1,6 +1,6 @@
 {
   "name": "@lapis-notes/bases",
-  "version": "0.3.1",
+  "version": "0.4.8",
   "description": "Lapis Notes Bases plugin",
   "license": "Apache-2.0",
   "type": "module",
@@ -24,7 +24,9 @@
     "CHANGELOG.md",
     "LICENSE.md",
     "!dist/**/*.test.*",
-    "!dist/**/*.spec.*"
+    "!dist/**/*.spec.*",
+    "skills",
+    "skills.json"
   ],
   "sideEffects": [
     "**/*.css"
@@ -40,7 +42,8 @@
     },
     "./styles.css": "./styles.css",
     "./manifest.json": "./manifest.json",
-    "./registry.json": "./registry.json"
+    "./registry.json": "./registry.json",
+    "./skills.json": "./skills.json"
   },
   "dependencies": {
     "@codemirror/lang-sql": "^6.9.1",
@@ -48,7 +51,7 @@
     "@dnd-kit/dom": "^0.4.0",
     "@dnd-kit/helpers": "^0.4.0",
     "@dnd-kit/svelte": "^0.4.0",
-    "@lapismd/design-core": "^0.13.0",
+    "@lapismd/design-core": "^0.15.0",
     "@lucide/svelte": "^0.523.0",
     "@tanstack/table-core": "^8.21.3",
     "js-yaml": "^4.1.0",
@@ -63,7 +66,7 @@
     "@codemirror/lint": "^6.8.5",
     "@codemirror/state": "^6.6.0",
     "@codemirror/view": "^6.42.1",
-    "@lapis-notes/api": "^0.2.0",
+    "@lapis-notes/api": "^0.2.0 || ^0.4.0 || ^0.6.0",
     "@lezer/common": "^1.5.2",
     "@lezer/highlight": "^1.2.3",
     "@lezer/lr": "^1.4.2",

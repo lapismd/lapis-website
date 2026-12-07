@@ -61,6 +61,7 @@ if (args[0] === "--registry") {
     "spellcheck",
     "sync",
     "transcripts",
+    "comments",
     "wordcount",
   ];
   if (args[3]) assert.ok(plugins.includes(args[3]), "Unknown plugin selection");
