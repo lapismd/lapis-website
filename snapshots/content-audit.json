@@ -467,10 +467,10 @@
     {
       "path": "src/content/docs/developers/publishing/release-checklist.md",
       "route": "/developers/publishing/release-checklist/",
-      "sources": ["notes", "plugins", "developerApiRelease"],
+      "sources": ["notes", "plugins", "registry", "developerApiRelease"],
       "review": "Reviewed public API entry points, example types, host availability, and plugin lifecycle where applicable.",
-      "sha256": "8b5f636cdd68f5ff9cd936c021372206b8bf7beb492ba305e7415d3ca340a5cd",
-      "followUpReviewedOn": "2026-12-04"
+      "sha256": "90584fa4bde55a580156dae1afade40c2a41b67224a31feeed8fd4ae942ca428",
+      "followUpReviewedOn": "2026-12-10"
     },
     {
       "path": "src/content/docs/developers/publishing/trust-safe-mode.md",
